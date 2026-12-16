@@ -1,63 +1,188 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riri®77</title>
-<link rel="icon" href="icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ricky Rock - Make a beat. Post it. Blow up.</title>
 <style>
-body{font-family:Arial;background:#0f0f0f;color:white;text-align:center;margin:0;padding:20px}
-h1{font-size:36px} h1 span{color:#FFD100}
-.tag{color:#aaa;margin-top:-10px}
-.card{background:#1e1e1e;border-radius:20px;padding:20px;margin:15px 0}
-.club{border:2px solid #FFD100} .slow{border:2px solid #ff4d6d} .kapeke{border:2px solid #00e5ff} .chat{border:2px solid #25D366}
-button{background:#1DB954;border:none;padding:14px 20px;border-radius:20px;font-weight:bold;width:100%;margin-top:10px;color:white;font-size:16px;cursor:pointer}
-.order{background:#25D366}
-.chatbtn{background:#075E54}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Arial,sans-serif}
+body{background:#f5f5f7;color:#1d1d1f;padding-bottom:90px}
+header{background:#000;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;background:#000;border:2px solid #fff;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:6px;position:relative}
+.logo-mark i{display:block;background:#fff;width:4px;border-radius:2px}
+.logo-mark i:nth-child(1){height:10px}.logo-mark i:nth-child(2){height:18px}.logo-mark i:nth-child(3){height:14px}.logo-mark i:nth-child(4){height:22px}
+.logo-mark b{position:absolute;top:-4px;right:-3px;width:7px;height:7px;background:#ff2d55;border-radius:50%}
+.logo b{font-size:19px;letter-spacing:-.5px}.logo span{font-size:11px;color:#a1a1a6;display:block}
+.btn{background:#0071e3;color:#fff;border:none;padding:10px 16px;border-radius:999px;font-weight:600;cursor:pointer}
+.btn-ghost{background:#e8e8ed;color:#1d1d1f}.btn-dark{background:#000}.btn-red{background:#ff2d55}
+.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+h2{font-size:20px;margin-bottom:4px} p.sub{color:#6e6e73;font-size:13px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d2d2d7;border-radius:12px;margin:6px 0;font-size:14px;background:#f5f5f7}
+label{font-size:12px;font-weight:700;color:#6e6e73}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{padding:10px;border-radius:999px;border:1px solid #d2d2d7;background:#fff;text-align:center;font-size:13px;cursor:pointer}
+.chip.active{background:#000;color:#fff}
+.slider-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.slider-row input{flex:1}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pad{aspect-ratio:1;border-radius:16px;border:none;font-size:22px;cursor:pointer;background:#f5f5f7}
+.pad:active{transform:scale(.95);background:#0071e3}
+.post{border-top:1px solid #eee;padding:14px 0}
+.post video,.post img.cover{width:100%;border-radius:16px;max-height:320px;object-fit:cover;background:#000}
+.avatar{width:36px;height:36px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.flex{display:flex;gap:10px;align-items:center}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.actions button{padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.badge{font-size:11px;background:#e8e8ed;padding:4px 8px;border-radius:999px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;z-index:20}
+nav button{border:none;background:none;font-size:12px;cursor:pointer}
+nav button b{display:block;font-size:20px}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal>div{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:20px;max-height:90vh;overflow:auto}
+.small{font-size:12px;color:#6e6e73}
+.story-circle{width:58px;height:58px;border-radius:50%;border:3px solid #ff2d55;overflow:hidden;flex-shrink:0;background:#eee}
+.story-circle img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<h1>Riri<span>®77</span> 🇺🇬</h1>
-<p class="tag">By Victor Ricky • Kampala</p>
-<p>Pick your mood. Tap to play on Spotify.</p>
-
-<div class="card club">
-<h2>🔥 Ug 🇺🇬 Club Bangers</h2>
-<p>For the party. No dull moments.</p>
-<button onclick="window.open('https://open.spotify.com/playlist/2ZNAD3C77unVSatcMfncSR','_blank')">▶️ PLAY ON SPOTIFY</button>
+<header>
+<div class="logo"><div class="logo-mark"><i></i><i></i><i></i><i></i><b></b></div><div><b>RICKY ROCK</b><span>Make a beat. Post it. Blow up.</span></div></div>
+<button class="btn" id="topAuthBtn" onclick="openAuth()">Sign In</button>
+</header>
+<div id="tab-make">
+<div class="card"><h2>🎹 Beat Maker</h2><p class="sub">Pick a vibe, play pads, record.</p>
+<div class="grid" id="genres"></div>
+<div class="slider-row"><span>808</span><input type="range" id="v808" value="80"><span>Tempo</span><input type="range" id="tempo" min="60" max="160" value="110"><b id="tempov">110 BPM</b></div>
+<div class="pads" id="pads"></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-dark" style="flex:1" onclick="playBeat()">▶ Play Beat</button><button class="btn btn-red" style="flex:1" onclick="openPostFromBeat()">⬆ Post This Beat</button></div>
+<p class="small" id="beatStatus" style="margin-top:8px">Ready. Tap pads for sound.</p></div>
+<div class="card"><h2>🔥 Trending Now</h2><p class="sub">Public beats from creators</p><div id="trending"></div></div>
 </div>
-
-<div class="card slow">
-<h2>😌 Ug 🇺🇬 Slow Jams</h2>
-<p>For late night, love & chill.</p>
-<button onclick="window.open('https://open.spotify.com/playlist/2L7Pwd6cFebBpjvr274RlZ','_blank')">▶️ PLAY ON SPOTIFY</button>
+<div id="tab-feed" class="hidden">
+<div class="card"><h2>📱 Feed - For You</h2><p class="sub">Stories disappear after 24h. Posts stay.</p>
+<div style="display:flex;gap:12px;overflow:auto;padding:8px 0" id="storyBar"></div>
+<button class="btn btn-ghost" style="width:100%;margin-bottom:12px" onclick="addStory()">+ Add to My Story (Photo/Video - 24h)</button>
+<select id="feedFilter" onchange="renderFeed()"><option value="all">All Public</option><option value="video">Videos Only</option><option value="audio">Audio Only</option></select>
+<div id="feedList"></div></div>
 </div>
-
-<div class="card kapeke">
-<h2>⚡ Kapeke × Fik Fameica</h2>
-<p>The hardest collab playlist.</p>
-<button onclick="window.open('https://open.spotify.com/playlist/5Oro6fdck30nkzbWVsG4tc','_blank')">▶️ PLAY ON SPOTIFY</button>
+<div id="tab-post" class="hidden">
+<div class="card"><h2>⬆ Create Post</h2><p class="sub">Beat/Song + Cover + Short Video. No email needed.</p>
+<label>Title</label><input id="pTitle" placeholder="e.g. Kampala Nights - Afrobeat">
+<label>About this sound</label><textarea id="pAbout" placeholder="Tell people about this beat..."></textarea>
+<label>Cover Photo (for your sound)</label><input type="file" id="pCover" accept="image/*">
+<label>Your Beat / Song (audio)</label><input type="file" id="pAudio" accept="audio/*">
+<label>Short Video (optional, up to 60s - TikTok style)</label><input type="file" id="pVideo" accept="video/*">
+<label>Who can see this?</label>
+<select id="pPrivacy"><option value="public">🌍 Public - Everyone can see</option><option value="friends">👥 Friends Only</option><option value="private">🔒 Private - Only Me</option></select>
+<button class="btn" style="width:100%;margin-top:10px" onclick="createPost()">Post Now 🚀</button>
+<p class="small">If you add video, people see video. If not, they see your cover + play button.</p></div>
 </div>
-
-<div class="card chat">
-<h2>💬 Riri®77 Community Chat</h2>
-<p>Chat with friends, share songs, request songs, talk about UG music. Everyone is here.</p>
-<p style="color:#aaa;font-size:13px">🟢 127 members online • Kampala</p>
-<button class="chatbtn" onclick="window.open('https://wa.me/256743945238?text=Hi Riri77, add me to the Community Chat','_blank')">💬 JOIN COMMUNITY CHAT</button>
-<button onclick="window.open('https://wa.me/256743945238?text=Hi Riri77, I want to chat with friends','_blank')">👋 CHAT WITH A FRIEND</button>
+<div id="tab-profile" class="hidden">
+<div class="card" id="profileBox"></div>
+<div class="card"><h2>My Projects</h2><div id="myPosts"></div></div>
 </div>
-
-<div style="background:#1e1e1e;border-radius:20px;padding:20px;margin-top:15px">
-<h3>Want Other Songs?</h3>
-<button onclick="window.open('https://open.spotify.com/search','_blank')">🔍 SEARCH ANY SONG ON SPOTIFY</button>
-<button class="order" onclick="window.open('https://wa.me/256743945238?text=Hi Riri77, please add this song: ','_blank')">💬 REQUEST A SONG - FREE</button>
+<div id="tab-admin" class="hidden">
+<div class="card"><h2>💰 Admin Only - Ricky</h2><p class="sub">Hidden from normal users. Only with admin password.</p><div id="adminContent"></div><button class="btn btn-ghost" onclick="logoutAdmin()">Lock Admin</button></div>
 </div>
-
-<div style="background:#1e1e1e;border-radius:20px;padding:20px;margin-top:15px">
-<h3>Want YOUR Own Playlist?</h3>
-<p>BASIC - 2k (20 songs)<br>PREMIUM - 5k (50 songs + your photo cover) ⭐<br>VIP - 10k (80+ songs + cover + poster)</p>
-<button class="order" onclick="window.open('https://wa.me/256743945238?text=Hi Riri77, I want my own custom playlist','_blank')">💬 ORDER ON WHATSAPP - From 2k</button>
-</div>
-
-<p style="color:#777;font-size:12px;margin-top:20px">© Riri®77 - Made in Kampala</p>
+<nav>
+<button onclick="showTab('make')"><b>🎹</b>Make</button>
+<button onclick="showTab('feed')"><b>📱</b>Feed</button>
+<button onclick="showTab('post')"><b>➕</b>Post</button>
+<button onclick="showTab('profile')"><b>👤</b>Profile</button>
+<button onclick="askAdmin()"><b>💰</b>Admin</button>
+</nav>
+<div id="authModal" class="modal hidden"><div>
+<h2>Welcome to Ricky Rock</h2><p class="sub">Username + Password only. No email.</p>
+<input id="authUser" placeholder="@username e.g. ricky_millions">
+<input id="authPass" type="password" placeholder="Password">
+<input id="authBio" placeholder="About Me / Bio (optional)">
+<button class="btn" style="width:100%" onclick="doAuth('login')">Sign In</button>
+<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="doAuth('signup')">Create New Account</button>
+<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeAuth()">Close</button>
+<p class="small" id="authMsg"></p></div></div>
+<div id="storyModal" class="modal hidden"><div style="background:#000;color:#fff;text-align:center">
+<h3 id="storyUser"></h3><p id="storyCap"></p><div id="storyMedia"></div><br><button class="btn" onclick="closeStory()">Close Story</button></div></div>
+<script>
+const ADMIN_PASS="#Victor7777";
+let users=JSON.parse(localStorage.getItem('rr_users')||'[]');
+let posts=JSON.parse(localStorage.getItem('rr_posts')||'[]');
+let stories=JSON.parse(localStorage.getItem('rr_stories')||'[]');
+let current=localStorage.getItem('rr_current')||null;
+let isAdmin=localStorage.getItem('rr_admin')==='1';
+let genres=['Afrobeat','Amapiano','Hip-Hop','Dancehall','Mustard','Trap','R&B','Gospel'];
+let padsData=[['Kick','🥁'],['808','🔊'],['Snare','💥'],['Hat','🎩'],['Clap','👏'],['Piano','🎹'],['Bass','🎸'],['Shaker','🪇']];
+let selectedGenre='Afrobeat';
+function save(){localStorage.setItem('rr_users',JSON.stringify(users));localStorage.setItem('rr_posts',JSON.stringify(posts));localStorage.setItem('rr_stories',JSON.stringify(stories));}
+function showTab(t){['make','feed','post','profile','admin'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t)); if(t==='feed')renderFeed(); if(t==='profile')renderProfile();}
+function openAuth(){document.getElementById('authModal').classList.remove('hidden')}
+function closeAuth(){document.getElementById('authModal').classList.add('hidden')}
+function doAuth(mode){
+ let u=document.getElementById('authUser').value.trim().replace('@',''); let p=document.getElementById('authPass').value; let bio=document.getElementById('authBio').value;
+ if(!u||!p){document.getElementById('authMsg').innerText='Enter username + password';return}
+ if(mode==='signup'){ if(users.find(x=>x.u===u)){document.getElementById('authMsg').innerText='Username taken, try another';return} users.push({u,p,bio:bio||'New creator on Ricky Rock 🔥'}); save(); }
+ else{ let f=users.find(x=>x.u===u&&x.p===p); if(!f){document.getElementById('authMsg').innerText='Wrong username/password';return} }
+ current=u; localStorage.setItem('rr_current',u); closeAuth(); updateTop(); renderFeed(); renderProfile(); alert('Welcome @'+u+' 🎉');
+}
+function updateTop(){document.getElementById('topAuthBtn').innerText=current?'@'+current+' • Log Out':'Sign In'; document.getElementById('topAuthBtn').onclick=()=>{if(current){current=null;localStorage.removeItem('rr_current');updateTop();renderProfile()}else openAuth()}}
+function askAdmin(){ let pw=prompt('Admin Only - Enter Admin Password:'); if(pw===ADMIN_PASS){isAdmin=true;localStorage.setItem('rr_admin','1');showTab('admin');renderAdmin()} else if(pw) alert('Wrong password. Money section is private.')}
+function logoutAdmin(){isAdmin=false;localStorage.removeItem('rr_admin');showTab('make');alert('Admin locked 🔒')}
+function renderAdmin(){ if(!isAdmin)return; let total=posts.length; let likes=posts.reduce((a,b)=>a+(b.likes||0),0); document.getElementById('adminContent').innerHTML=`<div style="background:#000;color:#fff;padding:16px;border-radius:16px"><h3 style="font-size:28px">UGX 0</h3><p>Total Earnings (Demo - Private)</p><p style="margin-top:10px">Total Posts: ${total} • Total Likes: ${likes} • Users: ${users.length}</p></div><p class="small" style="margin-top:10px">Only you see this. Users never see it.</p>`}
+function playTone(f,d=.2,type='sine'){ try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){} }
+function playBeat(){ document.getElementById('beatStatus').innerText='▶ Playing '+selectedGenre+' @ '+document.getElementById('tempo').value+' BPM...'; playTone(55,.4); setTimeout(()=>playTone(220,.2,'square'),200); setTimeout(()=>playTone(880,.15,'triangle'),400); }
+function fileToData(file,cb){ if(!file)return cb(null); let r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(file); }
+function createPost(){
+ if(!current){alert('Please Sign In first to post!');openAuth();return}
+ let title=document.getElementById('pTitle').value||'Untitled Beat';
+ let about=document.getElementById('pAbout').value||'New heat 🔥';
+ let priv=document.getElementById('pPrivacy').value;
+ let cFile=document.getElementById('pCover').files[0];
+ let aFile=document.getElementById('pAudio').files[0];
+ let vFile=document.getElementById('pVideo').files[0];
+ fileToData(cFile,cover=>{ fileToData(aFile,audio=>{ fileToData(vFile,video=>{
+   posts.unshift({id:Date.now(),user:current,title,about,privacy:priv,cover,audio,video,likes:0,comments:[],time:new Date().toLocaleString()});
+   save(); alert('Posted! Privacy: '+priv); showTab('feed');
+ })})});
+}
+function openPostFromBeat(){ showTab('post'); document.getElementById('pTitle').value=selectedGenre+' Beat - '+document.getElementById('tempo').value+' BPM'; }
+function addStory(){
+ if(!current){alert('Sign In first');openAuth();return}
+ let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*,video/*';
+ inp.onchange=e=>{ let f=e.target.files[0]; let r=new FileReader(); r.onload=ev=>{ let cap=prompt('Story caption:')||'🔥'; stories.unshift({user:current,media:ev.target.result,isVideo:f.type.includes('video'),cap,time:Date.now()}); save(); renderStories(); alert('Story posted! 24h'); }; r.readAsDataURL(f); }; inp.click();
+}
+function renderStories(){
+ let bar=document.getElementById('storyBar'); if(!bar) return;
+ stories=stories.filter(s=>Date.now()-s.time<24*60*60*1000); save();
+ bar.innerHTML=`<div onclick="addStory()" style="text-align:center;min-width:64px"><div style="width:58px;height:58px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px dashed #0071e3">+</div><div style="font-size:11px">Your Story</div></div>`+stories.map((s,i)=>`<div onclick="viewStory(${i})" style="text-align:center;min-width:64px"><div class="story-circle">${s.isVideo?'<div style="width:100%;height:100%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center">▶️</div>':`<img src="${s.media}">`}</div><div style="font-size:11px">@${s.user}</div></div>`).join('');
+}
+function viewStory(i){ let s=stories[i]; document.getElementById('storyUser').innerText='@'+s.user; document.getElementById('storyCap').innerText=s.cap; document.getElementById('storyMedia').innerHTML=s.isVideo?`<video controls autoplay style="width:100%;max-width:380px" src="${s.media}"></video>`:`<img src="${s.media}" style="width:100%;max-width:380px;border-radius:12px">`; document.getElementById('storyModal').classList.remove('hidden'); }
+function closeStory(){document.getElementById('storyModal').classList.add('hidden')}
+function renderFeed(){
+ renderStories();
+ let list=document.getElementById('feedList'); let f=document.getElementById('feedFilter').value;
+ let visible=posts.filter(p=>p.privacy==='public' || (p.privacy==='friends'&&current) || (p.user===current));
+ if(f==='video')visible=visible.filter(p=>p.video); if(f==='audio')visible=visible.filter(p=>!p.video);
+ if(!visible.length){list.innerHTML='<p class="small">No public posts yet. Be the first to post!</p>';}
+ else{ list.innerHTML=visible.map(p=>`<div class="post"><div class="flex"><div class="avatar">${p.user[0].toUpperCase()}</div><div><b>@${p.user}</b><div class="small">${p.time} • ${p.privacy==='public'?'🌍 Public':p.privacy==='friends'?'👥 Friends':'🔒 Private'}</div></div></div><h3 style="margin:8px 0 4px">${p.title}</h3><p style="font-size:13px;color:#555">${p.about}</p>${p.video?`<video controls src="${p.video}" style="margin-top:8px"></video>`:p.cover?`<img class="cover" src="${p.cover}">`:''}${p.audio?`<audio controls src="${p.audio}" style="width:100%;margin-top:8px"></audio>`:''}<div class="actions"><button onclick="likePost(${p.id})">❤️ ${p.likes||0}</button><button onclick="commentPost(${p.id})">💬 ${(p.comments||[]).length} Comments</button><button onclick="sharePost('${p.title}')">↗ Share</button></div><div class="small">${(p.comments||[]).map(c=>'<div><b>@'+c.u+':</b> '+c.t+'</div>').join('')}</div></div>`).join(''); }
+ let tr=document.getElementById('trending'); tr.innerHTML=posts.filter(p=>p.privacy==='public').slice(0,3).map(p=>`<div style="padding:10px 0;border-top:1px solid #eee"><b>${p.title}</b><div class="small">@${p.user} • ❤️ ${p.likes}</div></div>`).join('')||'No trending yet';
+}
+function likePost(id){ let p=posts.find(x=>x.id===id); p.likes=(p.likes||0)+1; save(); renderFeed(); }
+function commentPost(id){ if(!current){openAuth();return} let t=prompt('Add a comment:'); if(!t)return; let p=posts.find(x=>x.id===id); p.comments.push({u:current,t}); save(); renderFeed(); }
+function sharePost(title){ if(navigator.share)navigator.share({title:title,text:'Check my beat on Ricky Rock 🔥'}); else alert('Link copied: Ricky Rock - '+title); }
+function renderProfile(){
+ let box=document.getElementById('profileBox');
+ if(!current){box.innerHTML='<h2>Please Sign In</h2><p class="sub">Create account with Username + Password only.</p><button class="btn" onclick="openAuth()">Sign In / Create Account</button>'; document.getElementById('myPosts').innerHTML='';return}
+ let me=users.find(x=>x.u===current)||{bio:''};
+ let my=posts.filter(p=>p.user===current);
+ box.innerHTML=`<div class="flex"><div class="avatar" style="width:56px;height:56px;font-size:22px">${current[0].toUpperCase()}</div><div><h2>@${current}</h2><p class="sub">${me.bio}</p></div></div><p class="small">${my.length} projects • About: ${me.bio}</p><button class="btn btn-ghost" onclick="editBio()">Edit About / Bio</button>`;
+ document.getElementById('myPosts').innerHTML=my.map(p=>`<div style="padding:10px 0;border-top:1px solid #eee"><b>${p.title}</b> <span class="badge">${p.privacy}</span><div class="small">${p.about}</div>${p.video?`<video controls src="${p.video}" style="height:140px;margin-top:6px"></video>`:''}</div>`).join('')||'No projects yet. Go to Post tab.';
+}
+function editBio(){ let b=prompt('Edit your About / Bio:',users.find(x=>x.u===current)?.bio||''); if(b!==null){users.find(x=>x.u===current).bio=b;save();renderProfile()} }
+document.getElementById('genres').innerHTML=genres.map(g=>`<div class="chip ${g===selectedGenre?'active':''}" onclick="selectedGenre='${g}';document.querySelectorAll('#genres .chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">${g}</div>`).join('');
+document.getElementById('pads').innerHTML=padsData.map(p=>`<button class="pad" onclick="playTone(${100+Math.random()*500},.2,'square')">${p[1]}<div style="font-size:11px">${p[0]}</div></button>`).join('');
+document.getElementById('tempo').oninput=e=>{document.getElementById('tempov').innerText=e.target.value+' BPM'};
+updateTop(); renderFeed(); renderProfile();
+</script>
 </body>
 </html>
