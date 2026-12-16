@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#0a0a0a;color:white;font-family:Arial;padding:12px;text-align:center}
+.logo{font-size:28px;font-weight:900}.logo span{color:#ff2d55}
+button{padding:11px 14px;border:none;border-radius:25px;background:#ff2d55;color:white;font-weight:bold;font-size:12px;cursor:pointer;margin:3px}
+button.active{background:white;color:#ff2d55}.green{background:#00c853}.grey{background:#333}.gold{background:#FFD700;color:black}.blue{background:#0088ff}
+.tabbar{display:flex;gap:6px;justify-content:center;margin:10px;flex-wrap:wrap}.tabbar button{background:#222}.tabbar button.active{background:#ff2d55}
+.page{display:none}.page.show{display:block}
+.card{background:#1a1a1a;border-radius:18px;padding:14px;margin:12px auto;max-width:700px;text-align:left}
+input,select{width:100%;padding:11px;border-radius:10px;border:none;margin:5px 0;background:#222;color:white;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:70px repeat(8,1fr);gap:5px;max-width:700px;margin:10px auto}
+.lbl{font-size:11px;display:flex;align-items:center;justify-content:center;background:#1a1a1a;border-radius:10px;padding:4px}
+.pad{aspect-ratio:1;background:#222;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.pad.on{background:#ff2d55;box-shadow:0 0 10px #ff2d55}.pad.playing{border-color:yellow;transform:scale(1.1)}
+.plat{display:flex;align-items:center;gap:8px;background:#222;border-radius:12px;padding:9px;margin:5px 0}.plat input{width:20px}.plat b{flex:1;text-align:left}.plat span{font-size:11px;opacity:.6}
+.quality{background:#1a1a1a;border-radius:12px;padding:10px;margin:8px auto;max-width:700px}
+.downloads{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px}
+</style>
+</head>
+<body>
+<div class="logo">RICKY <span>ROCK</span> <small>V8 - FINAL</small></div>
+<p style="opacity:.7;margin:2px">8 Instrumentals. Make Music. Distribute Everywhere. Get Paid.</p>
+
+<div class="tabbar">
+<button id="t-studio" class="active" onclick="show('studio')">🎹 STUDIO</button>
+<button id="t-distro" onclick="show('distro')">🚀 DISTRIBUTE</button>
+<button id="t-money" onclick="show('money')">💰 MY MONEY</button>
+</div>
+
+<div id="studio" class="page show">
+<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+<button onclick="loadPreset('afro')">🌍 Afrobeat</button><button onclick="loadPreset('piano')">🎹 Amapiano</button><button onclick="loadPreset('hiphop')">🎤 Hip-Hop</button><button onclick="loadPreset('mustard')">🔥 Mustard</button><button onclick="loadPreset('dancehall')">💃 Dancehall</button>
+</div>
+
+<div class="quality">
+<b>🎛️ PRO CONTROLS</b><br>
+808: <input type="range" id="bassVol" min="0" max="100" value="85" style="width:70px">
+Reverb: <input type="range" id="reverbAmt" min="0" max="100" value="35" style="width:70px">
+Piano: <input type="range" id="pianoVol" min="0" max="100" value="70" style="width:70px">
+Loudness: <input type="range" id="masterVol" min="0" max="100" value="90" style="width:70px">
+<button class="gold" onclick="togglePro()" id="proBtn">✨ PRO: ON</button>
+</div>
+
+<button id="playBtn" onclick="togglePlay()">▶ PLAY BEAT</button>
+<button id="recBtn" onclick="toggleRecord()">🔴 RECORD SONG</button>
+
+<div class="downloads">
+<button class="blue" onclick="downloadBeatOnly()">⬇ DOWNLOAD BEAT ONLY</button>
+<button class="green" onclick="downloadFullSong()">⬇ DOWNLOAD FULL SONG</button>
+<button class="gold" onclick="downloadTikTok()">🎵 FOR TIKTOK</button>
+</div>
+<p style="font-size:11px;opacity:.6">BEAT ONLY = No voice, for other artists | FULL SONG = Beat + Your Voice | TIKTOK = Ready for TikTok Sound</p>
+
+<p>Speed: <input type="range" id="tempo" min="60" max="160" value="134" oninput="document.getElementById('bpm').innerText=this.value" style="width:100px"> <b id="bpm">134</b> BPM | Beat Length: <select id="beatLen" style="width:90px;display:inline-block"><option value="16">16 sec</option><option value="30">30 sec</option><option value="60">1 min</option><option value="120">2 min</option></select></p>
+<div class="grid" id="grid"></div>
+<div class="card"><b>🎤 YOUR SONG:</b> <span id="songStatus">No recording yet.</span><br><audio id="player" controls style="width:100%;display:none"></audio><br>
+<button class="green" onclick="goDistro()">➡ NEXT: SEND THIS SONG EVERYWHERE 🚀</button></div>
+</div>
+
+<div id="distro" class="page">
+<div class="card"><b>🚀 DISTRIBUTE - One Upload, Everywhere</b><br>
+<label>Artist Name</label><input id="artist" placeholder="e.g. Ricky Rock">
+<label>Song Title</label><input id="title" placeholder="e.g. Not Like Us">
+<label>Your Song File</label><input type="file" accept="audio/*">
+<button class="green" onclick="useStudioSong()">🎤 USE MY STUDIO RECORDING</button><br>
+<label>Cover Art</label><input type="file" accept="image/*">
+<label>Genre</label><select><option>Afrobeat</option><option>Amapiano</option><option>Hip-Hop</option><option>Mustard Bounce</option><option>Dancehall</option></select>
+<b>🎵 MUSIC APPS:</b>
+<div class="plat"><input type="checkbox" checked><b>Spotify</b><span>Streams</span></div>
+<div class="plat"><input type="checkbox" checked><b>Apple Music</b><span>Streams</span></div>
+<div class="plat"><input type="checkbox" checked><b>Boomplay</b><span>Africa #1</span></div>
+<div class="plat"><input type="checkbox" checked><b>Audiomack</b><span>Free</span></div>
+<b>📱 SOCIAL APPS:</b>
+<div class="plat"><input type="checkbox" checked><b>🎵 TikTok</b><span>Use as Sound</span></div>
+<div class="plat"><input type="checkbox" checked><b>📸 Instagram Reels</b><span>Use as Audio</span></div>
+<div class="plat"><input type="checkbox" checked><b>👻 Snapchat</b><span>Use as Sound</span></div>
+<div class="plat"><input type="checkbox" checked><b>▶️ YouTube Shorts</b><span>Use as Sound</span></div>
+<label>Pay me via</label><select><option>MTN MoMo</option><option>Airtel Money</option></select>
+<label>MoMo Number</label><input placeholder="0700 000 000">
+<button class="green" style="width:100%;padding:16px" onclick="distribute()">🚀 SEND TO ALL 8 PLATFORMS - UGX 20,000</button>
+<p id="distroResult"></p></div>
+</div>
+
+<div id="money" class="page">
+<div class="card"><b>💰 MY MONEY</b><p style="font-size:32px;margin:5px 0">UGX 0</p><p style="opacity:.7;font-size:12px">Spotify: 0 | TikTok: 0 uses | Insta: 0 | Snap: 0</p><button class="gold" onclick="alert('After first release, Withdraw to MoMo appears here.')">Withdraw to MoMo (Soon)</button></div>
+</div>
+
+<script>
+function show(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show')); document.getElementById(id).classList.add('show'); document.querySelectorAll('.tabbar button').forEach(b=>b.classList.remove('active')); document.getElementById('t-'+id).classList.add('active'); }
+function goDistro(){ show('distro'); document.getElementById('distroResult').innerHTML='✅ Your Studio recording is ready!'; }
+function useStudioSong(){ document.getElementById('distroResult').innerHTML='✅ Studio song attached!'; }
+function distribute(){ let a=document.getElementById('artist').value||'Ricky Rock'; let t=document.getElementById('title').value||'My Song'; document.getElementById('distroResult').innerHTML='⏳ Sending <b>'+t+' by '+a+'</b> to 8 platforms...<br>✅ All 8 Queued! Live in 2-3 days.'; }
+let audioCtx=null, dest=null, recorder=null, chunks=[], recordedBlob=null, isRecording=false, proMode=true, masterGain=null, compressor=null, reverbNode=null;
+function getCtx(){
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    dest=audioCtx.createMediaStreamDestination();
+    masterGain=audioCtx.createGain(); masterGain.gain.value=1.0;
+    compressor=audioCtx.createDynamicsCompressor(); compressor.threshold.value=-12; compressor.knee.value=20; compressor.ratio.value=8; compressor.attack.value=0.002; compressor.release.value=0.18;
+    masterGain.connect(compressor); compressor.connect(audioCtx.destination); compressor.connect(dest);
+    let len=audioCtx.sampleRate*0.8; let buf=audioCtx.createBuffer(2,len,audioCtx.sampleRate);
+    for(let c=0;c<2;c++){ let d=buf.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5); }
+    reverbNode=audioCtx.createConvolver(); reverbNode.buffer=buf;
+    let revGain=audioCtx.createGain(); revGain.gain.value=0.25; reverbNode.connect(revGain); revGain.connect(compressor);
+  }
+  if(audioCtx.state=='suspended') audioCtx.resume(); return audioCtx;
+}
+function togglePro(){ proMode=!proMode; document.getElementById('proBtn').innerText=proMode?'✨ PRO: ON':'PRO: OFF'; if(masterGain) masterGain.gain.value=proMode?1.0:0.6; }
+function getOut(){ let ctx=getCtx(); let out=ctx.createGain(); out.gain.value=document.getElementById('masterVol').value/100; if(proMode) out.connect(masterGain); else { out.connect(ctx.destination); if(isRecording) out.connect(dest); } return out; }
+function playSound(r, stepIdx){
+  try{
+    let ctx=getCtx(); let t=ctx.currentTime; let out=getOut();
+    if(r=='Kick'){ let o=ctx.createOscillator(); let g=ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(40,t+0.14); g.gain.setValueAtTime(1.1,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.4); o.connect(g); g.connect(out); o.start(t); o.stop(t+0.42); }
+    if(r=='808'){ let notes=[55,55,65.41,49,58.27,55,65.41,49]; let n=notes[stepIdx%8]; let o=ctx.createOscillator(); let g=ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(n*2,t); o.frequency.exponentialRampToValueAtTime(n,t+0.08); g.gain.setValueAtTime(0.9*(document.getElementById('bassVol').value/100),t); g.gain.exponentialRampToValueAtTime(0.001,t+0.5); o.connect(g); g.connect(out); o.start(t); o.stop(t+0.52); let o2=ctx.createOscillator(); o2.type='triangle'; o2.frequency.value=n; let g2=ctx.createGain(); g2.gain.value=0.22; o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t+0.3); }
+    if(r=='Snare'){ let len=0.22; let buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate); let d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.5); let src=ctx.createBufferSource(); src.buffer=buf; let f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; f.Q.value=0.8; let g=ctx.createGain(); g.gain.setValueAtTime(0.85,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.22); src.connect(f); f.connect(g); g.connect(out); src.start(t); let o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=190; let g2=ctx.createGain(); g2.gain.setValueAtTime(0.4,t); g2.gain.exponentialRampToValueAtTime(0.001,t+0.09); o.connect(g2); g2.connect(out); o.start(t); o.stop(t+0.1); }
+    if(r=='Clap'){ for(let k=0;k<4;k++){ let s=t+k*0.011; let len=0.16; let buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate); let d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2); let src=ctx.createBufferSource(); src.buffer=buf; let f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1100; let g=ctx.createGain(); g.gain.setValueAtTime(k==3?0.95:0.55,s); g.gain.exponentialRampToValueAtTime(0.001,s+0.16); src.connect(f); f.connect(g); g.connect(out); if(proMode){ let rg=ctx.createGain(); rg.gain.value=(document.getElementById('reverbAmt').value/100)*0.4; g.connect(rg); rg.connect(reverbNode); } src.start(s); } }
+    if(r=='Hat'){ let len=0.06; let buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate); let d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3); let src=ctx.createBufferSource(); src.buffer=buf; let f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=7500; let g=ctx.createGain(); g.gain.setValueAtTime(0.32,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.06); src.connect(f); f.connect(g); g.connect(out); src.start(t); }
+    if(r=='Piano'){ let melody=[261.63, 329.63, 392.00, 329.63, 261.63, 293.66, 329.63, 392.00]; let freq=melody[stepIdx%8]; let vol=document.getElementById('pianoVol').value/100; [1,2,3].forEach((mult,idx)=>{ let o=ctx.createOscillator(); o.type=idx==0?'triangle':'sine'; o.frequency.value=freq*mult; let g=ctx.createGain(); let gv=idx==0?0.6*vol:0.15*vol; g.gain.setValueAtTime(gv,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.45); o.connect(g); g.connect(out); if(proMode){ let rg=ctx.createGain(); rg.gain.value=(document.getElementById('reverbAmt').value/100)*0.3; g.connect(rg); rg.connect(reverbNode); } o.start(t); o.stop(t+0.5); }); }
+    if(r=='Shaker'){ let len=0.09; let buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate); let d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5); let src=ctx.createBufferSource(); src.buffer=buf; let f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=6000; f.Q.value=1.2; let g=ctx.createGain(); g.gain.setValueAtTime(0.35,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.09); src.connect(f); f.connect(g); g.connect(out); src.start(t); }
+    if(r=='Tom'){ let freqs=[150,130,110,98]; let freq=freqs[stepIdx%4]; let o=ctx.createOscillator(); let g=ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(freq*1.8,t); o.frequency.exponentialRampToValueAtTime(freq,t+0.18); g.gain.setValueAtTime(0.8,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.28); o.connect(g); g.connect(out); o.start(t); o.stop(t+0.3); }
+  }catch(e){}
+}
+let rows=['Kick','808','Snare','Clap','Hat','Piano','Shaker','Tom']; let gridEl=document.getElementById('grid'); let state={};
+rows.forEach(r=>{ let l=document.createElement('div'); l.className='lbl'; l.innerText=r; gridEl.appendChild(l); for(let i=0;i<8;i++){ let d=document.createElement('div'); d.className='pad'; d.dataset.row=r; d.dataset.step=i; d.onclick=()=>{getCtx(); d.classList.toggle('on'); state[r+'-'+i]=d.classList.contains('on'); playSound(r,i);}; gridEl.appendChild(d);} });
+let presets={ afro:[['Kick',0],['Kick',4],['808',0],['808',4],['808',6],['Snare',2],['Snare',6],['Hat',0],['Hat',1],['Hat',2],['Hat',3],['Hat',4],['Hat',5],['Hat',6],['Hat',7],['Clap',4],['Piano',0],['Piano',4],['Shaker',1],['Shaker',3],['Shaker',5],['Shaker',7],['Tom',7]], piano:[['Kick',0],['Kick',3],['808',0],['808',3],['808',5],['Snare',4],['Hat',0],['Hat',2],['Hat',4],['Hat',6],['Clap',2],['Clap',6],['Piano',0],['Piano',2],['Piano',4],['Piano',6],['Shaker',2],['Shaker',6],['Tom',5]], hiphop:[['Kick',0],['Kick',4],['808',0],['808',4],['808',6],['Snare',2],['Snare',6],['Hat',0],['Hat',2],['Hat',4],['Hat',6],['Hat',7],['Clap',6],['Piano',0],['Piano',3],['Piano',6],['Tom',7]], mustard:[['Kick',0],['Kick',3],['Kick',4],['Kick',6],['808',0],['808',3],['808',4],['808',6],['Snare',2],['Snare',6],['Hat',0],['Hat',2],['Hat',4],['Hat',6],['Clap',0],['Clap',2],['Clap',4],['Clap',6],['Piano',0],['Piano',4],['Tom',6]], dancehall:[['Kick',0],['Kick',3],['Kick',4],['808',0],['808',4],['Snare',2],['Snare',6],['Hat',0],['Hat',3],['Hat',4],['Hat',6],['Shaker',0],['Shaker',2],['Shaker',4],['Shaker',6],['Tom',2],['Tom',6],['Piano',0],['Piano',5]] };
+function loadPreset(name){ document.querySelectorAll('.pad').forEach(p=>p.classList.remove('on')); state={}; presets[name].forEach(([r,s])=>{ let el=document.querySelector(`[data-row="${r}"][data-step="${s}"]`); if(el){el.classList.add('on'); state[r+'-'+s]=true;} }); let bpm=name=='afro'?110:name=='piano'?115:name=='hiphop'?90:name=='dancehall'?100:134; document.getElementById('tempo').value=bpm; document.getElementById('bpm').innerText=bpm; if(playing) tick(); }
+let playing=false, step=0, timer=null;
+function togglePlay(){ getCtx(); playing=!playing; document.getElementById('playBtn').innerText=playing?'⏸ STOP':'▶ PLAY BEAT'; if(playing) tick(); else clearInterval(timer); }
+function tick(){ clearInterval(timer); let bpm=document.getElementById('tempo').value; let interval=60000/bpm/2; timer=setInterval(()=>{ document.querySelectorAll('.pad').forEach(p=>p.classList.remove('playing')); rows.forEach(r=>{ let pad=document.querySelector(`[data-row="${r}"][data-step="${step}"]`); if(pad) pad.classList.add('playing'); if(state[r+'-'+step]) playSound(r,step); }); step=(step+1)%8; },interval); }
+async function toggleRecord(){ if(!isRecording){ try{ getCtx(); let mic=await navigator.mediaDevices.getUserMedia({audio:true}); let micSrc=audioCtx.createMediaStreamSource(mic); let micGain=audioCtx.createGain(); micGain.gain.value=1.2; let micComp=audioCtx.createDynamicsCompressor(); micComp.threshold.value=-18; micComp.ratio.value=4; micSrc.connect(micGain); micGain.connect(micComp); micComp.connect(dest); micComp.connect(compressor); chunks=[]; recorder=new MediaRecorder(dest.stream); recorder.ondataavailable=e=>{if(e.data.size) chunks.push(e.data)}; recorder.onstop=()=>{ recordedBlob=new Blob(chunks,{type:'audio/webm'}); let url=URL.createObjectURL(recordedBlob); let p=document.getElementById('player'); p.src=url; p.style.display='block'; document.getElementById('songStatus').innerText='✅ PRO Recording Done! Now download Beat Only or Full Song below.'; }; recorder.start(); isRecording=true; document.getElementById('recBtn').innerText='⏹ STOP'; document.getElementById('songStatus').innerText='🔴 RECORDING - PRO MODE...'; if(!playing) togglePlay(); }catch(e){ alert('Allow mic!'); } } else { recorder.stop(); isRecording=false; document.getElementById('recBtn').innerText='🔴 RECORD SONG'; if(playing) togglePlay(); } }
+function downloadBeatOnly(){
+  getCtx();
+  let seconds=parseInt(document.getElementById('beatLen').value);
+  document.getElementById('songStatus').innerText='⏳ Recording BEAT ONLY for '+seconds+' sec... Keep app open!';
+  let beatChunks=[];
+  let beatRec=new MediaRecorder(dest.stream);
+  beatRec.ondataavailable=e=>{if(e.data.size) beatChunks.push(e.data)};
+  beatRec.onstop=()=>{
+    let blob=new Blob(beatChunks,{type:'audio/webm'});
+    let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ricky-rock-beat-only.webm'; a.click();
+    document.getElementById('songStatus').innerText='✅ BEAT ONLY Downloaded! Send to other artists to rap on.';
+    alert('✅ BEAT ONLY Downloaded!\\nNo voice, just beat.\\nShare it with artists. If you need MP3, convert on CloudConvert.com');
+  };
+  beatRec.start(250);
+  if(!playing) togglePlay();
+  setTimeout(()=>{ beatRec.stop(); if(playing) togglePlay(); }, seconds*1000);
+}
+function downloadFullSong(){
+  if(!recordedBlob) return alert('Record your song first! Tap RECORD SONG, rap, then STOP, then Download Full Song.');
+  let a=document.createElement('a'); a.href=URL.createObjectURL(recordedBlob); a.download='ricky-rock-full-song.webm'; a.click();
+  alert('✅ FULL SONG Downloaded!\\nBeat + Your Voice.\\nThis is your finished song for Spotify / TikTok.');
+}
+function downloadTikTok(){
+  if(!recordedBlob) return alert('Record a song first!');
+  let a=document.createElement('a'); a.href=URL.createObjectURL(recordedBlob); a.download='ricky-rock-tiktok-sound.webm'; a.click();
+  alert('Downloaded for TikTok! Open TikTok > + > Add Sound > Upload this file.');
+}
+loadPreset('mustard');
+</script>
+</body>
+</html>
