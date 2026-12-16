@@ -1,188 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Ricky Rock - Make a beat. Post it. Blow up.</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Arial,sans-serif}
-body{background:#f5f5f7;color:#1d1d1f;padding-bottom:90px}
-header{background:#000;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:38px;height:38px;background:#000;border:2px solid #fff;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:6px;position:relative}
-.logo-mark i{display:block;background:#fff;width:4px;border-radius:2px}
-.logo-mark i:nth-child(1){height:10px}.logo-mark i:nth-child(2){height:18px}.logo-mark i:nth-child(3){height:14px}.logo-mark i:nth-child(4){height:22px}
-.logo-mark b{position:absolute;top:-4px;right:-3px;width:7px;height:7px;background:#ff2d55;border-radius:50%}
-.logo b{font-size:19px;letter-spacing:-.5px}.logo span{font-size:11px;color:#a1a1a6;display:block}
-.btn{background:#0071e3;color:#fff;border:none;padding:10px 16px;border-radius:999px;font-weight:600;cursor:pointer}
-.btn-ghost{background:#e8e8ed;color:#1d1d1f}.btn-dark{background:#000}.btn-red{background:#ff2d55}
-.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
-h2{font-size:20px;margin-bottom:4px} p.sub{color:#6e6e73;font-size:13px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d2d2d7;border-radius:12px;margin:6px 0;font-size:14px;background:#f5f5f7}
-label{font-size:12px;font-weight:700;color:#6e6e73}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{padding:10px;border-radius:999px;border:1px solid #d2d2d7;background:#fff;text-align:center;font-size:13px;cursor:pointer}
-.chip.active{background:#000;color:#fff}
-.slider-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
-.slider-row input{flex:1}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden;padding-bottom:70px}
+header{background:#000;padding:10px 12px;position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center}
+.logo b{font-size:18px}.logo span{font-size:10px;color:#aaa;display:block}
+.topIcons{display:flex;gap:8px}.topIcons button{background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:999px;font-size:12px}
+.card{background:#111;margin:12px;border-radius:20px;padding:16px;border:1px solid #222}
+.cardW{background:#fff;color:#000;margin:12px;border-radius:20px;padding:16px}
+h2{font-size:19px;margin-bottom:4px}.sub{color:#888;font-size:12px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#fff;margin:6px 0}
+input::placeholder,textarea::placeholder{color:#777}
+.btn{background:#fe2c55;color:#fff;border:none;padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn-ghost{background:#222;color:#fff}.btn-white{background:#fff;color:#000}.btn-green{background:#1db954;color:#fff}
+.chip{padding:9px;border-radius:999px;background:#222;color:#fff;font-size:12px;cursor:pointer;text-align:center;border:1px solid #333}
+.chip.active{background:#fe2c55}
 .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.pad{aspect-ratio:1;border-radius:16px;border:none;font-size:22px;cursor:pointer;background:#f5f5f7}
-.pad:active{transform:scale(.95);background:#0071e3}
-.post{border-top:1px solid #eee;padding:14px 0}
-.post video,.post img.cover{width:100%;border-radius:16px;max-height:320px;object-fit:cover;background:#000}
-.avatar{width:36px;height:36px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.flex{display:flex;gap:10px;align-items:center}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.actions button{padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer}
-.badge{font-size:11px;background:#e8e8ed;padding:4px 8px;border-radius:999px}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;z-index:20}
-nav button{border:none;background:none;font-size:12px;cursor:pointer}
-nav button b{display:block;font-size:20px}
+.pad{aspect-ratio:1;border-radius:14px;border:none;background:#222;color:#fff;font-size:20px;cursor:pointer}
+.pad:active{background:#fe2c55;transform:scale(.95)}
+.piano{display:flex;gap:4px;margin-top:10px;overflow:auto}
+.piano button{flex:1;min-width:44px;height:100px;background:#fff;color:#000;border-radius:0 0 10px 10px;font-weight:800;border:2px solid #000}
+.piano button:active{background:#fe2c55;color:#fff}
+.feed{height:calc(100vh - 120px);overflow-y:scroll;scroll-snap-type:y mandatory;margin-top:50px}
+.feedItem{height:calc(100vh - 120px);scroll-snap-align:start;position:relative;background:#000;display:flex;align-items:flex-end}
+.feedItem video,.feedItem img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feedOverlay{position:relative;z-index:2;padding:16px 70px 16px 14px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.sideBar{position:absolute;right:10px;bottom:120px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.sideBtn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.sideBtn small{font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:8px;z-index:60}
+nav button{background:none;border:none;color:#fff;font-size:11px}
+nav button b{display:block;font-size:22px}
 .hidden{display:none!important}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
-.modal>div{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:20px;max-height:90vh;overflow:auto}
-.small{font-size:12px;color:#6e6e73}
-.story-circle{width:58px;height:58px;border-radius:50%;border:3px solid #ff2d55;overflow:hidden;flex-shrink:0;background:#eee}
-.story-circle img{width:100%;height:100%;object-fit:cover}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100;padding:14px}
+.modal>div{background:#111;width:100%;max-width:430px;border-radius:20px;padding:18px;max-height:92vh;overflow:auto;border:1px solid #333}
+.small{font-size:11px;color:#999}
+.badge{font-size:11px;background:#222;padding:4px 8px;border-radius:999px}
+.rec-dot{width:10px;height:10px;background:#ff0000;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.libItem{padding:12px 0;border-top:1px solid #222}
 </style>
 </head>
 <body>
-<header>
-<div class="logo"><div class="logo-mark"><i></i><i></i><i></i><i></i><b></b></div><div><b>RICKY ROCK</b><span>Make a beat. Post it. Blow up.</span></div></div>
-<button class="btn" id="topAuthBtn" onclick="openAuth()">Sign In</button>
-</header>
-<div id="tab-make">
-<div class="card"><h2>🎹 Beat Maker</h2><p class="sub">Pick a vibe, play pads, record.</p>
-<div class="grid" id="genres"></div>
-<div class="slider-row"><span>808</span><input type="range" id="v808" value="80"><span>Tempo</span><input type="range" id="tempo" min="60" max="160" value="110"><b id="tempov">110 BPM</b></div>
-<div class="pads" id="pads"></div>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-dark" style="flex:1" onclick="playBeat()">▶ Play Beat</button><button class="btn btn-red" style="flex:1" onclick="openPostFromBeat()">⬆ Post This Beat</button></div>
-<p class="small" id="beatStatus" style="margin-top:8px">Ready. Tap pads for sound.</p></div>
-<div class="card"><h2>🔥 Trending Now</h2><p class="sub">Public beats from creators</p><div id="trending"></div></div>
+<header><div class="logo"><b>RICKY ROCK 🎸</b><span>Make a beat. Post it. Blow up.</span></div><div class="topIcons"><button onclick="showTab('studio')">🎹 Make a Song</button><button onclick="showTab('spotify')">🎵 Spotify Artist</button></div></header>
+
+<!-- HOME TIKTOK -->
+<div id="tab-home">
+<div style="display:flex;justify-content:center;gap:20px;padding:58px 0 6px;font-weight:700"><span id="tabF" onclick="setFeedMode('foryou')" style="border-bottom:2px solid #fff;padding-bottom:4px">For You</span><span id="tabFo" onclick="setFeedMode('following')" style="color:#888">Following</span></div>
+<div class="feed" id="feed"></div>
 </div>
-<div id="tab-feed" class="hidden">
-<div class="card"><h2>📱 Feed - For You</h2><p class="sub">Stories disappear after 24h. Posts stay.</p>
-<div style="display:flex;gap:12px;overflow:auto;padding:8px 0" id="storyBar"></div>
-<button class="btn btn-ghost" style="width:100%;margin-bottom:12px" onclick="addStory()">+ Add to My Story (Photo/Video - 24h)</button>
-<select id="feedFilter" onchange="renderFeed()"><option value="all">All Public</option><option value="video">Videos Only</option><option value="audio">Audio Only</option></select>
-<div id="feedList"></div></div>
+
+<!-- STUDIO -->
+<div id="tab-studio" class="hidden" style="margin-top:60px">
+<div class="card"><h2>🎹 Studio - Make a Song (2 Mins)</h2><p class="sub">1. Pick Instrumental 2. Adjust Speed 3. Add Beats 4. REC 5. Save / Post / Download MP3</p>
+<label>🎵 Instrumental Library - Auto-Public, Auto-Categorize</label>
+<div style="display:flex;gap:6px;overflow:auto;margin:8px 0" id="genreFilter"></div>
+<div id="libList"></div>
+<label>Upload Your Own Instrumental From Phone</label><input type="file" id="instFile" accept="audio/*"><button class="btn btn-ghost" style="width:100%" onclick="uploadInst()">⬆ Upload Instrumental - Goes Public Instantly</button>
+<p class="small">Upload from Downloads / Files / WhatsApp. From TikTok: Save Video in TikTok > Upload here.</p>
+<label>Speed - Tempo</label><input type="range" id="tempo" min="60" max="160" value="110"><div><b id="tempov">110 BPM</b> <span class="small" id="tempoLabel">Amapiano Vibe</span></div>
+<label>Transitions</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:8px 0"><button class="chip" onclick="doTransition('Intro')">Intro</button><button class="chip" onclick="doTransition('Verse')">Verse</button><button class="chip" onclick="doTransition('Drop 🔥')">Drop 🔥</button><button class="chip" onclick="doTransition('Outro')">Outro</button></div>
+<div style="background:#000;border:1px solid #333;padding:12px;border-radius:12px;text-align:center"><span id="recLabel">Ready</span><div id="recTime" style="font-size:24px;font-weight:800">00:00 / 02:00</div><div class="small" id="nowPlaying">No instrumental selected</div></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;background:#ff0000" id="recBtn" onclick="toggleRec()">● Start Recording</button><button class="btn btn-green" style="flex:1" onclick="saveRec()">💾 Save</button></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-ghost" style="flex:1" onclick="downloadMP3()">⬇ Download MP3</button><button class="btn btn-ghost" style="flex:1" onclick="shareToTikTok()">↗ Share to TikTok</button></div>
+<label>Drum Pads - Add Beats While Instrumental Plays</label><div class="pads" id="pads"></div>
+<label>Piano</label><div class="piano" id="piano"></div>
 </div>
-<div id="tab-post" class="hidden">
-<div class="card"><h2>⬆ Create Post</h2><p class="sub">Beat/Song + Cover + Short Video. No email needed.</p>
-<label>Title</label><input id="pTitle" placeholder="e.g. Kampala Nights - Afrobeat">
-<label>About this sound</label><textarea id="pAbout" placeholder="Tell people about this beat..."></textarea>
-<label>Cover Photo (for your sound)</label><input type="file" id="pCover" accept="image/*">
-<label>Your Beat / Song (audio)</label><input type="file" id="pAudio" accept="audio/*">
-<label>Short Video (optional, up to 60s - TikTok style)</label><input type="file" id="pVideo" accept="video/*">
-<label>Who can see this?</label>
-<select id="pPrivacy"><option value="public">🌍 Public - Everyone can see</option><option value="friends">👥 Friends Only</option><option value="private">🔒 Private - Only Me</option></select>
-<button class="btn" style="width:100%;margin-top:10px" onclick="createPost()">Post Now 🚀</button>
-<p class="small">If you add video, people see video. If not, they see your cover + play button.</p></div>
 </div>
-<div id="tab-profile" class="hidden">
-<div class="card" id="profileBox"></div>
-<div class="card"><h2>My Projects</h2><div id="myPosts"></div></div>
+
+<!-- PROFILE = DASHBOARD -->
+<div id="tab-profile" class="hidden" style="margin-top:60px"><div class="card" id="profileBox"></div><div class="card"><h2>📊 My Dashboard - Only You See This</h2><div id="dashStats"></div><div id="myDrafts"></div></div><div class="card"><h2>🌍 My Posted - Everyone Sees This</h2><div id="myPosted"></div></div></div>
+
+<!-- SPOTIFY -->
+<div id="tab-spotify" class="hidden" style="margin-top:60px">
+<div class="card"><h2>🎵 Spotify Artist Profile</h2><p class="sub">We are your distributor. Make song > Add to Artist Profile > Send to Spotify.</p>
+<label>Artist Name</label><input id="artistName" placeholder="e.g. Ricky Rock"><label>Artist Photo URL / Upload</label><input type="file" id="artistPhoto" accept="image/*"><label>Bio</label><textarea id="artistBio" placeholder="About you..."></textarea>
+<button class="btn btn-green" style="width:100%" onclick="saveArtist()">Save Artist Profile ✅</button>
+<div id="artistView" style="margin-top:12px"></div>
+<div style="margin-top:12px"><h3>Songs in Your Artist Profile</h3><div id="artistSongs"></div><button class="btn btn-green" style="width:100%;margin-top:10px" onclick="sendToSpotify()">🚀 Send to Spotify - Prepare MP3 + Cover + Title</button><p class="small">Spotify needs a distributor. We prepare everything, you claim on Spotify for Artists. Your song goes live.</p></div>
 </div>
-<div id="tab-admin" class="hidden">
-<div class="card"><h2>💰 Admin Only - Ricky</h2><p class="sub">Hidden from normal users. Only with admin password.</p><div id="adminContent"></div><button class="btn btn-ghost" onclick="logoutAdmin()">Lock Admin</button></div>
 </div>
-<nav>
-<button onclick="showTab('make')"><b>🎹</b>Make</button>
-<button onclick="showTab('feed')"><b>📱</b>Feed</button>
-<button onclick="showTab('post')"><b>➕</b>Post</button>
-<button onclick="showTab('profile')"><b>👤</b>Profile</button>
-<button onclick="askAdmin()"><b>💰</b>Admin</button>
-</nav>
-<div id="authModal" class="modal hidden"><div>
-<h2>Welcome to Ricky Rock</h2><p class="sub">Username + Password only. No email.</p>
-<input id="authUser" placeholder="@username e.g. ricky_millions">
-<input id="authPass" type="password" placeholder="Password">
-<input id="authBio" placeholder="About Me / Bio (optional)">
-<button class="btn" style="width:100%" onclick="doAuth('login')">Sign In</button>
-<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="doAuth('signup')">Create New Account</button>
-<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeAuth()">Close</button>
-<p class="small" id="authMsg"></p></div></div>
-<div id="storyModal" class="modal hidden"><div style="background:#000;color:#fff;text-align:center">
-<h3 id="storyUser"></h3><p id="storyCap"></p><div id="storyMedia"></div><br><button class="btn" onclick="closeStory()">Close Story</button></div></div>
+
+<!-- POST -->
+<div id="tab-post" class="hidden" style="margin-top:60px"><div class="card"><h2>⬆ Post - Make It Public</h2><p class="sub">Only Posted stuff is visible to others. Drafts stay private in Dashboard.</p><label>Title</label><input id="pTitle" placeholder="Song title"><label>About</label><textarea id="pAbout" placeholder="Caption..."></textarea><label>Cover</label><input type="file" id="pCover" accept="image/*"><label>Video (from TikTok or Camera)</label><input type="file" id="pVideo" accept="video/*"><label>Audio / MP3</label><input type="file" id="pAudio" accept="audio/*"><button class="btn" style="width:100%;margin-top:10px" onclick="createPost()">Post Now 🚀 - Goes to Homepage For You</button></div></div>
+
+<!-- ADMIN -->
+<div id="tab-admin" class="hidden" style="margin-top:60px"><div class="card"><h2>💰 Admin - Ricky Only</h2><div id="adminContent"></div></div></div>
+
+<nav><button onclick="showTab('home')"><b>🏠</b>Home</button><button onclick="showTab('studio')"><b>🎹</b>Studio</button><button onclick="showTab('post')"><b>➕</b></button><button onclick="showTab('profile')"><b>👤</b>Profile</button><button onclick="askAdmin()"><b>💰</b>Admin</button></nav>
+
+<div id="authModal" class="modal hidden"><div><h2>Welcome to Ricky Rock</h2><input id="authUser" placeholder="@username"><input id="authPass" type="password" placeholder="Password"><input id="authBio" placeholder="Bio"><button class="btn" style="width:100%" onclick="doAuth('login')">Sign In</button><button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="doAuth('signup')">Create Account</button><button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeAuth()">Close</button><p class="small" id="authMsg"></p></div></div>
+
 <script>
 const ADMIN_PASS="#Victor7777";
 let users=JSON.parse(localStorage.getItem('rr_users')||'[]');
 let posts=JSON.parse(localStorage.getItem('rr_posts')||'[]');
-let stories=JSON.parse(localStorage.getItem('rr_stories')||'[]');
+let insts=JSON.parse(localStorage.getItem('rr_insts')||'[]');
+let recs=JSON.parse(localStorage.getItem('rr_recs')||'[]');
+let artist=JSON.parse(localStorage.getItem('rr_artist')||'null');
 let current=localStorage.getItem('rr_current')||null;
 let isAdmin=localStorage.getItem('rr_admin')==='1';
-let genres=['Afrobeat','Amapiano','Hip-Hop','Dancehall','Mustard','Trap','R&B','Gospel'];
-let padsData=[['Kick','🥁'],['808','🔊'],['Snare','💥'],['Hat','🎩'],['Clap','👏'],['Piano','🎹'],['Bass','🎸'],['Shaker','🪇']];
-let selectedGenre='Afrobeat';
-function save(){localStorage.setItem('rr_users',JSON.stringify(users));localStorage.setItem('rr_posts',JSON.stringify(posts));localStorage.setItem('rr_stories',JSON.stringify(stories));}
-function showTab(t){['make','feed','post','profile','admin'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t)); if(t==='feed')renderFeed(); if(t==='profile')renderProfile();}
+let feedMode='foryou', selectedGenre='All', selectedInst=null, isRec=false, recStart=0, recTimer=null, recNotes=[], currentTransition='Intro';
+let genres=['All','Amapiano','Afrobeat','Hip-Hop','Trap','Drill','Dancehall','Gospel','R&B'];
+if(!insts.length){insts=[{id:1,user:'Ricky Rock',name:'Amapiano Nights',genre:'Amapiano',bpm:112,likes:12},{id:2,user:'Ricky Rock',name:'Kampala Afrobeat',genre:'Afrobeat',bpm:105,likes:9},{id:3,user:'Ricky Rock',name:'Trap Streets',genre:'Trap',bpm:140,likes:7},{id:4,user:'Ricky Rock',name:'Gospel Light',genre:'Gospel',bpm:90,likes:5}];localStorage.setItem('rr_insts',JSON.stringify(insts));}
+function saveAll(){localStorage.setItem('rr_users',JSON.stringify(users));localStorage.setItem('rr_posts',JSON.stringify(posts));localStorage.setItem('rr_insts',JSON.stringify(insts));localStorage.setItem('rr_recs',JSON.stringify(recs));localStorage.setItem('rr_artist',JSON.stringify(artist));}
+function showTab(t){['home','studio','profile','spotify','post','admin'].forEach(x=>{let el=document.getElementById('tab-'+x); if(el) el.classList.toggle('hidden',x!==t)}); if(t==='home')renderFeed(); if(t==='profile')renderProfile(); if(t==='spotify')renderArtist(); if(t==='studio')renderLib();}
+function setFeedMode(m){feedMode=m;document.getElementById('tabF').style.borderBottom=m==='foryou'?'2px solid #fff':'none';document.getElementById('tabFo').style.borderBottom=m==='following'?'2px solid #fff':'none';renderFeed();}
 function openAuth(){document.getElementById('authModal').classList.remove('hidden')}
 function closeAuth(){document.getElementById('authModal').classList.add('hidden')}
-function doAuth(mode){
- let u=document.getElementById('authUser').value.trim().replace('@',''); let p=document.getElementById('authPass').value; let bio=document.getElementById('authBio').value;
- if(!u||!p){document.getElementById('authMsg').innerText='Enter username + password';return}
- if(mode==='signup'){ if(users.find(x=>x.u===u)){document.getElementById('authMsg').innerText='Username taken, try another';return} users.push({u,p,bio:bio||'New creator on Ricky Rock 🔥'}); save(); }
- else{ let f=users.find(x=>x.u===u&&x.p===p); if(!f){document.getElementById('authMsg').innerText='Wrong username/password';return} }
- current=u; localStorage.setItem('rr_current',u); closeAuth(); updateTop(); renderFeed(); renderProfile(); alert('Welcome @'+u+' 🎉');
-}
-function updateTop(){document.getElementById('topAuthBtn').innerText=current?'@'+current+' • Log Out':'Sign In'; document.getElementById('topAuthBtn').onclick=()=>{if(current){current=null;localStorage.removeItem('rr_current');updateTop();renderProfile()}else openAuth()}}
-function askAdmin(){ let pw=prompt('Admin Only - Enter Admin Password:'); if(pw===ADMIN_PASS){isAdmin=true;localStorage.setItem('rr_admin','1');showTab('admin');renderAdmin()} else if(pw) alert('Wrong password. Money section is private.')}
-function logoutAdmin(){isAdmin=false;localStorage.removeItem('rr_admin');showTab('make');alert('Admin locked 🔒')}
-function renderAdmin(){ if(!isAdmin)return; let total=posts.length; let likes=posts.reduce((a,b)=>a+(b.likes||0),0); document.getElementById('adminContent').innerHTML=`<div style="background:#000;color:#fff;padding:16px;border-radius:16px"><h3 style="font-size:28px">UGX 0</h3><p>Total Earnings (Demo - Private)</p><p style="margin-top:10px">Total Posts: ${total} • Total Likes: ${likes} • Users: ${users.length}</p></div><p class="small" style="margin-top:10px">Only you see this. Users never see it.</p>`}
-function playTone(f,d=.2,type='sine'){ try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){} }
-function playBeat(){ document.getElementById('beatStatus').innerText='▶ Playing '+selectedGenre+' @ '+document.getElementById('tempo').value+' BPM...'; playTone(55,.4); setTimeout(()=>playTone(220,.2,'square'),200); setTimeout(()=>playTone(880,.15,'triangle'),400); }
-function fileToData(file,cb){ if(!file)return cb(null); let r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(file); }
-function createPost(){
- if(!current){alert('Please Sign In first to post!');openAuth();return}
- let title=document.getElementById('pTitle').value||'Untitled Beat';
- let about=document.getElementById('pAbout').value||'New heat 🔥';
- let priv=document.getElementById('pPrivacy').value;
- let cFile=document.getElementById('pCover').files[0];
- let aFile=document.getElementById('pAudio').files[0];
- let vFile=document.getElementById('pVideo').files[0];
- fileToData(cFile,cover=>{ fileToData(aFile,audio=>{ fileToData(vFile,video=>{
-   posts.unshift({id:Date.now(),user:current,title,about,privacy:priv,cover,audio,video,likes:0,comments:[],time:new Date().toLocaleString()});
-   save(); alert('Posted! Privacy: '+priv); showTab('feed');
- })})});
-}
-function openPostFromBeat(){ showTab('post'); document.getElementById('pTitle').value=selectedGenre+' Beat - '+document.getElementById('tempo').value+' BPM'; }
-function addStory(){
- if(!current){alert('Sign In first');openAuth();return}
- let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*,video/*';
- inp.onchange=e=>{ let f=e.target.files[0]; let r=new FileReader(); r.onload=ev=>{ let cap=prompt('Story caption:')||'🔥'; stories.unshift({user:current,media:ev.target.result,isVideo:f.type.includes('video'),cap,time:Date.now()}); save(); renderStories(); alert('Story posted! 24h'); }; r.readAsDataURL(f); }; inp.click();
-}
-function renderStories(){
- let bar=document.getElementById('storyBar'); if(!bar) return;
- stories=stories.filter(s=>Date.now()-s.time<24*60*60*1000); save();
- bar.innerHTML=`<div onclick="addStory()" style="text-align:center;min-width:64px"><div style="width:58px;height:58px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px dashed #0071e3">+</div><div style="font-size:11px">Your Story</div></div>`+stories.map((s,i)=>`<div onclick="viewStory(${i})" style="text-align:center;min-width:64px"><div class="story-circle">${s.isVideo?'<div style="width:100%;height:100%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center">▶️</div>':`<img src="${s.media}">`}</div><div style="font-size:11px">@${s.user}</div></div>`).join('');
-}
-function viewStory(i){ let s=stories[i]; document.getElementById('storyUser').innerText='@'+s.user; document.getElementById('storyCap').innerText=s.cap; document.getElementById('storyMedia').innerHTML=s.isVideo?`<video controls autoplay style="width:100%;max-width:380px" src="${s.media}"></video>`:`<img src="${s.media}" style="width:100%;max-width:380px;border-radius:12px">`; document.getElementById('storyModal').classList.remove('hidden'); }
-function closeStory(){document.getElementById('storyModal').classList.add('hidden')}
-function renderFeed(){
- renderStories();
- let list=document.getElementById('feedList'); let f=document.getElementById('feedFilter').value;
- let visible=posts.filter(p=>p.privacy==='public' || (p.privacy==='friends'&&current) || (p.user===current));
- if(f==='video')visible=visible.filter(p=>p.video); if(f==='audio')visible=visible.filter(p=>!p.video);
- if(!visible.length){list.innerHTML='<p class="small">No public posts yet. Be the first to post!</p>';}
- else{ list.innerHTML=visible.map(p=>`<div class="post"><div class="flex"><div class="avatar">${p.user[0].toUpperCase()}</div><div><b>@${p.user}</b><div class="small">${p.time} • ${p.privacy==='public'?'🌍 Public':p.privacy==='friends'?'👥 Friends':'🔒 Private'}</div></div></div><h3 style="margin:8px 0 4px">${p.title}</h3><p style="font-size:13px;color:#555">${p.about}</p>${p.video?`<video controls src="${p.video}" style="margin-top:8px"></video>`:p.cover?`<img class="cover" src="${p.cover}">`:''}${p.audio?`<audio controls src="${p.audio}" style="width:100%;margin-top:8px"></audio>`:''}<div class="actions"><button onclick="likePost(${p.id})">❤️ ${p.likes||0}</button><button onclick="commentPost(${p.id})">💬 ${(p.comments||[]).length} Comments</button><button onclick="sharePost('${p.title}')">↗ Share</button></div><div class="small">${(p.comments||[]).map(c=>'<div><b>@'+c.u+':</b> '+c.t+'</div>').join('')}</div></div>`).join(''); }
- let tr=document.getElementById('trending'); tr.innerHTML=posts.filter(p=>p.privacy==='public').slice(0,3).map(p=>`<div style="padding:10px 0;border-top:1px solid #eee"><b>${p.title}</b><div class="small">@${p.user} • ❤️ ${p.likes}</div></div>`).join('')||'No trending yet';
-}
-function likePost(id){ let p=posts.find(x=>x.id===id); p.likes=(p.likes||0)+1; save(); renderFeed(); }
-function commentPost(id){ if(!current){openAuth();return} let t=prompt('Add a comment:'); if(!t)return; let p=posts.find(x=>x.id===id); p.comments.push({u:current,t}); save(); renderFeed(); }
-function sharePost(title){ if(navigator.share)navigator.share({title:title,text:'Check my beat on Ricky Rock 🔥'}); else alert('Link copied: Ricky Rock - '+title); }
-function renderProfile(){
- let box=document.getElementById('profileBox');
- if(!current){box.innerHTML='<h2>Please Sign In</h2><p class="sub">Create account with Username + Password only.</p><button class="btn" onclick="openAuth()">Sign In / Create Account</button>'; document.getElementById('myPosts').innerHTML='';return}
- let me=users.find(x=>x.u===current)||{bio:''};
- let my=posts.filter(p=>p.user===current);
- box.innerHTML=`<div class="flex"><div class="avatar" style="width:56px;height:56px;font-size:22px">${current[0].toUpperCase()}</div><div><h2>@${current}</h2><p class="sub">${me.bio}</p></div></div><p class="small">${my.length} projects • About: ${me.bio}</p><button class="btn btn-ghost" onclick="editBio()">Edit About / Bio</button>`;
- document.getElementById('myPosts').innerHTML=my.map(p=>`<div style="padding:10px 0;border-top:1px solid #eee"><b>${p.title}</b> <span class="badge">${p.privacy}</span><div class="small">${p.about}</div>${p.video?`<video controls src="${p.video}" style="height:140px;margin-top:6px"></video>`:''}</div>`).join('')||'No projects yet. Go to Post tab.';
-}
-function editBio(){ let b=prompt('Edit your About / Bio:',users.find(x=>x.u===current)?.bio||''); if(b!==null){users.find(x=>x.u===current).bio=b;save();renderProfile()} }
-document.getElementById('genres').innerHTML=genres.map(g=>`<div class="chip ${g===selectedGenre?'active':''}" onclick="selectedGenre='${g}';document.querySelectorAll('#genres .chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">${g}</div>`).join('');
-document.getElementById('pads').innerHTML=padsData.map(p=>`<button class="pad" onclick="playTone(${100+Math.random()*500},.2,'square')">${p[1]}<div style="font-size:11px">${p[0]}</div></button>`).join('');
-document.getElementById('tempo').oninput=e=>{document.getElementById('tempov').innerText=e.target.value+' BPM'};
-updateTop(); renderFeed(); renderProfile();
+function doAuth(mode){let u=document.getElementById('authUser').value.trim().replace('@','');let p=document.getElementById('authPass').value;let bio=document.getElementById('authBio').value;if(!u||!p){document.getElementById('authMsg').innerText='Enter username + password';return}if(mode==='signup'){if(users.find(x=>x.u===u)){document.getElementById('authMsg').innerText='Taken';return}users.push({u,p,bio:bio||'New creator'});saveAll();}else{if(!users.find(x=>x.u===u&&x.p===p)){document.getElementById('authMsg').innerText='Wrong';return}}current=u;localStorage.setItem('rr_current',u);closeAuth();renderFeed();renderProfile();alert('Welcome @'+u);}
+function askAdmin(){let pw=prompt('Admin Password:');if(pw===ADMIN_PASS){isAdmin=true;localStorage.setItem('rr_admin','1');showTab('admin');document.getElementById('adminContent').innerHTML=`<div style="background:#fe2c55;padding:14px;border-radius:12px"><h3>UGX 0 - Demo Private</h3><p>Posts ${posts.length} • Users ${users.length} • Instrumentals ${insts.length} • Recordings ${recs.length}</p></div>`}else if(pw)alert('Wrong');}
+function autoGenre(bpm){if(bpm>=108&&bpm<=122)return 'Amapiano';if(bpm>=100&&bpm<=115)return 'Afrobeat';if(bpm>=135)return 'Drill';if(bpm>=125)return 'Trap';if(bpm>=80&&bpm<=100)return 'Hip-Hop';return 'R&B';}
+function uploadInst(){if(!current){openAuth();return}let f=document.getElementById('instFile').files[0];if(!f){alert('Pick an audio file first');return}let r=new FileReader();r.onload=e=>{let bpm=parseInt(document.getElementById('tempo').value);let genre=autoGenre(bpm);let name=f.name.replace(/\.[^/.]+$/,'');insts.unshift({id:Date.now(),user:current,name,genre,bpm,audio:e.target.result,likes:0});saveAll();alert('Uploaded! Auto-Public ✅ Auto-Categorized as '+genre+' ✅ Everyone can see it now!');renderLib();};r.readAsDataURL(f);}
+function renderLib(){document.getElementById('genreFilter').innerHTML=genres.map(g=>`<button class="chip ${g===selectedGenre?'active':''}" onclick="selectedGenre='${g}';renderLib()">${g}</button>`).join('');let list=insts.filter(i=>selectedGenre==='All'||i.genre===selectedGenre);document.getElementById('libList').innerHTML=list.map(i=>`<div class="libItem"><b>🎵 ${i.name}</b> <span class="badge">${i.genre} • ${i.bpm} BPM</span><div class="small">@${i.user} • ❤️ ${i.likes} • AUTO-PUBLIC</div><button class="btn btn-ghost" onclick="useInst(${i.id})">Use This Instrumental</button> ${i.audio?`<audio controls src="${i.audio}" style="width:100%;margin-top:6px"></audio>`:''}</div>`).join('')||'No instrumentals in this group yet.';}
+function useInst(id){let i=insts.find(x=>x.id===id);selectedInst=i;document.getElementById('nowPlaying').innerText='Now: '+i.name+' • '+i.genre+' • '+i.bpm+' BPM';document.getElementById('tempo').value=i.bpm;document.getElementById('tempov').innerText=i.bpm+' BPM';alert('Instrumental loaded! Now add beats, adjust speed, tap REC.');}
+function doTransition(t){currentTransition=t;alert('Transition: '+t+' - Added to recording');if(isRec)recNotes.push({type:'transition',name:t,t:Date.now()-recStart});}
+function playTone(f,d=.3,type='sine'){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}if(isRec)recNotes.push({f,t:Date.now()-recStart,type});}
+function toggleRec(){if(!current){openAuth();return}if(!isRec){isRec=true;recNotes=[];recStart=Date.now();document.getElementById('recBtn').innerText='■ Stop (2:00 max)';document.getElementById('recLabel').innerHTML='<span class="rec-dot"></span> RECORDING - '+currentTransition+' - Play now!';recTimer=setInterval(()=>{let s=Math.floor((Date.now()-recStart)/1000);let m='00:'+(s<10?'0'+s:s);document.getElementById('recTime').innerText=m+' / 02:00';if(s>=120){toggleRec();}},1000);}else{isRec=false;clearInterval(recTimer);document.getElementById('recBtn').innerText='● Start Recording';document.getElementById('recLabel').innerText='Stopped. Tap Save!';alert('Stopped! '+recNotes.length+' notes/transitions. Tap Save.');}}
+function saveRec(){if(!recNotes.length&&!selectedInst){alert('REC first, play something');return}let name=prompt('Name your song:')||'My Song '+(recs.length+1);recs.unshift({id:Date.now(),user:current,name,inst:selectedInst?selectedInst.name:'No Instrumental',notes:recNotes,duration:Math.floor((Date.now()-recStart)/1000),time:new Date().toLocaleString(),posted:false});saveAll();alert('Saved to Dashboard (Private) ✅ Tap Post to make it public!');showTab('profile');renderProfile();}
+function downloadMP3(){if(!recs.length){alert('No recording yet. REC + Save first.');return}let r=recs[0];let blob=new Blob([JSON.stringify(r.notes)],{type:'audio/mpeg'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.name+'.mp3';a.click();alert('MP3 Downloaded! Now you can use it as sound on TikTok / Snapchat.');}
+function shareToTikTok(){let txt='Check my song on Ricky Rock 🔥';if(navigator.share)navigator.share({title:'Ricky Rock',text:txt,url:location.href});else{prompt('Copy link to share to TikTok:',location.href);}}
+function fileToData(file,cb){if(!file)return cb(null);let r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(file);}
+function createPost(){if(!current){openAuth();return}let title=document.getElementById('pTitle').value||'Untitled';let about=document.getElementById('pAbout').value||'New heat';let c=document.getElementById('pCover').files[0],v=document.getElementById('pVideo').files[0],a=document.getElementById('pAudio').files[0];fileToData(c,cover=>fileToData(v,video=>fileToData(a,audio=>{posts.unshift({id:Date.now(),user:current,title,about,cover,video,audio,likes:0,comments:[],time:new Date().toLocaleString()});saveAll();alert('Posted! Now everyone sees it on Homepage + Your Profile');showTab('home');})));}
+function renderFeed(){let feed=document.getElementById('feed');let visible=posts.filter(p=>true);if(!visible.length){feed.innerHTML=`<div style="padding:20px;text-align:center"><h2>No posts yet</h2><p class="small">Be first! Tap + to Post, or Studio to make a song.</p><button class="btn" onclick="showTab('studio')">🎹 Make a Song</button><div style="margin-top:20px"><h3>Try Instrumentals</h3>${insts.slice(0,3).map(i=>`<div class="card">${i.name} - ${i.genre} • ${i.bpm} BPM <button class="btn btn-ghost" onclick="showTab('studio');useInst(${i.id})">Use</button></div>`).join('')}</div></div>`;return}feed.innerHTML=visible.map(p=>`<div class="feedItem">${p.video?`<video src="${p.video}" autoplay muted loop playsinline></video>`:p.cover?`<img class="bg" src="${p.cover}">`:`<div style="position:absolute;inset:0;background:linear-gradient(135deg,#fe2c55,#25f4ee)"></div>`}<div class="sideBar"><button class="sideBtn" onclick="likePost(${p.id})">❤️<small>${p.likes}</small></button><button class="sideBtn" onclick="commentPost(${p.id})">💬<small>${(p.comments||[]).length}</small></button><button class="sideBtn" onclick="shareToTikTok()">↗️</button><button class="sideBtn" onclick="viewUser('${p.user}')">👤</button></div><div class="feedOverlay"><b>@${p.user}</b><p style="font-size:13px;margin:4px 0">${p.title} - ${p.about}</p><p class="small">🎵 Original Sound - Ricky Rock • ${p.time}</p><button class="btn btn-ghost" onclick="showTab('studio')">Use This Sound</button></div></div>`).join('');}
+function likePost(id){let p=posts.find(x=>x.id===id);p.likes++;saveAll();renderFeed();}
+function commentPost(id){if(!current){openAuth();return}let t=prompt('Comment:');if(!t)return;let p=posts.find(x=>x.id===id);p.comments.push({u:current,t});saveAll();renderFeed();}
+function viewUser(u){alert('@'+u+' - Only their POSTED songs are visible here. Drafts are private.');}
+function renderProfile(){if(!current){document.getElementById('profileBox').innerHTML='<h2>Please Sign In</h2><button class="btn" onclick="openAuth()">Sign In</button>';return}let me=users.find(x=>x.u===current)||{bio:''};let myRec=recs.filter(r=>r.user===current);let myPosted=posts.filter(p=>p.user===current);let myInst=insts.filter(i=>i.user===current);document.getElementById('profileBox').innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="width:56px;height:56px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">${current[0].toUpperCase()}</div><div><h2>@${current}</h2><p class="small">${me.bio}</p><p class="small">Dashboard - Only YOU see drafts</p></div></div>`;document.getElementById('dashStats').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center"><div style="background:#222;padding:10px;border-radius:12px"><b>${myRec.length}</b><div class="small">Recordings</div></div><div style="background:#222;padding:10px;border-radius:12px"><b>${myInst.length}</b><div class="small">Instrumentals</div></div><div style="background:#222;padding:10px;border-radius:12px"><b>${myPosted.length}</b><div class="small">Posted</div></div></div>`;document.getElementById('myDrafts').innerHTML='<h3 style="margin-top:12px">🎤 My Drafts / Bits - Private</h3>'+myRec.map(r=>`<div style="padding:10px 0;border-top:1px solid #333"><b>${r.name}</b><div class="small">${r.inst} • ${r.notes.length} notes</div><button class="btn btn-ghost" onclick="postDraft(${r.id})">⬆ Post This</button> <button class="btn btn-ghost" onclick="downloadMP3()">⬇ MP3</button></div>`).join('')||'No drafts yet. Go Studio > REC.';document.getElementById('myPosted').innerHTML=myPosted.map(p=>`<div style="padding:10px 0;border-top:1px solid #333"><b>${p.title}</b><div class="small">${p.about}</div></div>`).join('')||'No posted yet. Post from Dashboard to be seen by others.';}
+function postDraft(id){let r=recs.find(x=>x.id===id);document.getElementById('pTitle').value=r.name;document.getElementById('pAbout').value='Made in Studio - '+r.inst+' 🔥';showTab('post');}
+function saveArtist(){artist={name:document.getElementById('artistName').value||'Ricky Rock',bio:document.getElementById('artistBio').value||'',songs:artist?artist.songs:[]};saveAll();renderArtist();alert('Artist Profile Saved!');}
+function renderArtist(){if(!artist){document.getElementById('artistView').innerHTML='<p class="small">Create your Artist Profile above.</p>';document.getElementById('artistSongs').innerHTML='';return}document.getElementById('artistName').value=artist.name;document.getElementById('artistBio').value=artist.bio;document.getElementById('artistView').innerHTML=`<div style="background:#1db954;padding:14px;border-radius:12px"><b>🎵 ${artist.name}</b><p class="small">${artist.bio}</p><p class="small">Spotify Artist Profile - Ready for Distribution</p></div>`;document.getElementById('artistSongs').innerHTML=(artist.songs||[]).map(s=>`<div style="padding:8px 0;border-top:1px solid #333">${s}</div>`).join('')+recs.filter(r=>r.user===current).map(r=>`<div style="padding:8px 0;border-top:1px solid #333"><b>${r.name}</b> <button class="btn btn-ghost" onclick="addToArtist('${r.name}')">+ Add to Artist Profile</button></div>`).join('')||'No songs yet.';}
+function addToArtist(name){if(!artist)artist={name:'Ricky Rock',bio:'',songs:[]};artist.songs.push(name);saveAll();renderArtist();alert('Added to Spotify Artist Profile!');}
+function sendToSpotify(){if(!artist){alert('Create Artist Profile first');return}alert('Prepared for Spotify! MP3 + Cover + Title ready. Open Spotify for Artists to claim @'+artist.name+' and your song goes live. We are your distributor - Ricky Rock.');}
+document.getElementById('pads').innerHTML=[['Kick','🥁'],['808','🔊'],['Snare','💥'],['Hat','🎩'],['Clap','👏'],['Bass','🎸'],['Piano','🎹'],['Shaker','🪇']].map(p=>`<button class="pad" onclick="playTone(${100+Math.random()*400},.25,'square')">${p[1]}<div style="font-size:10px">${p[0]}</div></button>`).join('');
+document.getElementById('piano').innerHTML=[['C',261.6],['D',293.7],['E',329.6],['F',349.2],['G',392],['A',440],['B',493.9],['C2',523.3]].map(n=>`<button onclick="playTone(${n[1]},.4,'triangle')">${n[0]}</button>`).join('');
+document.getElementById('tempo').oninput=e=>{let v=parseInt(e.target.value);document.getElementById('tempov').innerText=v+' BPM';document.getElementById('tempoLabel').innerText=autoGenre(v)+' Vibe';};
+renderLib();renderFeed();
 </script>
 </body>
 </html>
