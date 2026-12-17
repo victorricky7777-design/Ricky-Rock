@@ -1,1 +1,11 @@
-self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('Offline - Ricky Rock')))});
+const CACHE = 'ricky-rock-v17-50videos';
+self.addEventListener('install', e => { self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+});
