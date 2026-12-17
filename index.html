@@ -114,10 +114,10 @@ function show(id,tab){var p=document.querySelectorAll('.main .page');
 for(var i=0;i<p.length;i++){p[i].style.display='none';p[i].className='page'}
 var t=document.getElementById(id);t.style.display='block';t.className='page on';
 document.getElementById('studio').style.display='none';
-if(id!=='homePage')stopFeed();else playFeed();
+try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}if(id!=='homePage')stopFeed();else playFeed();
 if(id==='dashPage')renderProjects()}
 function openStudio(){document.getElementById('studio').style.display='block';stopFeed()}
-function closeStudio(){document.getElementById('studio').style.display='none';stopPreview()}
+function closeStudio(){document.getElementById('studio').style.display='none';try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';
 setTimeout(function(){t.style.display='none'},2500)}
 function like(b){b.firstChild.textContent=b.firstChild.textContent==='❤️'?'🤍':'❤️'}
