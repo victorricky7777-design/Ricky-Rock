@@ -1,41 +1,41 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Ricky Rock V40</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<title>Ricky Rock V42 BIG</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="IMG-20261217-WA8706.jpg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0;width:100%;height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
-button{font-family:inherit;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.94)}
+button{font-family:inherit;cursor:pointer}button:active{transform:scale(.94)}
 .app{width:100vw;height:100dvh;display:flex;flex-direction:column}
-.top{height:210px;flex:0 0 210px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 44%,#7a0066,#26003f 55%,#000)}
+.top{height:205px;flex:0 0 205px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 44%,#7a0066,#26003f 55%,#000)}
 .ring,.ring2,.ring3{position:absolute;border-radius:50%;border:5px solid transparent}
-.ring{width:160px;height:160px;border-top-color:#fe2c55;border-bottom-color:#fe2c55;animation:spin 2s linear infinite;top:10px}
-.ring2{width:138px;height:138px;border-left-color:#25f4ee;border-right-color:#25f4ee;animation:spinR 2.8s linear infinite;top:21px}
-.ring3{width:180px;height:180px;border:3px dashed #ffd60a;animation:spin 9s linear infinite;top:0}
+.ring{width:156px;height:156px;border-top-color:#fe2c55;border-bottom-color:#fe2c55;animation:spin 2s linear infinite;top:9px}
+.ring2{width:134px;height:134px;border-left-color:#25f4ee;border-right-color:#25f4ee;animation:spinR 2.8s linear infinite;top:20px}
+.ring3{width:176px;height:176px;border:3px dashed #ffd60a;animation:spin 9s linear infinite;top:0}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
-.rlogo{width:106px;height:106px;border:6px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:66px;font-weight:900;background:#000;z-index:2;animation:pulse 1.7s infinite}
+.rlogo{width:102px;height:102px;border:6px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;background:#000;z-index:2;animation:pulse 1.7s infinite}
 @keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 55px #fe2c55}}
-.brand{margin-top:13px;font-size:23px;font-weight:900;letter-spacing:7px;z-index:2}.brand b{color:#fe2c55}.brand i{color:#25f4ee;font-style:normal}
+.brand{margin-top:12px;font-size:23px;font-weight:900;letter-spacing:7px;z-index:2}.brand b{color:#fe2c55}.brand i{color:#25f4ee;font-style:normal}
 .tabs{flex:0 0 50px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:#161618}
 .tab{background:none;border:0;color:#aaa;font-weight:800;font-size:19px;padding:12px}.tab.on{color:#fff;border-bottom:3px solid #fff}
 .search{background:none;border:0;color:#fff;font-size:33px}
-.main{flex:1;position:relative;overflow:hidden;background:#7b2ff7;min-height:180px}
+.main{flex:1;position:relative;overflow:hidden;background:#7b2ff7;min-height:170px}
 .page{position:absolute;inset:0;overflow-y:auto;padding:16px;display:none;background:#000}.page.on{display:block}
 #homePage{padding:0;overflow:hidden;background:linear-gradient(160deg,#fe2c55,#7b2ff7)}
 .feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
-.vwrap{height:100%;min-height:180px;scroll-snap-align:start;position:relative;overflow:hidden;background:linear-gradient(160deg,#fe2c55,#7b2ff7,#0071e3)}
+.vwrap{height:100%;min-height:170px;scroll-snap-align:start;position:relative;overflow:hidden;background:linear-gradient(160deg,#fe2c55,#7b2ff7,#0071e3)}
 .vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bigEmoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;pointer-events:none;animation:dance .8s infinite}
 @keyframes dance{50%{transform:translateY(-16px) scale(1.1)}}
 .meta{position:absolute;left:14px;bottom:16px;z-index:5;font-weight:900;font-size:20px;text-shadow:0 2px 10px #000;max-width:60%}
 .meta small{display:block;font-weight:400;font-size:14px;margin-top:5px;line-height:1.45}
 .num{position:absolute;top:10px;left:10px;z-index:6;background:rgba(0,0,0,.65);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:800}
-.side{position:absolute;right:6px;top:16px;bottom:12px;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.side button{background:none;border:0;color:#fff;width:82px;min-height:64px;text-shadow:0 3px 12px #000}
-.side .ic{display:block;font-size:48px;line-height:1}.side small{display:block;font-size:14px;margin-top:5px;font-weight:800}
-.avatar{width:60px;height:60px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:25px;position:relative;margin:0 auto 11px;border:2px solid #fff}
+.side{position:absolute;right:6px;top:14px;bottom:10px;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.side button{background:none;border:0;color:#fff;width:82px;min-height:62px;text-shadow:0 3px 12px #000}
+.side .ic{display:block;font-size:47px;line-height:1}.side small{display:block;font-size:14px;margin-top:5px;font-weight:800}
+.avatar{width:58px;height:58px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;position:relative;margin:0 auto 11px;border:2px solid #fff}
 .avatar:after{content:"+";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);width:27px;height:27px;background:#fe2c55;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.disc{width:54px;height:54px;border-radius:50%;background:#111;border:12px solid #222;font-weight:900;display:flex;align-items:center;justify-content:center;margin:auto;animation:spin 4s linear infinite}
+.disc{width:52px;height:52px;border-radius:50%;background:#111;border:12px solid #222;font-weight:900;display:flex;align-items:center;justify-content:center;margin:auto;animation:spin 4s linear infinite}
 .bottom{height:205px;flex:0 0 205px;background:#161618;border-top:1px solid #333;display:flex;flex-direction:column;z-index:20;padding:4px 8px 8px}
 .row1{flex:0 0 74px;display:flex;align-items:center;justify-content:space-around}
 .row2{flex:1;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #262628}
@@ -45,35 +45,55 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}button:activ
 .aiBtn{width:86px;height:86px;border:4px solid #fe2c55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 26px rgba(254,44,85,.8)}
 .spotify .ic{color:#30d158}h2{font-size:27px}.card{background:#1c1c1e;border-radius:20px;padding:16px;margin:10px 0}
 .btn{border:0;border-radius:15px;padding:15px;font-weight:800;background:#2c2c2e;color:#fff;width:100%;margin:6px 0;min-height:54px}
-.btn.red{background:#fe2c55}.btn.green{background:#30d158}.btn.orange{background:#fe7a00;color:#000}
-input{width:100%;background:#1c1c1e;border:1px solid #333;color:#fff;padding:14px;border-radius:13px;margin:6px 0;font-size:16px}
+.btn.red{background:#fe2c55}.btn.green{background:#30d158}.btn.orange{background:#fe7a00;color:#000}.btn.purple{background:#7b2ff7}
+input,textarea,select{width:100%;background:#1c1c1e;border:1px solid #333;color:#fff;padding:14px;border-radius:13px;margin:6px 0;font-size:16px}
 .chat{display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:12px 15px;border-radius:20px}.msg.ai{background:#26262a;align-self:flex-start}.msg.me{background:#0a84ff;align-self:flex-end}
 .chatbar{display:flex;gap:8px}.chatbar input{flex:1;border-radius:999px}.chatbar button{width:auto;padding:0 18px;border-radius:999px}
-#makePage{position:fixed;inset:0;width:100vw;height:100dvh;z-index:80;padding:0;background:#2b3438;overflow-y:auto;animation:pop .28s ease}
+#makePage{position:fixed;inset:0;width:100vw;height:100dvh;z-index:80;padding:0;background:#24333b;overflow-y:auto;animation:pop .28s ease}
 @keyframes pop{from{transform:translateY(45px);opacity:.4}to{transform:none;opacity:1}}
-.flTop{background:#3a444a;padding:10px;position:sticky;top:0;z-index:6}
-.backBtn{background:#111;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:900}
-.flRow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:5px 0}
-.flBtn{background:#222b2f;color:#fff;border:1px solid #111;border-radius:8px;padding:12px;font-weight:900;min-height:48px}
-.flBtn.play{background:#fe7a00;color:#000;font-size:20px;min-width:62px}.flBtn.on{background:#8ee63a;color:#000}
+.flTop{background:#34444d;padding:9px;position:sticky;top:0;z-index:6;border-bottom:2px solid #162027}
+.backBtn{background:#111;color:#fff;border:0;border-radius:999px;padding:11px 15px;font-weight:900}
+.flRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:5px 0}
+.flBtn{background:#1e2a30;color:#fff;border:1px solid #0d1519;border-radius:8px;padding:11px;font-weight:900;min-height:46px}
+.flBtn.play{background:#fe7a00;color:#000;font-size:19px;min-width:58px}.flBtn.on{background:#b6e61e;color:#000}
 .flBtn.rec{background:#4a1111;color:#ff6b6b}.flBtn.recording{background:#fe2c55;color:#fff}
-.bpm{background:#111;color:#ffb000;font-family:monospace;font-size:20px;padding:10px;border-radius:8px}
-.flSection{margin:10px;background:#39444a;border-radius:12px;overflow:hidden}
-.flHead{background:#2e383e;padding:11px;font-weight:900;display:flex;justify-content:space-between}
-.rackRow{display:flex;gap:5px;align-items:center;padding:5px 7px;border-top:1px solid #2b3438}
-.chan{flex:0 0 82px;background:#222b2f;color:#fff;border:0;border-radius:7px;padding:11px 5px;font-weight:800;font-size:12px;min-height:44px}.chan.sel{background:#fe7a00;color:#000}
-.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;flex:1}.step{height:36px;border:0;border-radius:4px;background:#59666d;padding:0}.step.on{background:#ff5a3c}.step.now{outline:2px solid #fff}
-.plugins{display:flex;gap:8px;overflow-x:auto;padding:11px}.plugin{flex:0 0 auto;background:#222b2f;color:#fff;border:2px solid #111;border-radius:12px;padding:14px;font-weight:900;min-width:112px;text-align:left}
+.flBtn.big{flex:1;min-height:58px;font-size:15px}
+.bpm{background:#dfe9ec;color:#111;font-family:monospace;font-size:19px;padding:9px 12px;border-radius:7px;font-weight:900}
+.swingBox{display:flex;align-items:center;gap:8px;background:#1e2a30;border-radius:8px;padding:8px 10px;font-weight:900}
+.swingBox input{width:100px;margin:0;padding:0;accent-color:#b6e61e}
+.level{height:9px;background:#162027;border-radius:99px;overflow:hidden;margin:7px 0}.level i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#b6e61e,#ffd60a,#fe2c55)}
+.timeline{background:#10242f;margin:9px;border-radius:12px;padding:11px;border:1px solid #39ff3a55}
+.songTime{font-family:monospace;font-size:30px;font-weight:900;color:#b6e61e}
+.songBar{height:18px;background:#22313a;border-radius:99px;overflow:hidden;margin:8px 0}.songBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#25f4ee,#b6e61e,#fe2c55)}
+.sections{display:flex;gap:5px}.sections span{flex:1;text-align:center;background:#2e3f48;border-radius:8px;padding:10px 2px;font-size:12px;font-weight:900}
+.sections span.on{background:#fe7a00;color:#000}
+.flSection{margin:9px;background:#2e3f48;border-radius:12px;overflow:hidden;border:1px solid #162027}
+.flHead{background:#22313a;padding:11px;font-weight:900;display:flex;justify-content:space-between}
+.rackScroll{overflow-x:auto}.rackInner{min-width:860px}
+.rackRow{display:flex;gap:4px;align-items:center;padding:4px 6px;border-top:1px solid #22313a}
+.chanNum{flex:0 0 28px;text-align:center;font-weight:900;color:#b9cbd2}
+.chan{flex:0 0 118px;background:#46565f;color:#fff;border:0;border-radius:5px;padding:10px 7px;font-weight:800;font-size:12px;min-height:40px;text-align:left}
+.chan.sel{background:#fe7a00;color:#000}.chanLight{flex:0 0 10px;height:30px;border-radius:3px;background:#162027}.chanLight.on{background:#b6e61e}
+.steps{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;flex:1}
+.step{height:34px;border:0;border-radius:4px;background:#3d4c55;padding:0}.step.red{background:#7a3b36}.step.on{background:#d7eef5}.step.on.red{background:#ffb0a3}.step.now{outline:2px solid #b6e61e}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:11px}.chip{flex:0 0 auto;background:#1e2a30;color:#fff;border:2px solid #111;border-radius:999px;padding:12px 15px;font-weight:900}
+.chip.on{border-color:#b6e61e;background:#314d12}
+.plugins{display:flex;gap:8px;overflow-x:auto;padding:11px}.plugin{flex:0 0 auto;background:#1e2a30;color:#fff;border:2px solid #111;border-radius:12px;padding:14px;font-weight:900;min-width:112px;text-align:left}
 .plugin.on{border-color:#ffb000;background:#4a3510}.plugin small{display:block;color:#aaa;font-weight:400;margin-top:4px}
 .pianoWrap{display:flex}.keys{flex:0 0 48px;display:flex;flex-direction:column}
 .key{flex:1;background:#eee;color:#000;border-bottom:1px solid #999;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;min-height:32px}
 .roll{flex:1;display:grid;grid-template-columns:repeat(16,1fr);grid-auto-rows:32px}
-.cell{border-right:1px solid #2b3438;border-bottom:1px solid #2b3438;background:#34424a}.cell.on{background:#9be15d}.cell.on.pink{background:#ff8a8a}.cell.now{box-shadow:inset 0 0 0 2px #ffe600}
-.pianoKeys{display:flex;height:96px;background:#111;padding:8px;gap:2px}.whiteKey{flex:1;background:#fff;color:#000;border:0;font-weight:900}
-.mixer{display:flex;gap:8px;overflow-x:auto;padding:12px}.mix{flex:0 0 64px;background:#2b3438;border-radius:9px;padding:8px;text-align:center;font-size:11px;font-weight:800}
-.mix input{writing-mode:vertical-lr;direction:rtl;height:105px;width:28px}
-.playlist{padding:9px}.track{display:flex;gap:7px;align-items:center;margin:7px 0}.track b{flex:0 0 60px;font-size:12px}
-.clip{height:36px;flex:1;background:#34424a;border-radius:6px;position:relative;overflow:hidden}.clip i{position:absolute;top:5px;bottom:5px;border-radius:4px}
+.cell{border-right:1px solid #22313a;border-bottom:1px solid #22313a;background:#344a55}.cell.on{background:#ff8a3c;border-radius:5px}.cell.now{box-shadow:inset 0 0 0 2px #ffe600}
+.pianoKeys{display:flex;height:92px;background:#111;padding:8px;gap:2px}.whiteKey{flex:1;background:#fff;color:#000;border:0;font-weight:900}
+.knobs{display:flex;gap:10px;overflow-x:auto;padding:12px}.knob{flex:0 0 86px;text-align:center;font-size:12px;font-weight:900}
+.knob input{width:76px;accent-color:#fe7a00}
+.mixer{display:flex;gap:8px;overflow-x:auto;padding:12px}.mix{flex:0 0 64px;background:#22313a;border-radius:9px;padding:8px;text-align:center;font-size:11px;font-weight:800}
+.mix input{writing-mode:vertical-lr;direction:rtl;height:100px;width:28px}
+.playlist{position:relative;padding:8px;background:#17394d;overflow:hidden}
+.playhead{position:absolute;top:0;bottom:0;width:3px;background:#39ff3a;left:74px;z-index:3}
+.track{display:flex;gap:7px;align-items:center;margin:6px 0}.track b{flex:0 0 62px;font-size:12px}
+.clip{height:38px;flex:1;background:repeating-linear-gradient(90deg,#1d465e 0 38px,#17394d 38px 40px);border-radius:4px;position:relative;overflow:hidden}
+.clip i{position:absolute;top:6px;bottom:6px;border-radius:4px}
 .project{background:#1c1c1e;border-radius:18px;padding:15px;margin:10px 0}.project small{color:#aaa;display:block;margin-top:4px;line-height:1.5}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99;display:none;align-items:flex-end}.modal.on{display:flex}
 .sheet{background:#1c1c1e;width:100%;border-radius:26px 26px 0 0;padding:20px;max-height:86dvh;overflow-y:auto}
@@ -84,232 +104,70 @@ input{width:100%;background:#1c1c1e;border:1px solid #333;color:#fff;padding:14p
 <div class="tabs"><button class="tab on" onclick="go('homePage',this)">For You</button><button class="tab" onclick="go('dashPage',this)">Dashboard</button><button class="search" onclick="go('searchPage')">⌕</button></div>
 <div class="main">
 <section class="page on" id="homePage"><div class="feed" id="feed">
-<div class="vwrap"><div class="bigEmoji">🎤</div>
-<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" loop muted playsinline autoplay></video>
-<div class="num">1 / 50</div>
-<div class="meta">Meta ai <span style="color:#0a84ff">✓</span><small>Yes Bana #rickyrock<br>♪ Yes Bana • Afrobeat • 100 BPM</small></div>
-<div class="side"><button onclick="alert('Following Meta ai')"><span class="avatar">M</span></button>
-<button onclick="like(this)"><span class="ic">🤍</span><small>360K</small></button>
-<button onclick="go('commentPage')"><span class="ic">💬</span><small>2,175</small></button>
-<button onclick="alert('Saved!')"><span class="ic">🔖</span><small>16K</small></button>
-<button onclick="share()"><span class="ic">↪</span><small>11K</small></button>
-<button onclick="go('makePage')"><span class="disc">P</span></button></div></div>
+<div class="vwrap"><div class="bigEmoji">🎤</div><video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" loop muted playsinline autoplay></video>
+<div class="num">1 / 50</div><div class="meta">Meta ai <span style="color:#0a84ff">✓</span><small>Yes Bana<br>♪ Afrobeat • 101 BPM</small></div>
+<div class="side"><button><span class="avatar">M</span></button><button onclick="like(this)"><span class="ic">🤍</span><small>360K</small></button>
+<button onclick="go('commentPage')"><span class="ic">💬</span><small>2,175</small></button><button onclick="alert('Saved!')"><span class="ic">🔖</span><small>16K</small></button>
+<button onclick="share()"><span class="ic">↪</span><small>11K</small></button><button onclick="go('makePage')"><span class="disc">P</span></button></div></div>
 </div></section>
-<section class="page" id="dashPage"><h2>Dashboard</h2><div class="card">Followers 12.4K</div><h2>My Projects 💾</h2><div id="projects"></div><button class="btn red" onclick="go('makePage')">🎹 Make New Song</button></section>
+<section class="page" id="dashPage"><h2>Dashboard</h2><div class="card">Followers 12.4K • Kampala Top 50 #7</div><h2>My Projects 💾</h2><div id="projects"></div><button class="btn red" onclick="go('makePage')">🎹 Make New Song</button></section>
 <section class="page" id="searchPage"><h2>Search</h2><input placeholder="Search"><div class="card">🎵 Yes Bana</div></section>
 <section class="page" id="commentPage"><h2>Comments</h2><div id="comments"><div class="card"><b>@Sheila K</b><br>Fire 🔥</div></div><div class="chatbar"><input id="cIn" placeholder="Add comment"><button class="btn red" onclick="addComment()">Send</button></div><button class="btn" onclick="go('homePage')">← Back</button></section>
-<section class="page" id="inboxPage"><h2>Inbox</h2><div class="card">❤️ Sheila K liked your video</div></section>
-<section class="page" id="createPage"><h2>Create</h2><button class="btn red" onclick="go('makePage')">🎹 Open Studio</button></section>
+<section class="page" id="inboxPage"><h2>Inbox</h2><div class="card">❤️ Sheila K liked</div></section>
+<section class="page" id="createPage"><h2>Create</h2><button class="btn red" onclick="go('makePage')">🎹 Studio</button></section>
 <section class="page" id="aiPage"><h2>Meta AI ✓</h2><div class="chat" id="chat"><div class="msg ai">Yo! Ask trending, lyrics, beat 🔥</div></div><div class="chatbar"><input id="aiIn" placeholder="Ask Meta AI"><button class="btn red" onclick="askAI()">Send</button></div></section>
-<section class="page" id="spotifyPage"><h2>Become a Spotify artist</h2><div class="card"><p style="text-align:center;font-size:25px;font-weight:900;color:#30d158">Only $5</p><input id="spotifyTitle" placeholder="Song title"><input placeholder="Artist name"><button class="btn green" onclick="this.textContent='✅ Sent!'">🚀 Distribute</button></div></section>
+<section class="page" id="spotifyPage"><h2>Become a Spotify artist</h2><div class="card"><p style="text-align:center;font-size:25px;font-weight:900;color:#30d158">Only $5 • Keep 90%</p><input id="spotifyTitle" placeholder="Song title"><input placeholder="Artist name"><button class="btn green" onclick="this.textContent='✅ Sent!'">🚀 Distribute</button></div></section>
 </div>
 <div class="bottom"><div class="row1"><button class="navbtn" onclick="go('homePage')"><span class="ic">⌂</span>Home</button><button class="navbtn" onclick="go('createPage')"><span class="plusPill">+</span></button><button class="navbtn" onclick="go('inboxPage')"><span class="ic">💬</span>Inbox</button></div>
 <div class="row2"><button class="navbtn" onclick="go('makePage')"><span class="ic">📊</span>Make music</button><button class="navbtn" onclick="go('aiPage')"><span class="aiBtn">◎</span>AI</button><button class="navbtn spotify" onclick="go('spotifyPage')"><span class="ic">◎</span>Become a Spotify artist</button></div></div>
 </div>
 
 <section class="page" id="makePage"><div class="flTop">
-<div style="display:flex;gap:12px;align-items:center"><button class="backBtn" onclick="closeStudio()">← Back</button><b style="font-size:22px">🎹 Ricky Studio</b></div>
-<div class="flRow"><button class="flBtn play" id="flPlay" onclick="toggleStudio()">▶</button><button class="flBtn" onclick="stopStudio()">■</button>
-<button class="flBtn rec" id="recBtn" onclick="toggleRecord()">● REC Voice + Beat</button><div class="bpm"><span id="bpmVal">100</span> BPM</div>
-<button class="flBtn" onclick="changeBPM(-5)">-</button><button class="flBtn" onclick="changeBPM(5)">+</button></div>
-<div class="flRow"><button class="flBtn on" id="patBtn" onclick="setMode('PAT')">PAT</button><button class="flBtn" id="songBtn" onclick="setMode('SONG')">SONG</button>
-<button class="flBtn" onclick="demoBeat()">✨ Demo</button><button class="flBtn" onclick="clearBeat()">Clear</button><button class="flBtn" onclick="saveBeatProject()">💾 Save</button></div>
-<input id="songTitle" value="My Freestyle"><div id="recStatus" style="font-weight:800;color:#ffd60a">REC, freestyle, STOP. Blend + download + Dashboard.</div>
+<div style="display:flex;gap:10px;align-items:center"><button class="backBtn" onclick="closeStudio()">← Back</button><b>BIG Ricky Studio</b></div>
+<div class="level"><i id="levelBar"></i></div>
+<div class="flRow"><button class="flBtn" id="patBtn" onclick="setMode('PAT')">PAT</button><button class="flBtn on" id="songBtn" onclick="setMode('SONG')">SONG</button>
+<button class="flBtn play" id="flPlay" onclick="toggleStudio()">▶</button><button class="flBtn" onclick="stopStudio()">■</button>
+<button class="flBtn rec" id="recBtn" onclick="toggleRecord()">● REC</button><div class="bpm"><span id="bpmVal">101</span>.000</div>
+<button class="flBtn" onclick="changeBPM(-1)">-</button><button class="flBtn" onclick="changeBPM(1)">+</button></div>
+<div class="flRow"><div class="swingBox">Swing <input type="range" min="0" max="30" value="6" oninput="setSwing(this.value)"><span id="swingVal">6%</span></div>
+<button class="flBtn" onclick="demoBeat()">✨ Afrobeat</button><button class="flBtn" onclick="clearBeat()">Clear</button>
+<button class="flBtn" onclick="saveBeatProject()">💾 Save</button></div>
+<input id="songTitle" value="Afrobeat Freestyle">
+<div id="recStatus" style="font-weight:800;color:#ffd60a">2 minute song: instrumental + voice together.</div>
 <audio id="recordedAudio" controls style="width:100%;display:none"></audio></div>
-<div class="flSection"><div class="flHead"><span>Channel Rack</span><span>Tap boxes</span></div><div id="rack"></div></div>
+
+<div class="timeline"><div style="display:flex;justify-content:space-between"><span class="songTime" id="songTime">0:00</span><b>/ 2:00 Song</b></div>
+<div class="songBar"><i id="songProgress"></i></div>
+<div class="sections"><span id="sec0">Intro</span><span id="sec1">Verse</span><span id="sec2">Chorus</span><span id="sec3">Verse 2</span><span id="sec4">Chorus</span><span id="sec5">Outro</span></div></div>
+
+<div class="flSection"><div class="flHead"><span>🤖 AI Producer</span><span>1 tap</span></div>
+<div class="flRow" style="padding:10px"><button class="flBtn big" onclick="aiBeat('Afrobeat')">AI Afrobeat</button>
+<button class="flBtn big" onclick="aiBeat('Amapiano')">AI Amapiano</button><button class="flBtn big" onclick="aiBeat('Sad')">AI Sad</button></div>
+<div style="padding:0 11px 11px"><button class="btn purple" onclick="aiLyrics()">✍️ AI Lyrics Luganda / English</button>
+<textarea id="lyrics" rows="4" placeholder="Lyrics show here while recording..."></textarea></div></div>
+
+<div class="flSection"><div class="flHead"><span>All 🔊 Channel Rack</span><span>32 steps →</span></div>
+<div class="rackScroll"><div class="rackInner" id="rack"></div></div></div>
+
+<div class="flSection"><div class="flHead"><span>Playlist - Instrumental + Vocal</span><span>2:00</span></div>
+<div class="playlist" id="playlist"><div class="playhead" id="playhead"></div></div></div>
+
+<div class="flSection"><div class="flHead"><span>🎹 Dark / Sad Chords</span><span id="chordName">Em add9</span></div>
+<div class="chips" id="chordChips"></div>
+<div class="flRow" style="padding:0 11px 11px"><button class="flBtn big" onclick="melodyTool('chords')">Chords</button>
+<button class="flBtn big" onclick="melodyTool('penta')">Pentatonic</button>
+<button class="flBtn big" onclick="melodyTool('triplet')">Triplets</button>
+<button class="flBtn big" onclick="melodyTool('long')">Long Notes</button></div></div>
+
+<div class="flSection"><div class="flHead"><span>Piano Roll - Kontakt</span><span id="rollName">Stage EP</span></div>
+<div class="pianoWrap"><div class="keys" id="keys"></div><div class="roll" id="roll"></div></div>
+<div class="pianoKeys" id="pianoKeys"></div>
+<div class="flRow" style="padding:10px"><button class="flBtn big" onclick="transpose(12)">Octave Up ↑</button>
+<button class="flBtn big" onclick="transpose(-12)">Octave Down ↓</button></div></div>
+
 <div class="flSection"><div class="flHead"><span>Plugins</span><span id="pluginName">Stage EP</span></div><div class="plugins" id="plugins"></div></div>
-<div class="flSection"><div class="flHead"><span>Piano Roll - <span id="rollName">Stage EP</span></span><span>Plot notes</span></div>
-<div class="pianoWrap"><div class="keys" id="keys"></div><div class="roll" id="roll"></div></div><div class="pianoKeys" id="pianoKeys"></div></div>
-<div class="flSection"><div class="flHead"><span>Mixer</span></div><div class="mixer" id="mixer"></div></div>
-<div class="flSection"><div class="flHead"><span>Playlist</span></div><div class="playlist" id="playlist"></div>
-<div style="padding:11px"><button class="btn red" onclick="toggleRecord()">🎤 Record Freestyle + Beat</button>
-<button class="btn orange" onclick="downloadLast()">⬇️ Download Last</button>
-<button class="btn green" onclick="closeStudio();go('dashPage')">💾 Dashboard Projects</button></div></div></section>
 
-<div class="modal" id="projectModal"><div class="sheet"><h3 id="modalTitle">Song</h3><p style="color:#aaa">Send where?</p>
-<audio id="modalAudio" controls style="width:100%;display:none"></audio>
-<button class="shareBtn" onclick="sendProject('Spotify')"><span>🟢</span>Spotify - $5</button>
-<button class="shareBtn" onclick="sendProject('TikTok')"><span>🎵</span>TikTok</button>
-<button class="shareBtn" onclick="sendProject('Snapchat')"><span>👻</span>Snapchat</button>
-<button class="shareBtn" onclick="sendProject('WhatsApp')"><span>💬</span>WhatsApp</button>
-<button class="shareBtn" onclick="sendProject('Instagram')"><span>📸</span>Instagram</button>
-<button class="shareBtn" onclick="downloadProject()"><span>⬇️</span>Download Again</button>
-<button class="btn" onclick="closeModal()">Cancel</button></div></div>
-
-<script>
-document.addEventListener('gesturestart',function(e){e.preventDefault()});
-document.addEventListener('dblclick',function(e){e.preventDefault()});
-function go(id,tab){if(id==='makePage'){document.getElementById('makePage').className='page on';stopSong();return}
-closeStudio();var pages=document.querySelectorAll('.main .page');for(var i=0;i<pages.length;i++)pages[i].className='page';
-document.getElementById(id).className='page on';
-var tabs=document.querySelectorAll('.tab');for(var j=0;j<tabs.length;j++)tabs[j].className='tab';if(tab)tab.className='tab on';
-if(id==='homePage')autoPlayCurrent();else stopSong();if(id==='dashPage')renderProjects()}
-function closeStudio(){document.getElementById('makePage').className='page'}
-function like(b){var s=b.getElementsByTagName('span')[0];s.innerHTML=s.innerHTML==='❤️'?'🤍':'❤️'}
-function share(){if(navigator.share)navigator.share({title:'Ricky Rock',url:location.href});else alert('Link copied')}
-function addComment(){var v=document.getElementById('cIn').value;if(v)document.getElementById('comments').innerHTML+='<div class="card"><b>@You</b><br>'+v+'</div>'}
-function askAI(){var i=document.getElementById('aiIn');if(!i.value)return;
-document.getElementById('chat').innerHTML+='<div class="msg me">'+i.value+'</div><div class="msg ai">Ask trending, lyrics, beat 🔥</div>';i.value=''}
-</script>
-<script>
-var songs=[['Yes Bana','Meta ai','Afrobeat',100,261,'🎤','#fe2c55,#7b2ff7'],['Kampala Nights','Sheila K','Amapiano',112,220,'💃','#0071e3,#00c853'],
-['Amapiano Vibes','DJ Pato','Amapiano',114,196,'🕺','#ff9500,#fe2c55'],['Dance Challenge','KampalaBoy','Hip-Hop',90,174,'🎧','#111,#fe2c55'],
-['Gospel Vibes','Nana A','Gospel',82,329,'🌟','#ffd60a,#ff9500'],['Afrobeat Monster','Ricky Rock','Afrobeat',104,246,'🔥','#30d158,#0071e3'],
-['Nakupenda','Amina','Bongo',96,293,'🎸','#bf5af2,#fe2c55'],['Malaika','Brian Beats','Dancehall',108,233,'🥁','#25f4ee,#0071e3'],
-['Party Tonight','Grace Music','Dancehall',110,277,'🎹','#fe2c55,#ffd60a'],['Kampala World','Azawi Fan','Afrobeat',102,311,'🎵','#00c853,#ffd60a']];
-var feed=document.getElementById('feed');
-try{for(var n=2;n<=50;n++){var s=songs[(n-1)%10],d=document.createElement('div');d.className='vwrap';
-d.style.background='linear-gradient(160deg,'+s[6]+')';
-d.innerHTML='<div class="bigEmoji">'+s[5]+'</div><div class="num">'+n+' / 50</div>'
-+'<div class="meta">'+s[1]+'<small>'+s[0]+' #rickyrock<br>♪ '+s[0]+' • '+s[2]+' • '+s[3]+' BPM</small></div>'
-+'<div class="side"><button><span class="avatar">'+s[1].charAt(0)+'</span></button>'
-+'<button onclick="like(this)"><span class="ic">🤍</span><small>12K</small></button>'
-+'<button onclick="go(\'commentPage\')"><span class="ic">💬</span><small>2,175</small></button>'
-+'<button onclick="alert(\'Saved!\')"><span class="ic">🔖</span><small>16K</small></button>'
-+'<button onclick="share()"><span class="ic">↪</span><small>11K</small></button>'
-+'<button onclick="go(\'makePage\')"><span class="disc">P</span></button></div>';feed.appendChild(d)}}catch(e){}
-var actx=null,master=null,streamDest=null,audioUnlocked=false;
-function audio(){if(!actx){var AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
-master=actx.createGain();master.gain.value=.9;master.connect(actx.destination);
-streamDest=actx.createMediaStreamDestination();master.connect(streamDest)}if(actx.resume)actx.resume();return actx}
-function tone(f,dur,vol,type,slide){audio();var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
-o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
-g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur)}
-function playDrum(name){if(name==='Kick')tone(150,.28,.95,'sine',45);else if(name==='808 Kick')tone(90,.55,.95,'sine',38);
-else if(name==='Clap')tone(900,.12,.25,'square');else tone(6000,.05,.1,'square')}
-var songTimer=null,songStep=0,currentSong=-1;
-var melodies=[[0,4,7,4,9,7,4,2],[0,3,7,10,7,3,5,3],[0,0,7,7,10,10,7,5],[0,2,3,5,7,5,3,2],[0,4,7,12,7,4,7,4]];
-function songStepPlay(){var s=songs[currentSong%10],freq=s[4]*Math.pow(2,melodies[currentSong%5][songStep%8]/12);
-tone(freq,.55,.3,'triangle');tone(s[4]/2,.5,.45,'sine');
-if(songStep%4===0)playDrum('Kick');if(songStep%8===4)playDrum('Clap');if(songStep%2===0)playDrum('Hat');songStep++}
-function startSong(i){if(i===currentSong&&songTimer)return;stopSong();currentSong=i;songStep=0;songStepPlay();
-songTimer=setInterval(songStepPlay,60/songs[i%10][3]/2*1000)}
-function stopSong(){if(songTimer)clearInterval(songTimer);songTimer=null}
-function currentIndex(){var i=Math.round(feed.scrollTop/feed.clientHeight);if(i<0)i=0;if(i>49)i=49;return i}
-function autoPlayCurrent(){if(audioUnlocked)startSong(currentIndex())}
-function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;try{audio()}catch(e){}autoPlayCurrent()}
-document.addEventListener('pointerdown',unlockAudio);
-document.addEventListener('touchstart',unlockAudio);
-var scrollT=null;feed.addEventListener('scroll',function(){unlockAudio();clearTimeout(scrollT);scrollT=setTimeout(autoPlayCurrent,120)});
-</script>
-<script>
-var bpm=100,selected='Stage EP',studioTimer=null,studioStep=0,studioPlaying=false;
-var drums=['Kick','808 Kick','Clap','Hat','Snare','Open Hat','Shaker'];
-var channels=drums.concat(['Stage EP','Marimba','Pluck','Nexus Bass']);
-var pattern={};for(var ci=0;ci<channels.length;ci++)pattern[channels[ci]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-function isDrum(name){for(var i=0;i<drums.length;i++)if(drums[i]===name)return true;return false}
-try{channels.forEach(function(name){var row=document.createElement('div');row.className='rackRow';
-var btn=document.createElement('button');btn.className='chan'+(name===selected?' sel':'');btn.innerHTML=name;btn.setAttribute('data-chan',name);
-btn.onclick=function(){selectPlugin(name)};row.appendChild(btn);
-var steps=document.createElement('div');steps.className='steps';
-for(var i=0;i<16;i++){(function(i){var b=document.createElement('button');b.className='step';
-b.setAttribute('data-chan',name);b.setAttribute('data-step',i);
-b.onclick=function(){pattern[name][i]=pattern[name][i]?0:1;b.className='step'+(pattern[name][i]?' on':'');
-if(pattern[name][i]){if(isDrum(name))playDrum(name);else playNote(261)}};steps.appendChild(b)})(i)}
-row.appendChild(steps);document.getElementById('rack').appendChild(row)})}catch(e){}
-function selectPlugin(name){selected=name;var c=document.querySelectorAll('.chan');
-for(var i=0;i<c.length;i++)c[i].className='chan'+(c[i].getAttribute('data-chan')===name?' sel':'');
-var p=document.querySelectorAll('.plugin');for(var j=0;j<p.length;j++)p[j].className='plugin'+(p[j].getAttribute('data-name')===name?' on':'');
-document.getElementById('rollName').innerHTML=name;document.getElementById('pluginName').innerHTML=name;
-if(isDrum(name))playDrum(name);else playNote(329)}
-try{[['Stage EP','Piano'],['Marimba','Sytrus'],['Pluck','Strobe'],['Nexus Bass','Sine'],['Purity EP','Keys']].forEach(function(p){
-var b=document.createElement('button');b.className='plugin'+(p[0]===selected?' on':'');b.setAttribute('data-name',p[0]);
-b.innerHTML=p[0]+'<small>'+p[1]+'</small>';b.onclick=function(){selectPlugin(p[0])};
-document.getElementById('plugins').appendChild(b)})}catch(e){}
-var notes=[['C6',1046],['A5',880],['G5',784],['E5',659],['C5',523],['A4',440],['G4',392],['E4',329],['C4',261]];
-var rollNotes={};notes.forEach(function(n){rollNotes[n[0]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]});
-try{notes.forEach(function(note){var k=document.createElement('div');k.className='key';k.innerHTML=note[0];
-k.onclick=function(){playNote(note[1])};document.getElementById('keys').appendChild(k);
-for(var i=0;i<16;i++){(function(i){var c=document.createElement('div');c.className='cell';
-c.setAttribute('data-note',note[0]);c.setAttribute('data-step',i);
-c.onclick=function(){rollNotes[note[0]][i]=rollNotes[note[0]][i]?0:1;
-c.className='cell'+(rollNotes[note[0]][i]?' on':'')+(i>=8&&rollNotes[note[0]][i]?' pink':'');
-if(rollNotes[note[0]][i])playNote(note[1])};document.getElementById('roll').appendChild(c)})(i)}});
-var pf=[261,293,329,349,392,440,493,523];
-for(var pi=0;pi<pf.length;pi++){(function(f){var b=document.createElement('button');b.className='whiteKey';b.innerHTML='♪';
-b.onclick=function(){playNote(f)};document.getElementById('pianoKeys').appendChild(b)})(pf[pi])}
-['Master','Kick','Clap','Hat','EP','Bass','Vocal'].forEach(function(n){var d=document.createElement('div');d.className='mix';
-d.innerHTML=n+'<br><input type="range" value="75">';document.getElementById('mixer').appendChild(d)});
-[['Track 1',2,42,'#9be15d'],['Track 2',10,36,'#25f4ee'],['Track 5',0,62,'#fe7a00'],['Track 8',58,34,'#fff']].forEach(function(t){
-var d=document.createElement('div');d.className='track';
-d.innerHTML='<b>'+t[0]+'</b><div class="clip"><i style="left:'+t[1]+'%;width:'+t[2]+'%;background:'+t[3]+'"></i></div>';
-document.getElementById('playlist').appendChild(d)})}catch(e){}
-function playNote(f){var t='triangle',d=.9,v=.32;if(selected==='Marimba'){t='sine';d=.45;v=.45}
-if(selected==='Pluck'){t='square';d=.35;v=.16}if(selected==='Nexus Bass'){f=f/2;t='sine';v=.65}tone(f,d,v,t)}
-function setMode(m){document.getElementById('patBtn').className='flBtn'+(m==='PAT'?' on':'');
-document.getElementById('songBtn').className='flBtn'+(m==='SONG'?' on':'')}
-function changeBPM(d){bpm=bpm+d;if(bpm<70)bpm=70;if(bpm>160)bpm=160;document.getElementById('bpmVal').innerHTML=bpm;
-if(studioPlaying){stopStudio();toggleStudio()}}
-function studioStepPlay(){var s=document.querySelectorAll('.step');
-for(var i=0;i<s.length;i++){var on=pattern[s[i].getAttribute('data-chan')][s[i].getAttribute('data-step')];
-s[i].className='step'+(on?' on':'')+(+s[i].getAttribute('data-step')===studioStep?' now':'')}
-for(var d=0;d<drums.length;d++)if(pattern[drums[d]][studioStep])playDrum(drums[d]);
-for(var n=0;n<notes.length;n++)if(rollNotes[notes[n][0]][studioStep])playNote(notes[n][1]);
-studioStep=(studioStep+1)%16}
-function toggleStudio(){audio();stopSong();if(studioPlaying){stopStudio();return}
-studioPlaying=true;document.getElementById('flPlay').innerHTML='⏸';studioStepPlay();
-studioTimer=setInterval(studioStepPlay,60/bpm/4*1000)}
-function stopStudio(){studioPlaying=false;if(studioTimer)clearInterval(studioTimer);studioStep=0;
-document.getElementById('flPlay').innerHTML='▶'}
-function refresh(){var s=document.querySelectorAll('.step');
-for(var i=0;i<s.length;i++)s[i].className='step'+(pattern[s[i].getAttribute('data-chan')][s[i].getAttribute('data-step')]?' on':'');
-var c=document.querySelectorAll('.cell');
-for(var j=0;j<c.length;j++){var on=rollNotes[c[j].getAttribute('data-note')][c[j].getAttribute('data-step')];
-c[j].className='cell'+(on?' on':'')}}
-function clearBeat(){for(var i=0;i<channels.length;i++)pattern[channels[i]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-for(var n=0;n<notes.length;n++)rollNotes[notes[n][0]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];refresh()}
-function demoBeat(){clearBeat();var a=[0,4,8,12];for(var i=0;i<a.length;i++){pattern['Kick'][a[i]]=1;rollNotes['C4'][a[i]]=1}
-pattern['Clap'][4]=1;pattern['Clap'][12]=1;for(var j=0;j<16;j+=2)pattern['Hat'][j]=1;
-rollNotes['C5'][0]=1;rollNotes['E5'][0]=1;rollNotes['G5'][0]=1;rollNotes['A4'][8]=1;rollNotes['C5'][8]=1;refresh()}
-demoBeat();
-</script>
-<script>
-var blobs={};
-function getProjects(){try{return JSON.parse(localStorage.getItem('rickyProjects')||'[]')}catch(e){return[]}}
-function addProject(title,type,url){var p=getProjects(),proj={id:Date.now(),title:title,type:type,bpm:bpm,date:new Date().toLocaleString()};
-p.unshift(proj);try{localStorage.setItem('rickyProjects',JSON.stringify(p))}catch(e){}
-if(url)blobs[proj.id]=url;renderProjects();return proj}
-function renderProjects(){var box=document.getElementById('projects');if(!box)return;var p=getProjects();
-box.innerHTML=p.length?'':'<div class="card">No projects yet. Record in studio 💾</div>';
-p.forEach(function(x){var d=document.createElement('div');d.className='project';
-d.innerHTML='<b>🎵 '+x.title+'</b><small>'+x.type+' • '+x.bpm+' BPM<br>'+x.date+'<br>Tap: Spotify / TikTok / Snapchat</small>';
-d.onclick=function(){openProject(x)};box.appendChild(d)})}
-function saveBeatProject(){addProject(document.getElementById('songTitle').value,'Instrumental');
-alert('💾 Saved Dashboard');closeStudio();go('dashPage')}
-var recorder=null,chunks=[],recording=false,micStream=null,lastBlob=null,lastUrl=null,lastTitle='';
-function toggleRecord(){if(recording){recorder.stop();return}
-if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('Mic not supported here');return}
-audio();navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){micStream=stream;
-var src=actx.createMediaStreamSource(stream),g=actx.createGain();src.connect(g);g.connect(streamDest);
-chunks=[];recorder=new MediaRecorder(streamDest.stream);
-recorder.ondataavailable=function(e){chunks.push(e.data)};
-recorder.onstop=function(){recording=false;stopStudio();
-document.getElementById('recBtn').innerHTML='● REC Voice + Beat';
-document.getElementById('recBtn').className='flBtn rec';
-var tracks=micStream.getTracks();for(var i=0;i<tracks.length;i++)tracks[i].stop();
-lastBlob=new Blob(chunks,{type:'audio/webm'});lastUrl=URL.createObjectURL(lastBlob);
-lastTitle=document.getElementById('songTitle').value;
-var a=document.getElementById('recordedAudio');a.src=lastUrl;a.style.display='block';
-var proj=addProject(lastTitle,'Freestyle Voice + Beat',lastUrl);downloadBlob(lastBlob,lastTitle);
-setTimeout(function(){openProject(proj)},700)};
-recorder.start();recording=true;document.getElementById('recBtn').innerHTML='⏹ STOP';
-document.getElementById('recBtn').className='flBtn recording';
-document.getElementById('recStatus').innerHTML='🔴 Recording beat + voice... freestyle!';
-if(!studioPlaying)toggleStudio();
-}).catch(function(e){alert('Allow microphone: '+e.message)})}
-function downloadBlob(blob,title){var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-a.download=title.replace(/[^a-z0-9]+/gi,'-')+'.webm';document.body.appendChild(a);a.click();a.remove()}
-function downloadLast(){if(lastBlob)downloadBlob(lastBlob,lastTitle);else alert('Record first 🎤')}
-var currentProject=null;
-function openProject(p){currentProject=p;document.getElementById('modalTitle').innerHTML='🎵 '+p.title;
-var a=document.getElementById('modalAudio');if(blobs[p.id]){a.src=blobs[p.id];a.style.display='block'}else a.style.display='none';
-document.getElementById('projectModal').className='modal on'}
-function closeModal(){document.getElementById('projectModal').className='modal'}
-function sendProject(app){if(app==='Spotify'){closeModal();closeStudio();
-document.getElementById('spotifyTitle').value=currentProject.title;go('spotifyPage');return}
-if(navigator.share)navigator.share({title:currentProject.title,text:'My Ricky Rock song for '+app});
-else alert('Open '+app+' > Upload > '+currentProject.title)}
-function downloadProject(){if(lastBlob)downloadBlob(lastBlob,currentProject.title);else alert('Record to download')}
-renderProjects();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+<div class="flSection"><div class="flHead"><span>🔥 Fat Bass + Hard 808</span><span>Master</span></div>
+<div class="flRow" style="padding:10px"><button class="flBtn big" id="fatBtn" onclick="toggleFat()">FAT BASS</button>
+<button class="flBtn big" id="hardBtn" onclick="toggleHard()">HARD 808</button>
+<button class="flBtn big" id="masterBtn" onclick="toggleMa
