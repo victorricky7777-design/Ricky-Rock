@@ -1,93 +1,45 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RICKY ROCK ADMIN 👑</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="RICKY ADMIN">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;padding:12px}
-.header{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#FFD700,#FF6B00);color:#000;padding:14px;border-radius:16px}
-.logo{font-size:38px}.header b{font-size:22px}.header small{font-size:12px}
-.card{background:#111;border:1px solid #222;border-radius:16px;padding:14px;margin-top:12px}
-.card h3{margin:0 0 8px}.gold{color:#FFD700}.row{display:flex;gap:10px}.stat{flex:1;background:#1a1a1a;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:22px;color:#FFD700}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;margin:6px 0}
-button{width:100%;padding:13px;border:0;border-radius:12px;background:#FFD700;color:#000;font-weight:900;font-size:16px;margin-top:6px}
-button.sec{background:#222;color:#fff}.post{background:#1a1a1a;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.small{font-size:12px;color:#aaa}.pill{background:#FFD700;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:900}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:12px}.tabs button{width:auto;white-space:nowrap;padding:10px 14px;background:#222;color:#fff}.tabs button.on{background:#FFD700;color:#000}
-.hidden{display:none}
-</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ricky Rock - V16 TikTok for Music</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;padding-bottom:90px}.top{padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#000;z-index:10}.logo{font-weight:900;font-size:22px}.logo span{color:#fe2c55}.tabs{display:flex;gap:6px;padding:12px 16px;overflow:auto}.tab{white-space:nowrap;border:0;background:#1a1a1a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}.tab.on{background:#fff;color:#000}.card{margin:12px 16px;background:#111;border:1px solid #222;border-radius:18px;overflow:hidden}.vid{height:280px;background:linear-gradient(160deg,#fe2c55,#7b2cff,#0071e3);display:flex;align-items:center;justify-content:center;font-size:70px;position:relative}.vid small{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:999px;font-size:12px}.heart{position:absolute;font-size:60px;opacity:0;pointer-events:none}.heart.show{animation:fly .8s ease forwards}@keyframes fly{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.4) translateY(-80px)}}.info{padding:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.user{display:flex;gap:10px;align-items:center}.av{width:42px;height:42px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;font-weight:900}.follow{border:0;background:#fe2c55;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer}.follow.on{background:#222}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;background:#222;color:#fff;font-size:13px}.btn.red{background:#fe2c55}.btn.white{background:#fff;color:#000}.btn.gold{background:#f5c518;color:#000}.comments{padding:0 14px 14px;display:none}.comments.open{display:block}.cmt{display:flex;gap:8px;padding:8px 0;border-top:1px solid #222;font-size:14px}.inp{display:flex;gap:8px;margin-top:10px}.inp input{flex:1;background:#1a1a1a;border:1px solid #333;color:#fff;padding:11px;border-radius:999px}.section{margin:16px}.h{font-size:20px;font-weight:900;margin:6px 0}.box{background:#111;border:1px solid #222;border-radius:18px;padding:16px}.seg{display:flex;background:#222;border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}.seg button{flex:1;border:0;background:transparent;color:#fff;padding:10px;border-radius:9px;font-weight:700;cursor:pointer;min-width:80px}.seg button.on{background:#fff;color:#000}label{font-size:14px;display:flex;justify-content:space-between;margin:12px 0 4px}input[type=range]{width:100%;accent-color:#fe2c55}.kara{font-size:20px;font-weight:800;text-align:center;line-height:1.6;min-height:80px;display:flex;align-items:center;justify-content:center}.kara span.on{color:#fe2c55}.lead{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222}.nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0}.nav button{border:0;background:transparent;color:#888;font-size:12px;font-weight:700}.nav button.on{color:#fff}.hidden{display:none!important}</style></head>
 <body>
-<div class="header"><div class="logo">🎸👑</div><div><b>RICKY ROCK ADMIN</b><br><small>Boss Only • Victor Ricky • Private</small></div></div>
-
-<div class="tabs">
-<button class="on" onclick="show('dash',this)">📊 Dashboard</button>
-<button onclick="show('wallet',this)">💰 Wallet</button>
-<button onclick="show('approve',this)">✅ Approvals</button>
-<button onclick="show('users',this)">👥 Users</button>
-<button onclick="show('content',this)">🎵 Content</button>
-<button onclick="show('cast',this)">📢 Broadcast</button>
-</div>
-
-<div id="dash" class="card">
-<h3>📊 Dashboard <span class="gold">Today</span></h3>
-<div class="row"><div class="stat"><b id="tUsers">128</b><br><small>Users</small></div><div class="stat"><b id="tSongs">42</b><br><small>Songs</small></div><div class="stat"><b id="tViews">12.4K</b><br><small>Views</small></div></div>
-<div class="row" style="margin-top:10px"><div class="stat"><b id="tEarn">UGX 150,000</b><br><small>Earnings</small></div><div class="stat"><b>🔥 Yes Bana Vibe</b><br><small>Trending Now</small></div></div>
-<p class="small">This is your control room. Everything you do here shows in Public App.</p>
-</div>
-
-<div id="wallet" class="card hidden">
-<h3>💰 Wallet + Withdraw</h3>
-<div style="background:#1a1a1a;padding:14px;border-radius:12px;text-align:center"><small>Available Balance</small><div style="font-size:32px;color:#FFD700;font-weight:900" id="bal">UGX 150,000</div><small>From Gifts + Coins + Streams</small></div>
-<select id="payMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank</option></select>
-<input id="payNum" placeholder="MoMo Number e.g. 077XXXXXXX">
-<input id="payAmt" type="number" placeholder="Amount e.g. 50000">
-<button onclick="withdraw()">💸 WITHDRAW NOW</button>
-<div id="wHist" style="margin-top:10px"><div class="post"><span>Dec 17 • 50,000 UGX • MTN</span><span class="pill">SUCCESS ✅</span></div></div>
-<p class="small">Demo wallet for now. Real MTN MoMo API connects later for real cash.</p>
-</div>
-
-<div id="approve" class="card hidden">
-<h3>✅ Approvals</h3>
-<div class="post"><span><b>@NewArtist_Kampala</b><br><small>Song: "Kampala Nights" • Wants to publish</small></span><span><button class="sec" style="width:auto" onclick="alert('Approved ✅ Now live in Public App!')">Approve</button></span></div>
-<div class="post"><span><b>@BlessedBeats</b><br><small>Song: "Yes Bana Freestyle" • Wants to publish</small></span><span><button class="sec" style="width:auto" onclick="alert('Approved ✅')">Approve</button></span></div>
-<p class="small">When you Approve, song goes live. Reject = it stays hidden.</p>
-</div>
-
-<div id="users" class="card hidden">
-<h3>👥 Users • Blue Tick ✔️</h3>
-<input placeholder="Search user..." oninput="this.nextElementSibling.style.display='block'">
-<div class="post"><span><b>@Ricky Rock 77 ✔️</b><br><small>Owner • 12.4K followers</small></span><span class="pill">YOU 👑</span></div>
-<div class="post"><span><b>@KhaligraphFan</b><br><small>1.2K followers</small></span><span><button class="sec" style="width:auto" onclick="this.innerText='✔️ VERIFIED';alert('Blue Tick Given ✔️')">Give Blue Tick ✔️</button></span></div>
-<div class="post"><span><b>@BadUser123</b><br><small>Reported 3 times</small></span><span><button class="sec" style="width:auto" onclick="this.parentElement.parentElement.remove();alert('User Banned 🚫')">Ban 🚫</button></span></div>
-<p class="small">Blue Tick goal we discuss later in Public App. Button is ready.</p>
-</div>
-
-<div id="content" class="card hidden">
-<h3>🎵 Content Control</h3>
-<div id="postList"></div>
-<button class="sec" onclick="loadPosts()">🔄 Refresh Posts from Public App</button>
-<p class="small">Delete any bad post, or Pin to Trending.</p>
-</div>
-
-<div id="cast" class="card hidden">
-<h3>📢 Broadcast to Public App</h3>
-<p class="small">What you post here appears on EVERYONE's Home in Public App!</p>
-<select id="castType"><option>🔥 Challenge of the Week</option><option>📈 Trending Song</option><option>👑 Trending Artist</option><option>📢 Announcement</option></select>
-<textarea id="castMsg" rows="3" placeholder="e.g. 🔥 CHALLENGE OF THE WEEK: #YesBanaChallenge - Best freestyle wins 50,000 UGX!"></textarea>
-<button onclick="broadcast()">📢 SEND TO ALL USERS</button>
-<div id="castPreview" style="margin-top:10px;background:#FFD700;color:#000;padding:12px;border-radius:12px;display:none"></div>
-</div>
-
+<div class="top"><div class="logo">RICKY <span>ROCK</span> <small style="font-size:11px;color:#888">V16</small></div><div style="font-size:13px;font-weight:700">🔥 TikTok for Music</div></div>
+<div class="tabs"><button class="tab on" onclick="show('feed',this)">For You</button><button class="tab" onclick="show('trend',this)">🔥 Trending</button><button class="tab" onclick="show('battle',this)">⚔️ Beat Battle</button><button class="tab" onclick="show('challenge',this)">#YesBanaChallenge</button><button class="tab" onclick="show('leader',this)">🏆 Leaderboard</button><button class="tab" onclick="show('studio',this)">🎤 Studio</button></div>
+<div id="feed"></div>
+<div id="trend" class="hidden"><div class="section"><div class="h">🔥 Trending Today</div><div class="box" id="trendList"></div></div></div>
+<div id="battle" class="hidden"><div class="section"><div class="h">⚔️ Beat Battle</div><div class="box"><p><b>Beat A - Afrobeat Monster</b> vs <b>Beat B - Amapiano Vibes</b></p><p>Votes: A <span id="vA">124</span> | B <span id="vB">98</span></p><div style="display:flex;gap:8px"><button class="btn red" onclick="vote('A')">Vote A 🔥</button><button class="btn white" onclick="vote('B')">Vote B 💎</button></div></div></div></div>
+<div id="challenge" class="hidden"><div class="section"><div class="h">#YesBanaChallenge</div><div class="box"><p>Use Yes Bana sound. Post your verse!</p><p>Entries: <b id="chalCount">342</b></p><button class="btn red" onclick="joinChal()">Join Challenge</button><div id="chalMsg" style="margin-top:10px;color:#25D366"></div></div></div></div>
+<div id="leader" class="hidden"><div class="section"><div class="h">🏆 Leaderboard</div><div class="box" id="leadList"></div></div></div>
+<div id="studio" class="hidden"><div class="section"><div class="h">🎤 Studio - Make a Beat</div><div class="box"><div class="seg" id="genres"></div><label><span>808</span><b id="v808">70%</b></label><input id="s808" type="range" min="0" max="100" value="70"><label><span>Kick</span><b id="vkick">80%</b></label><input id="skick" type="range" min="0" max="100" value="80"><label><span>Hi-Hat</span><b id="vhat">60%</b></label><input id="shat" type="range" min="0" max="100" value="60"><label><span>Tempo</span><b id="vbpm">120 BPM</b></label><input id="sbpm" type="range" min="80" max="160" value="120"><div id="status" style="text-align:center;padding:12px">Tap Play to hear a real beat</div><button class="btn red" id="playBtn" style="width:100%;padding:14px">▶ Play Beat</button><div style="height:8px"></div><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="dl(false)">Download Beat</button><button class="btn white" style="flex:1" onclick="dl(true)">Download Full Song</button></div><div style="height:12px"></div><button class="btn gold" style="width:100%" onclick="karaoke()">🎤 Karaoke Mode</button><div class="kara" id="kara">Yes bana, we go up... 🎤</div><button class="btn" style="width:100%" onclick="copyCap()">Copy TikTok Caption</button></div></div></div>
+<div class="nav"><button class="on" onclick="show('feed',this)">🏠 Home</button><button onclick="show('trend',this)">🔥 Trending</button><button onclick="show('studio',this)">➕ Studio</button><button onclick="show('leader',this)">🏆 Top</button></div>
 <script>
-let balance=150000;
-function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
-function withdraw(){let a=document.getElementById('payAmt').value||0;let m=document.getElementById('payMethod').value;let n=document.getElementById('payNum').value;if(!n||!a)return alert('Enter MoMo number + Amount');if(a>balance)return alert('Not enough balance');balance-=a;document.getElementById('bal').innerText='UGX '+balance.toLocaleString();document.getElementById('wHist').innerHTML='<div class="post"><span>Now • '+a+' UGX • '+m+' • '+n+'</span><span class="pill">PENDING ⏳</span></div>'+document.getElementById('wHist').innerHTML;alert('Withdraw Request Sent! 💸 '+a+' UGX to '+m);}
-function broadcast(){let t=document.getElementById('castType').value;let msg=document.getElementById('castMsg').value;if(!msg)return alert('Type message first');localStorage.setItem('rr_broadcast',JSON.stringify({type:t,msg:msg,time:Date.now()}));let p=document.getElementById('castPreview');p.style.display='block';p.innerHTML='<b>'+t+'</b><br>'+msg+'<br><small>✅ LIVE in Public App now!</small>';alert('Broadcast Sent to Public App! 📢');}
-function loadPosts(){let posts=JSON.parse(localStorage.getItem('rickyRockPosts')||localStorage.getItem('posts')||'[]');let el=document.getElementById('postList');if(!posts.length){el.innerHTML='<p class="small">No posts found on this phone yet. Posts from Public App will appear here when you use same phone/browser.</p>';return;}el.innerHTML=posts.map((p,i)=>'<div class="post"><span><b>'+(p.title||'Untitled')+'</b><br><small>'+(p.user||'User')+'</small></span><span><button class="sec" style="width:auto" onclick="pinPost('+i+')">📌 Pin</button> <button class="sec" style="width:auto" onclick="delPost('+i+')">🗑️</button></span></div>').join('');}
-function delPost(i){let k=localStorage.getItem('rickyRockPosts')?'rickyRockPosts':'posts';let posts=JSON.parse(localStorage.getItem(k)||'[]');posts.splice(i,1);localStorage.setItem(k,JSON.stringify(posts));loadPosts();alert('Post Deleted 🗑️');}
-function pinPost(i){alert('Pinned to Trending 📌 This song is now #1 in Public App!');}
-loadPosts();
+let genre='Afrobeat';
+let posts=[{id:1,user:'Ricky Rock',av:'R',song:'Yes Bana - Official',likes:1240,comments:[{u:'Fan1',t:'This is fire 🔥'},{u:'KampalaBoy',t:'On repeat!'}],emoji:'🎤',followed:true},{id:2,user:'Sheila K',av:'S',song:'Kampala Nights',likes:890,comments:[{u:'Ricky Rock',t:'Love this!'}],emoji:'🎶',followed:false},{id:3,user:'DJ Pato',av:'D',song:'Amapiano Vibes',likes:670,comments:[],emoji:'🎧',followed:false}];
+function show(id,el){['feed','trend','battle','challenge','leader','studio'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));if(el&&el.classList.contains('tab'))el.classList.add('on');window.scrollTo(0,0)}
+function renderFeed(){let f=document.getElementById('feed');f.innerHTML='';posts.forEach(p=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div class="vid" ondblclick="likeAnim(this,${p.id})">${p.emoji}<small>🎵 ${p.song}</small><div class="heart" id="h${p.id}">❤️</div></div><div class="info"><div class="row"><div class="user"><div class="av">${p.av}</div><div><b>@${p.user}</b><br><small style="color:#888">${p.song}</small></div></div><button class="follow ${p.followed?'on':''}" onclick="follow(${p.id},this)">${p.followed?'Following ✓':'Follow'}</button></div><div class="actions"><button class="btn red" onclick="like(${p.id},this)">❤️ <span>${p.likes}</span></button><button class="btn" onclick="toggleC(${p.id})">💬 ${p.comments.length} Comments</button><button class="btn" onclick="duet(${p.id})">👥 Duet</button><button class="btn" onclick="remix(${p.id})">🔁 Remix</button><button class="btn gold" onclick="gift(${p.id})">🎁 Gift</button></div><div class="comments" id="c${p.id}">${p.comments.map(c=>`<div class="cmt"><b>@${c.u}:</b> ${c.t}</div>`).join('')}<div class="inp"><input id="in${p.id}" placeholder="Add a comment..."><button class="btn red" onclick="addC(${p.id})">Send</button></div></div></div>`;f.appendChild(d)})}
+function likeAnim(el,id){let h=document.getElementById('h'+id);h.classList.remove('show');void h.offsetWidth;h.classList.add('show');like(id)}
+function like(id,btn){let p=posts.find(x=>x.id===id);p.likes++;renderFeed()}
+function follow(id,btn){let p=posts.find(x=>x.id===id);p.followed=!p.followed;btn.textContent=p.followed?'Following ✓':'Follow';btn.classList.toggle('on',p.followed)}
+function toggleC(id){document.getElementById('c'+id).classList.toggle('open')}
+function addC(id){let inp=document.getElementById('in'+id);if(!inp.value)return;posts.find(x=>x.id===id).comments.push({u:'You',t:inp.value});inp.value='';renderFeed();document.getElementById('c'+id).classList.add('open')}
+function duet(id){alert('Duet Mode: You + '+posts.find(x=>x.id===id).user+' side-by-side!');show('studio')}
+function remix(id){alert('Remix: Loaded '+posts.find(x=>x.id===id).song+' into Studio!');show('studio')}
+function gift(id){alert('🎁 Gift sent! 🔥💎 Thank you for supporting the artist!')}
+let vA=124,vB=98;function vote(w){if(w==='A'){vA++;document.getElementById('vA').textContent=vA}else{vB++;document.getElementById('vB').textContent=vB}alert('Voted for Beat '+w+'!')}
+function joinChal(){document.getElementById('chalCount').textContent=+document.getElementById('chalCount').textContent+1;document.getElementById('chalMsg').textContent='✅ You joined #YesBanaChallenge!'}
+function copyCap(){navigator.clipboard.writeText('Made with RICKY ROCK 🔥 #RickyRock #YesBanaChallenge');alert('Caption copied!')}
+let kIdx=0,lyrics=['Yes bana,','we go up...','Kampala to the world,','Ricky Rock! 🔥'];function karaoke(){setInterval(()=>{kIdx=(kIdx+1)%lyrics.length;document.getElementById('kara').innerHTML=lyrics.map((l,i)=>`<span class="${i===kIdx?'on':''}">${l} </span>`).join('')},800);alert('Karaoke ON!')}
+let ctx=null,master,isPlaying=false,timer=null,step=0;const genres=['Afrobeat','Amapiano','Hip-Hop','Dancehall','Mustard'];let gEl=document.getElementById('genres');genres.forEach(g=>{let b=document.createElement('button');b.textContent=g;if(g===genre)b.classList.add('on');b.onclick=()=>{genre=g;document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};gEl.appendChild(b)});
+function ensure(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume()}
+function tone(f,d,type='sine',vol=.5,slide=0){let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,ctx.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f+slide),ctx.currentTime+d);g.gain.setValueAtTime(vol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g);g.connect(master);o.start();o.stop(ctx.currentTime+d)}
+function noise(d,vol=.3){let len=ctx.sampleRate*d,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;let s=ctx.createBufferSource();s.buffer=buf;let g=ctx.createGain();g.gain.setValueAtTime(vol,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);s.connect(g);g.connect(master);s.start()}
+function playStep(s){if(s%4===0)tone(55,.22,'sine',.9,-20);if(s%2===0)noise(.05,.2);if(s%8===4)tone(120,.3,'sine',.7,-70)}
+document.getElementById('playBtn').onclick=()=>{ensure();if(isPlaying){isPlaying=false;clearInterval(timer);document.getElementById('playBtn').textContent='▶ Play Beat';return}isPlaying=true;step=0;let bpm=+document.getElementById('sbpm').value;timer=setInterval(()=>{playStep(step);step++},(60/bpm/4)*1000);document.getElementById('playBtn').textContent='⏸ Stop'};
+[['s808','v808'],['skick','vkick'],['shat','vhat']].forEach(([s,v])=>{document.getElementById(s).oninput=e=>document.getElementById(v).textContent=e.target.value+'%'});document.getElementById('sbpm').oninput=e=>document.getElementById('vbpm').textContent=e.target.value+' BPM';
+function dl(v){alert(v?'Recording Full Song... Allow mic!':'Downloading Beat Only...')}
+let leaders=[['Ricky Rock','12.4K','🔥'],['Sheila K','9.1K','💎'],['DJ Pato','7.8K','🎧'],['KampalaBoy','5.2K','🎤'],['Nana A','3.9K','🎶']];
+document.getElementById('leadList').innerHTML=leaders.map((l,i)=>`<div class="lead"><span>#${i+1} @${l[0]}</span><b>${l[1]} likes ${l[2]}</b></div>`).join('');
+document.getElementById('trendList').innerHTML=posts.map((p,i)=>`<div class="lead"><span>#${i+1} ${p.song} - @${p.user}</span><b>❤️ ${p.likes}</b></div>`).join('');
+renderFeed();
 </script></body></html>
