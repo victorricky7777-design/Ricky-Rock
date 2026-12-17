@@ -169,4 +169,147 @@ d.innerHTML='<div class="bigEmoji">'+s[5]+'</div><div class="num">'+n+' / 50</di
 +'<button onclick="share()"><span class="ic">↪</span><small>11K</small></button>'
 +'<button onclick="go(\'makePage\')"><span class="disc">P</span></button></div>';feed.appendChild(d)}}catch(e){}
 var actx=null,master=null,streamDest=null,audioUnlocked=false;
-function au
+function audio(){if(!actx){var AC=window.AudioContext||window.webkitAudioContext;actx=new AC();
+master=actx.createGain();master.gain.value=.9;master.connect(actx.destination);
+streamDest=actx.createMediaStreamDestination();master.connect(streamDest)}if(actx.resume)actx.resume();return actx}
+function tone(f,dur,vol,type,slide){audio();var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur)}
+function playDrum(name){if(name==='Kick')tone(150,.28,.95,'sine',45);else if(name==='808 Kick')tone(90,.55,.95,'sine',38);
+else if(name==='Clap')tone(900,.12,.25,'square');else tone(6000,.05,.1,'square')}
+var songTimer=null,songStep=0,currentSong=-1;
+var melodies=[[0,4,7,4,9,7,4,2],[0,3,7,10,7,3,5,3],[0,0,7,7,10,10,7,5],[0,2,3,5,7,5,3,2],[0,4,7,12,7,4,7,4]];
+function songStepPlay(){var s=songs[currentSong%10],freq=s[4]*Math.pow(2,melodies[currentSong%5][songStep%8]/12);
+tone(freq,.55,.3,'triangle');tone(s[4]/2,.5,.45,'sine');
+if(songStep%4===0)playDrum('Kick');if(songStep%8===4)playDrum('Clap');if(songStep%2===0)playDrum('Hat');songStep++}
+function startSong(i){if(i===currentSong&&songTimer)return;stopSong();currentSong=i;songStep=0;songStepPlay();
+songTimer=setInterval(songStepPlay,60/songs[i%10][3]/2*1000)}
+function stopSong(){if(songTimer)clearInterval(songTimer);songTimer=null}
+function currentIndex(){var i=Math.round(feed.scrollTop/feed.clientHeight);if(i<0)i=0;if(i>49)i=49;return i}
+function autoPlayCurrent(){if(audioUnlocked)startSong(currentIndex())}
+function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;try{audio()}catch(e){}autoPlayCurrent()}
+document.addEventListener('pointerdown',unlockAudio);
+document.addEventListener('touchstart',unlockAudio);
+var scrollT=null;feed.addEventListener('scroll',function(){unlockAudio();clearTimeout(scrollT);scrollT=setTimeout(autoPlayCurrent,120)});
+</script>
+<script>
+var bpm=100,selected='Stage EP',studioTimer=null,studioStep=0,studioPlaying=false;
+var drums=['Kick','808 Kick','Clap','Hat','Snare','Open Hat','Shaker'];
+var channels=drums.concat(['Stage EP','Marimba','Pluck','Nexus Bass']);
+var pattern={};for(var ci=0;ci<channels.length;ci++)pattern[channels[ci]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+function isDrum(name){for(var i=0;i<drums.length;i++)if(drums[i]===name)return true;return false}
+try{channels.forEach(function(name){var row=document.createElement('div');row.className='rackRow';
+var btn=document.createElement('button');btn.className='chan'+(name===selected?' sel':'');btn.innerHTML=name;btn.setAttribute('data-chan',name);
+btn.onclick=function(){selectPlugin(name)};row.appendChild(btn);
+var steps=document.createElement('div');steps.className='steps';
+for(var i=0;i<16;i++){(function(i){var b=document.createElement('button');b.className='step';
+b.setAttribute('data-chan',name);b.setAttribute('data-step',i);
+b.onclick=function(){pattern[name][i]=pattern[name][i]?0:1;b.className='step'+(pattern[name][i]?' on':'');
+if(pattern[name][i]){if(isDrum(name))playDrum(name);else playNote(261)}};steps.appendChild(b)})(i)}
+row.appendChild(steps);document.getElementById('rack').appendChild(row)})}catch(e){}
+function selectPlugin(name){selected=name;var c=document.querySelectorAll('.chan');
+for(var i=0;i<c.length;i++)c[i].className='chan'+(c[i].getAttribute('data-chan')===name?' sel':'');
+var p=document.querySelectorAll('.plugin');for(var j=0;j<p.length;j++)p[j].className='plugin'+(p[j].getAttribute('data-name')===name?' on':'');
+document.getElementById('rollName').innerHTML=name;document.getElementById('pluginName').innerHTML=name;
+if(isDrum(name))playDrum(name);else playNote(329)}
+try{[['Stage EP','Piano'],['Marimba','Sytrus'],['Pluck','Strobe'],['Nexus Bass','Sine'],['Purity EP','Keys']].forEach(function(p){
+var b=document.createElement('button');b.className='plugin'+(p[0]===selected?' on':'');b.setAttribute('data-name',p[0]);
+b.innerHTML=p[0]+'<small>'+p[1]+'</small>';b.onclick=function(){selectPlugin(p[0])};
+document.getElementById('plugins').appendChild(b)})}catch(e){}
+var notes=[['C6',1046],['A5',880],['G5',784],['E5',659],['C5',523],['A4',440],['G4',392],['E4',329],['C4',261]];
+var rollNotes={};notes.forEach(function(n){rollNotes[n[0]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]});
+try{notes.forEach(function(note){var k=document.createElement('div');k.className='key';k.innerHTML=note[0];
+k.onclick=function(){playNote(note[1])};document.getElementById('keys').appendChild(k);
+for(var i=0;i<16;i++){(function(i){var c=document.createElement('div');c.className='cell';
+c.setAttribute('data-note',note[0]);c.setAttribute('data-step',i);
+c.onclick=function(){rollNotes[note[0]][i]=rollNotes[note[0]][i]?0:1;
+c.className='cell'+(rollNotes[note[0]][i]?' on':'')+(i>=8&&rollNotes[note[0]][i]?' pink':'');
+if(rollNotes[note[0]][i])playNote(note[1])};document.getElementById('roll').appendChild(c)})(i)}});
+var pf=[261,293,329,349,392,440,493,523];
+for(var pi=0;pi<pf.length;pi++){(function(f){var b=document.createElement('button');b.className='whiteKey';b.innerHTML='♪';
+b.onclick=function(){playNote(f)};document.getElementById('pianoKeys').appendChild(b)})(pf[pi])}
+['Master','Kick','Clap','Hat','EP','Bass','Vocal'].forEach(function(n){var d=document.createElement('div');d.className='mix';
+d.innerHTML=n+'<br><input type="range" value="75">';document.getElementById('mixer').appendChild(d)});
+[['Track 1',2,42,'#9be15d'],['Track 2',10,36,'#25f4ee'],['Track 5',0,62,'#fe7a00'],['Track 8',58,34,'#fff']].forEach(function(t){
+var d=document.createElement('div');d.className='track';
+d.innerHTML='<b>'+t[0]+'</b><div class="clip"><i style="left:'+t[1]+'%;width:'+t[2]+'%;background:'+t[3]+'"></i></div>';
+document.getElementById('playlist').appendChild(d)})}catch(e){}
+function playNote(f){var t='triangle',d=.9,v=.32;if(selected==='Marimba'){t='sine';d=.45;v=.45}
+if(selected==='Pluck'){t='square';d=.35;v=.16}if(selected==='Nexus Bass'){f=f/2;t='sine';v=.65}tone(f,d,v,t)}
+function setMode(m){document.getElementById('patBtn').className='flBtn'+(m==='PAT'?' on':'');
+document.getElementById('songBtn').className='flBtn'+(m==='SONG'?' on':'')}
+function changeBPM(d){bpm=bpm+d;if(bpm<70)bpm=70;if(bpm>160)bpm=160;document.getElementById('bpmVal').innerHTML=bpm;
+if(studioPlaying){stopStudio();toggleStudio()}}
+function studioStepPlay(){var s=document.querySelectorAll('.step');
+for(var i=0;i<s.length;i++){var on=pattern[s[i].getAttribute('data-chan')][s[i].getAttribute('data-step')];
+s[i].className='step'+(on?' on':'')+(+s[i].getAttribute('data-step')===studioStep?' now':'')}
+for(var d=0;d<drums.length;d++)if(pattern[drums[d]][studioStep])playDrum(drums[d]);
+for(var n=0;n<notes.length;n++)if(rollNotes[notes[n][0]][studioStep])playNote(notes[n][1]);
+studioStep=(studioStep+1)%16}
+function toggleStudio(){audio();stopSong();if(studioPlaying){stopStudio();return}
+studioPlaying=true;document.getElementById('flPlay').innerHTML='⏸';studioStepPlay();
+studioTimer=setInterval(studioStepPlay,60/bpm/4*1000)}
+function stopStudio(){studioPlaying=false;if(studioTimer)clearInterval(studioTimer);studioStep=0;
+document.getElementById('flPlay').innerHTML='▶'}
+function refresh(){var s=document.querySelectorAll('.step');
+for(var i=0;i<s.length;i++)s[i].className='step'+(pattern[s[i].getAttribute('data-chan')][s[i].getAttribute('data-step')]?' on':'');
+var c=document.querySelectorAll('.cell');
+for(var j=0;j<c.length;j++){var on=rollNotes[c[j].getAttribute('data-note')][c[j].getAttribute('data-step')];
+c[j].className='cell'+(on?' on':'')}}
+function clearBeat(){for(var i=0;i<channels.length;i++)pattern[channels[i]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+for(var n=0;n<notes.length;n++)rollNotes[notes[n][0]]=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];refresh()}
+function demoBeat(){clearBeat();var a=[0,4,8,12];for(var i=0;i<a.length;i++){pattern['Kick'][a[i]]=1;rollNotes['C4'][a[i]]=1}
+pattern['Clap'][4]=1;pattern['Clap'][12]=1;for(var j=0;j<16;j+=2)pattern['Hat'][j]=1;
+rollNotes['C5'][0]=1;rollNotes['E5'][0]=1;rollNotes['G5'][0]=1;rollNotes['A4'][8]=1;rollNotes['C5'][8]=1;refresh()}
+demoBeat();
+</script>
+<script>
+var blobs={};
+function getProjects(){try{return JSON.parse(localStorage.getItem('rickyProjects')||'[]')}catch(e){return[]}}
+function addProject(title,type,url){var p=getProjects(),proj={id:Date.now(),title:title,type:type,bpm:bpm,date:new Date().toLocaleString()};
+p.unshift(proj);try{localStorage.setItem('rickyProjects',JSON.stringify(p))}catch(e){}
+if(url)blobs[proj.id]=url;renderProjects();return proj}
+function renderProjects(){var box=document.getElementById('projects');if(!box)return;var p=getProjects();
+box.innerHTML=p.length?'':'<div class="card">No projects yet. Record in studio 💾</div>';
+p.forEach(function(x){var d=document.createElement('div');d.className='project';
+d.innerHTML='<b>🎵 '+x.title+'</b><small>'+x.type+' • '+x.bpm+' BPM<br>'+x.date+'<br>Tap: Spotify / TikTok / Snapchat</small>';
+d.onclick=function(){openProject(x)};box.appendChild(d)})}
+function saveBeatProject(){addProject(document.getElementById('songTitle').value,'Instrumental');
+alert('💾 Saved Dashboard');closeStudio();go('dashPage')}
+var recorder=null,chunks=[],recording=false,micStream=null,lastBlob=null,lastUrl=null,lastTitle='';
+function toggleRecord(){if(recording){recorder.stop();return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('Mic not supported here');return}
+audio();navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){micStream=stream;
+var src=actx.createMediaStreamSource(stream),g=actx.createGain();src.connect(g);g.connect(streamDest);
+chunks=[];recorder=new MediaRecorder(streamDest.stream);
+recorder.ondataavailable=function(e){chunks.push(e.data)};
+recorder.onstop=function(){recording=false;stopStudio();
+document.getElementById('recBtn').innerHTML='● REC Voice + Beat';
+document.getElementById('recBtn').className='flBtn rec';
+var tracks=micStream.getTracks();for(var i=0;i<tracks.length;i++)tracks[i].stop();
+lastBlob=new Blob(chunks,{type:'audio/webm'});lastUrl=URL.createObjectURL(lastBlob);
+lastTitle=document.getElementById('songTitle').value;
+var a=document.getElementById('recordedAudio');a.src=lastUrl;a.style.display='block';
+var proj=addProject(lastTitle,'Freestyle Voice + Beat',lastUrl);downloadBlob(lastBlob,lastTitle);
+setTimeout(function(){openProject(proj)},700)};
+recorder.start();recording=true;document.getElementById('recBtn').innerHTML='⏹ STOP';
+document.getElementById('recBtn').className='flBtn recording';
+document.getElementById('recStatus').innerHTML='🔴 Recording beat + voice... freestyle!';
+if(!studioPlaying)toggleStudio();
+}).catch(function(e){alert('Allow microphone: '+e.message)})}
+function downloadBlob(blob,title){var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download=title.replace(/[^a-z0-9]+/gi,'-')+'.webm';document.body.appendChild(a);a.click();a.remove()}
+function downloadLast(){if(lastBlob)downloadBlob(lastBlob,lastTitle);else alert('Record first 🎤')}
+var currentProject=null;
+function openProject(p){currentProject=p;document.getElementById('modalTitle').innerHTML='🎵 '+p.title;
+var a=document.getElementById('modalAudio');if(blobs[p.id]){a.src=blobs[p.id];a.style.display='block'}else a.style.display='none';
+document.getElementById('projectModal').className='modal on'}
+function closeModal(){document.getElementById('projectModal').className='modal'}
+function sendProject(app){if(app==='Spotify'){closeModal();closeStudio();
+document.getElementById('spotifyTitle').value=currentProject.title;go('spotifyPage');return}
+if(navigator.share)navigator.share({title:currentProject.title,text:'My Ricky Rock song for '+app});
+else alert('Open '+app+' > Upload > '+currentProject.title)}
+function downloadProject(){if(lastBlob)downloadBlob(lastBlob,currentProject.title);else alert('Record to download')}
+renderProjects();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
