@@ -1,163 +1,157 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ricky Rock V20</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ricky Rock V25</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ricky Rock">
 <link rel="apple-touch-icon" href="IMG-20261217-WA8706.jpg"><link rel="icon" href="IMG-20261217-WA8706.jpg">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
-.app{height:100dvh;display:flex;flex-direction:column}
-/* COMPLEX ANIMATED TOP */
-.top{height:128px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3b0030 0%,#12001f 45%,#000 75%)}
-.top:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#fe2c5533,transparent,#25f4ee33,transparent,#fe2c5533,transparent);animation:rotateBg 7s linear infinite}
-@keyframes rotateBg{to{transform:rotate(360deg)}}
-.rWrap{position:relative;width:82px;height:82px;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer}
-.ring1,.ring2{position:absolute;border-radius:50%;border:3px solid transparent}
-.ring1{inset:0;border-top-color:#fe2c55;border-bottom-color:#fe2c55;animation:spin 2.2s linear infinite}
-.ring2{inset:7px;border-left-color:#25f4ee;border-right-color:#25f4ee;animation:spinRev 3s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinRev{to{transform:rotate(-360deg)}}
-.rlogo{width:58px;height:58px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;background:#000;position:relative;overflow:hidden;animation:pulse 1.6s ease-in-out infinite;text-shadow:3px 0 #fe2c55,-3px 0 #25f4ee}
-.rlogo:after{content:"";position:absolute;top:-20%;left:-80%;width:45%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:rotate(20deg);animation:shine 2.4s ease-in-out infinite}
-@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
-@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 18px #fe2c55,0 0 34px rgba(37,244,238,.55)}50%{transform:scale(1.09);box-shadow:0 0 34px #fe2c55,0 0 58px rgba(37,244,238,.9)}}
-.rWrap.boom .rlogo{animation:boom .55s ease}
-@keyframes boom{40%{transform:scale(1.45) rotate(-8deg)}70%{transform:scale(.92) rotate(6deg)}}
-.brand{z-index:3;margin-top:3px;font-size:15px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#fff,#fe2c55,#25f4ee,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brandMove 2.6s linear infinite}
-@keyframes brandMove{to{background-position:220% 0}}
-.note{position:absolute;z-index:2;opacity:0;animation:fly 3.6s ease-in infinite;text-shadow:0 0 12px currentColor}
-@keyframes fly{0%{transform:translateY(28px) rotate(-14deg) scale(.7);opacity:0}18%{opacity:1}100%{transform:translateY(-58px) rotate(22deg) scale(1.25);opacity:0}}
-.star{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;z-index:1;animation:twinkle 1.8s ease-in-out infinite;box-shadow:0 0 10px #fff}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
-.wave{position:absolute;bottom:5px;left:0;right:0;display:flex;justify-content:center;gap:4px;align-items:flex-end;height:24px;z-index:3}
-.wave i{width:5px;border-radius:5px;background:linear-gradient(#25f4ee,#fe2c55);animation:eq .75s ease-in-out infinite}
-@keyframes eq{0%,100%{height:6px}50%{height:24px}}
-/* TABS */
-.tabs{display:flex;align-items:center;justify-content:space-between;padding:2px 12px;border-top:1px solid #222;flex-shrink:0}
-.tab{background:none;border:0;color:#aaa;font-weight:800;font-size:18px;padding:14px 10px;min-height:52px;cursor:pointer}
-.tab.on{color:#fff;border-bottom:3px solid #fff}
-.search{background:none;border:0;color:#fff;font-size:32px;padding:8px 12px;cursor:pointer}
-.main{flex:1;position:relative;overflow:hidden}
-.page{position:absolute;inset:0;overflow-y:auto;padding:18px;display:none;background:#000}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button{transition:transform .12s ease,opacity .12s ease}
+button:active{transform:scale(.92);opacity:.85}
+@keyframes hapticBounce{0%{transform:scale(1)}35%{transform:scale(.88)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
+.haptic{animation:hapticBounce .28s ease}
+.app{height:100dvh;display:flex;flex-direction:column;background:#000}
+.top{height:calc(176px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;background:radial-gradient(circle at 50% 42%,#4a0038,#160024 48%,#000 78%)}
+.top:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,#fe2c5540,transparent,#25f4ee40,transparent,#ffd60a30,transparent);animation:rotateBg 6s linear infinite}
+.top:after{content:"";position:absolute;left:-20%;right:-20%;top:52%;height:2px;background:linear-gradient(90deg,transparent,#fe2c55,#25f4ee,transparent);animation:scan 2.8s ease-in-out infinite}
+@keyframes rotateBg{to{transform:rotate(360deg)}}@keyframes scan{0%,100%{transform:translateY(-62px);opacity:.25}50%{transform:translateY(62px);opacity:1}}
+.rWrap{position:relative;width:112px;height:112px;display:flex;align-items:center;justify-content:center;z-index:4;cursor:pointer}
+.ring1,.ring2,.ring3{position:absolute;border-radius:50%;border:3px solid transparent;pointer-events:none}
+.ring1{inset:0;border-top-color:#fe2c55;border-bottom-color:#fe2c55;animation:spin 2s linear infinite}
+.ring2{inset:9px;border-left-color:#25f4ee;border-right-color:#25f4ee;animation:spinRev 2.8s linear infinite}
+.ring3{inset:-7px;border:2px dashed rgba(255,214,10,.85);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinRev{to{transform:rotate(-360deg)}}
+.rlogo{width:76px;height:76px;border:4px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff;background:#000;position:relative;overflow:hidden;animation:pulse 1.7s ease-in-out infinite}
+.rlogo:after{content:"";position:absolute;top:-20%;left:-85%;width:42%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:rotate(20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{left:-85%}55%,100%{left:135%}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(254,44,85,.8),0 0 42px rgba(37,244,238,.45)}50%{transform:scale(1.07);box-shadow:0 0 38px rgba(254,44,85,1),0 0 68px rgba(37,244,238,.85)}}
+.orbit{position:absolute;inset:-4px;z-index:3;animation:spin 4.5s linear infinite;pointer-events:none}
+.orbit span{position:absolute;font-size:20px}.orbit span:nth-child(1){top:-8px;left:50%;color:#fe2c55}.orbit span:nth-child(2){bottom:-8px;left:50%;color:#25f4ee}.orbit span:nth-child(3){left:-10px;top:50%;color:#ffd60a}.orbit span:nth-child(4){right:-10px;top:50%;color:#fff}
+.brand{z-index:4;margin-top:8px;font-size:17px;font-weight:800;letter-spacing:5px;background:linear-gradient(90deg,#fff,#fe2c55,#25f4ee,#ffd60a,#fff);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brandMove 2.4s linear infinite}
+@keyframes brandMove{to{background-position:240% 0}}
+.note{position:absolute;z-index:2;opacity:0;animation:fly 3.4s ease-in infinite}
+@keyframes fly{0%{transform:translateY(42px) rotate(-16deg) scale(.7);opacity:0}18%{opacity:1}100%{transform:translateY(-78px) rotate(24deg) scale(1.3);opacity:0}}
+.star{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:twinkle 1.6s infinite}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.6)}}
+.confetti{position:absolute;top:-12px;width:7px;height:12px;z-index:2;animation:fall 3.8s linear infinite;border-radius:3px}
+@keyframes fall{to{transform:translateY(220px) rotate(560deg)}}
+.wave{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:4px;align-items:flex-end;height:26px;z-index:4}
+.wave i{width:5px;border-radius:99px;background:linear-gradient(#25f4ee,#fe2c55,#ffd60a);animation:eq .7s ease-in-out infinite}
+@keyframes eq{0%,100%{height:6px}50%{height:26px}}
+.tabs{display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex-shrink:0;background:rgba(20,20,22,.72);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-top:.5px solid rgba(255,255,255,.14)}
+.tab{background:none;border:0;color:rgba(235,235,245,.6);font-weight:700;font-size:18px;padding:12px;min-height:48px;cursor:pointer}
+.tab.on{color:#fff;border-bottom:3px solid #fff}.search{background:none;border:0;color:#fff;font-size:32px;padding:6px 14px;cursor:pointer}
+.main{flex:1;position:relative;overflow:hidden;min-height:0}
+.page{position:absolute;inset:0;overflow-y:auto;padding:18px;display:none;background:#000;-webkit-overflow-scrolling:touch}
 .page.on{display:block}#homePage{padding:0;overflow:hidden}
-.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.vwrap{height:100%;scroll-snap-align:start;position:relative;background:#000}
-.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.feed::-webkit-scrollbar{display:none}
+.vwrap{height:100%;scroll-snap-align:start;position:relative;overflow:hidden}
+.bgAnim{position:absolute;inset:0;background:linear-gradient(160deg,#fe2c55,#7b2ff7,#0071e3,#00c853);background-size:300% 300%;animation:bgMove 6s ease infinite;display:flex;align-items:center;justify-content:center;font-size:100px}
+@keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.bgAnim span{animation:dance .8s ease-in-out infinite}@keyframes dance{50%{transform:translateY(-22px) rotate(6deg) scale(1.12)}}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75));pointer-events:none}
-.meta{position:absolute;left:14px;bottom:22px;font-weight:900;font-size:19px;text-shadow:0 2px 8px #000;z-index:2;max-width:72%}
-.meta small{display:block;font-weight:400;font-size:15px;margin-top:5px;line-height:1.35}
-.tick{color:#20d5ec}
-.num{position:absolute;top:12px;left:12px;z-index:3;background:rgba(0,0,0,.6);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:800}
-.soundBtn{position:absolute;top:10px;right:10px;z-index:3;background:#fe2c55;color:#fff;border:0;border-radius:999px;padding:12px 15px;font-weight:900;font-size:14px;min-height:46px;cursor:pointer}
-.side{position:absolute;right:6px;bottom:54px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2}
-.side button{background:none;border:0;color:#fff;cursor:pointer;line-height:1;width:64px;padding:0;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.side .ic{display:block;font-size:42px;line-height:1}
-.side small{display:block;font-size:13px;margin-top:4px;font-weight:700}
-.avatar{width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;position:relative;margin:auto;border:2px solid #fff}
-.avatar:after{content:"+";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);width:22px;height:22px;background:#fe2c55;color:#fff;border-radius:50%;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.disc{width:48px;height:48px;border-radius:50%;background:#111;border:12px solid #222;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin:auto;animation:spin 4s linear infinite}
-.bottom{flex-shrink:0;background:#000;border-top:1px solid #222}
-.row1,.row2{display:flex;align-items:stretch}.row1{border-bottom:1px solid #1c1c1c}
-.navbtn{background:none;border:0;color:#fff;cursor:pointer;text-align:center;font-size:12px;font-weight:700;flex:1;min-height:58px;padding:7px 2px 5px}
-.navbtn .ic{display:block;font-size:28px;line-height:1.15}
-.plusPill{display:inline-flex;align-items:center;justify-content:center;width:52px;height:34px;background:#fff;color:#000;border-radius:10px;font-size:28px;font-weight:900;box-shadow:-5px 0 0 #25f4ee,5px 0 0 #fe2c55;margin-top:3px}
-.aiBtn{width:48px;height:48px;border:3px solid #fe2c55;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1px;font-size:22px}
-.spotify .ic{color:#1DB954;font-size:30px}
-h2{font-size:27px}.card{background:#111;border:1px solid #222;border-radius:16px;padding:17px;margin:11px 0;font-size:16px}
-.btn{border:0;border-radius:999px;padding:16px;font-weight:900;font-size:16px;background:#222;color:#fff;width:100%;margin:7px 0;min-height:56px;cursor:pointer}
-.btn.red{background:#fe2c55}.btn.green{background:#1DB954}.btn.white{background:#fff;color:#000}
-input{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:15px;border-radius:13px;margin:7px 0;font-size:16px}
-.chat{display:flex;flex-direction:column;gap:10px}.msg{max-width:88%;padding:13px 15px;border-radius:17px;line-height:1.5;font-size:16px}
-.msg.ai{background:#1a1a1a;align-self:flex-start}.msg.me{background:#fe2c55;align-self:flex-end}
-.chatbar{display:flex;gap:8px;margin-top:10px}.chatbar input{flex:1}.chatbar button{width:auto;padding:0 20px}
-.small{color:#aaa;font-size:15px;line-height:1.6}
-.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;border:0;background:#222;color:#fff;padding:15px 8px;border-radius:12px;font-weight:800;font-size:15px;min-width:78px}
-.seg button.on{background:#fff;color:#000}input[type=range]{accent-color:#fe2c55;height:38px}
+.meta{position:absolute;left:14px;bottom:20px;font-weight:800;font-size:18px;text-shadow:0 2px 8px #000;z-index:2;max-width:66%}
+.meta small{display:block;font-weight:400;font-size:14px;margin-top:5px;line-height:1.4}.tick{color:#0a84ff}
+.num{position:absolute;top:10px;left:10px;z-index:3;background:rgba(28,28,30,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.soundBtn{position:absolute;top:8px;right:8px;z-index:3;background:rgba(254,44,85,.92);color:#fff;border:0;border-radius:999px;padding:11px 14px;font-weight:800;font-size:13px;min-height:44px;cursor:pointer}
+.side{position:absolute;right:4px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:20px;z-index:2}
+.side button{background:none;border:0;color:#fff;cursor:pointer;line-height:1;width:70px;min-height:58px;padding:3px 0;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.side .ic{display:block;font-size:38px}.side small{display:block;font-size:12px;margin-top:5px;font-weight:600}
+.avatar{width:50px;height:50px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px;position:relative;margin:0 auto 7px;border:2px solid #fff}
+.avatar:after{content:"+";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);width:21px;height:21px;background:#fe2c55;color:#fff;border-radius:50%;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.disc{width:46px;height:46px;border-radius:50%;background:#111;border:11px solid #222;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin:auto;animation:spin 4s linear infinite}
+.bottom{height:calc(176px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);flex-shrink:0;background:rgba(20,20,22,.78);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-top:.5px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+.row1{display:flex;align-items:center;border-bottom:.5px solid rgba(255,255,255,.09);padding:4px 8px;flex:0 0 70px}
+.row2{display:flex;align-items:center;padding:10px 8px 14px;gap:8px;flex:1}
+.navbtn{background:none;border:0;color:#fff;cursor:pointer;text-align:center;font-size:13px;font-weight:700;flex:1;padding:7px 4px;line-height:1.35;border-radius:18px}
+.row2 .navbtn{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.navbtn .ic{display:block;font-size:29px;line-height:1.15}.row2 .ic{font-size:34px}
+.plusPill{display:inline-flex;align-items:center;justify-content:center;width:54px;height:36px;background:#fff;color:#000;border-radius:11px;font-size:29px;font-weight:800;box-shadow:-5px 0 0 #25f4ee,5px 0 0 #fe2c55}
+.aiBtn{width:56px;height:56px;border:3px solid #fe2c55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 0 18px rgba(254,44,85,.55)}
+.spotify .ic{color:#30d158;font-size:36px}
+h2{font-size:28px;letter-spacing:-.6px}.card{background:rgba(28,28,30,.92);border:.5px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;margin:11px 0}
+.btn{border:0;border-radius:16px;padding:16px;font-weight:700;font-size:16px;background:#2c2c2e;color:#fff;width:100%;margin:7px 0;min-height:56px;cursor:pointer}
+.btn.red{background:#fe2c55}.btn.green{background:#30d158}.btn.white{background:#fff;color:#000}
+input{width:100%;background:#1c1c1e;border:.5px solid rgba(255,255,255,.12);color:#fff;padding:15px;border-radius:14px;margin:7px 0;font-size:16px;outline:none}
+.chat{display:flex;flex-direction:column;gap:10px}.msg{max-width:88%;padding:13px 16px;border-radius:22px;line-height:1.5}
+.msg.ai{background:#26262a;align-self:flex-start;border-bottom-left-radius:6px}.msg.me{background:#0a84ff;align-self:flex-end;border-bottom-right-radius:6px}
+.chatbar{display:flex;gap:8px}.chatbar input{flex:1;border-radius:999px}.chatbar button{width:auto;padding:0 20px;border-radius:999px}
+.seg{display:flex;gap:6px;background:#1c1c1e;padding:5px;border-radius:14px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:transparent;color:#fff;padding:12px 8px;border-radius:10px;font-weight:700;min-width:72px}
+.seg button.on{background:#636366}input[type=range]{accent-color:#fe2c55;height:38px}
+@media(min-width:768px){.app{max-width:560px;margin:0 auto}}
 </style></head>
 <body><div class="app">
-<div class="top" id="topBox">
-<div class="rWrap" id="rWrap" onclick="boomR()"><div class="ring1"></div><div class="ring2"></div><div class="rlogo">R</div></div>
-<div class="brand">RICKY ROCK</div>
-<div class="wave" id="wave"></div>
-</div>
-<div class="tabs"><button class="tab on" id="tabFor" onclick="go('homePage',this)">For You</button><button class="tab" id="tabDash" onclick="go('dashPage',this)">Dashboard</button><button class="search" onclick="go('searchPage')">⌕</button></div>
+<div class="top" id="topBox"><div class="rWrap" onclick="haptic(30)"><div class="ring3"></div><div class="ring1"></div><div class="ring2"></div><div class="orbit"><span>♪</span><span>♫</span><span>★</span><span>♬</span></div><div class="rlogo">R</div></div><div class="brand">RICKY ROCK</div><div class="wave" id="wave"></div></div>
+<div class="tabs"><button class="tab on" id="tabFor" onclick="go('homePage',this)">For You</button><button class="tab" onclick="go('dashPage',this)">Dashboard</button><button class="search" onclick="go('searchPage')">⌕</button></div>
 <div class="main">
 <section class="page on" id="homePage"><div class="feed" id="feed"></div></section>
-<section class="page" id="dashPage"><h2>Dashboard</h2><div class="card">Videos: <b>50</b><br><br>Followers: <b>12.4K</b></div><button class="btn red" onclick="go('spotifyPage')">Become a Spotify artist</button></section>
-<section class="page" id="searchPage"><h2>Search</h2><input placeholder="Search..." oninput="search(this.value)"><div id="results"></div></section>
-<section class="page" id="commentPage"><h2>Comments</h2><div id="comments"></div><div class="chatbar"><input id="cIn" placeholder="Add comment..."><button class="btn red" onclick="addComment()">Send</button></div><button class="btn" onclick="go('homePage')">← Back</button></section>
-<section class="page" id="inboxPage"><h2>Inbox</h2><div class="card">❤️ Sheila K liked your video</div><div class="card">💬 DJ Pato: Fire!</div></section>
-<section class="page" id="createPage"><h2>Create +</h2><button class="btn red" onclick="alert('Camera opening...')">🎥 Record video</button><button class="btn" onclick="alert('Choose video')">📁 Upload video</button><button class="btn white" onclick="go('makePage')">🎹 Make music</button></section>
-<section class="page" id="makePage"><h2>Make music</h2><div class="card"><div class="seg" id="genres"></div><p>Tempo <b id="vbpm">120 BPM</b></p><input type="range" id="sbpm" min="80" max="160" value="120"><p id="beatStatus">Tap Play Beat</p><button class="btn red" id="beatBtn" onclick="toggleBeat()">▶ Play Beat</button><button class="btn green" onclick="go('spotifyPage')">Send to Spotify →</button></div></section>
-<section class="page" id="aiPage"><h2>Meta AI ✓</h2><p class="small">Ask: trending, lyrics, Spotify, money</p><div class="chat" id="chat"><div class="msg ai">Yo Ricky! Ask me anything 🔥</div></div><div class="chatbar"><input id="aiIn" placeholder="Ask Meta AI..." onkeydown="if(event.key==='Enter')askAI()"><button class="btn red" onclick="askAI()">Send</button></div></section>
-<section class="page" id="spotifyPage"><h2>Become a Spotify artist</h2><div class="card"><p style="text-align:center;font-size:25px;font-weight:900;color:#1DB954">Only $5 / Song</p><input placeholder="Song title"><input placeholder="Artist name"><button class="btn green" onclick="this.textContent='✅ Sent to Spotify!'">🚀 DISTRIBUTE - $5</button></div></section>
+<section class="page" id="dashPage"><h2>Dashboard</h2><div class="card">Videos: <b>50</b></div><button class="btn red" onclick="go('spotifyPage')">Become a Spotify artist</button></section>
+<section class="page" id="searchPage"><h2>Search</h2><input placeholder="Search" oninput="search(this.value)"><div id="results"></div></section>
+<section class="page" id="commentPage"><h2>Comments</h2><div id="comments"></div><div class="chatbar"><input id="cIn" placeholder="Add comment"><button class="btn red" onclick="addComment()">Send</button></div><button class="btn" onclick="go('homePage')">← Back</button></section>
+<section class="page" id="inboxPage"><h2>Inbox</h2><div class="card">❤️ Sheila K liked your video</div></section>
+<section class="page" id="createPage"><h2>Create</h2><button class="btn red" onclick="alert('Camera opening...')">🎥 Record</button><button class="btn white" onclick="go('makePage')">🎹 Make music</button></section>
+<section class="page" id="makePage"><h2>Make music</h2><div class="card"><div class="seg" id="genres"></div><p>Tempo <b id="vbpm">120 BPM</b></p><input type="range" id="sbpm" min="80" max="160" value="120"><button class="btn red" onclick="startMusic();this.textContent='🔊 Beat Playing'">▶ Play Beat</button><button class="btn green" onclick="go('spotifyPage')">Spotify →</button></div></section>
+<section class="page" id="aiPage"><h2>Meta AI ✓</h2><div class="chat" id="chat"><div class="msg ai">Yo! Ask trending, lyrics, Spotify 🔥</div></div><div class="chatbar"><input id="aiIn" placeholder="Ask Meta AI" onkeydown="if(event.key==='Enter')askAI()"><button class="btn red" onclick="askAI()">Send</button></div></section>
+<section class="page" id="spotifyPage"><h2>Become a Spotify artist</h2><div class="card"><p style="text-align:center;font-size:25px;font-weight:800;color:#30d158">Only $5</p><input placeholder="Song title"><input placeholder="Artist name"><button class="btn green" onclick="this.textContent='✅ Sent!'">🚀 Distribute</button></div></section>
 </div>
 <div class="bottom">
-<div class="row1"><button class="navbtn" onclick="go('homePage',null,this)"><span class="ic">⌂</span>Home</button><button class="navbtn" onclick="go('createPage',null,this)"><span class="plusPill">+</span></button><button class="navbtn" onclick="go('inboxPage',null,this)"><span class="ic">💬</span>Inbox</button></div>
-<div class="row2"><button class="navbtn" onclick="go('makePage',null,this)"><span class="ic">📊</span>Make music</button><button class="navbtn" onclick="go('aiPage',null,this)"><span class="aiBtn">◎</span>AI</button><button class="navbtn spotify" onclick="go('spotifyPage',null,this)"><span class="ic">◎</span>Become a Spotify artist</button></div>
+<div class="row1"><button class="navbtn" onclick="go('homePage')"><span class="ic">⌂</span>Home</button><button class="navbtn" onclick="go('createPage')"><span class="plusPill">+</span></button><button class="navbtn" onclick="go('inboxPage')"><span class="ic">💬</span>Inbox</button></div>
+<div class="row2"><button class="navbtn" onclick="go('makePage')"><span class="ic">📊</span>Make music</button><button class="navbtn" onclick="go('aiPage')"><span class="aiBtn">◎</span>AI</button><button class="navbtn spotify" onclick="go('spotifyPage')"><span class="ic">◎</span>Become a Spotify artist</button></div>
 </div></div>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-/* BUILD COMPLEX TOP ANIMATION */
+/* HAPTIC VIBRATION - EVERY TAP */
+function haptic(ms){try{if(navigator.vibrate)navigator.vibrate(ms||15)}catch(e){}}
+document.addEventListener('click',function(e){
+let b=e.target.closest('button,.rWrap,.card');
+if(!b)return;
+let strong=b.textContent.includes('🤍')||b.textContent.includes('❤️')||b.textContent.includes('+');
+haptic(strong?[25,40,25]:15);
+b.classList.remove('haptic');void b.offsetWidth;b.classList.add('haptic');
+},true);
+document.addEventListener('touchstart',function(e){
+if(e.target.closest('button'))haptic(10);
+},{passive:true});
 let topBox=document.getElementById('topBox');
-let notes=['♪','♫','♬','♩','♪','♫','♬','♪','♫','♬','♪','♫'];
-let colors=['#fe2c55','#25f4ee','#ffffff','#ffd60a'];
-notes.forEach((n,i)=>{let s=document.createElement('span');s.className='note';s.textContent=n;
-s.style.left=(4+i*8)+'%';s.style.bottom='18px';s.style.fontSize=(17+(i%4)*6)+'px';
-s.style.color=colors[i%4];s.style.animationDelay=(i*0.32)+'s';topBox.appendChild(s)});
-for(let i=0;i<26;i++){let s=document.createElement('span');s.className='star';
-s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
-s.style.animationDelay=(Math.random()*1.8)+'s';topBox.appendChild(s)}
-let wave=document.getElementById('wave');
-for(let i=0;i<21;i++){let b=document.createElement('i');b.style.animationDelay=(i*0.07)+'s';wave.appendChild(b)}
-function boomR(){let r=document.getElementById('rWrap');r.classList.remove('boom');void r.offsetWidth;r.classList.add('boom')}
-/* VIDEOS 50 */
-const srcs=['https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'];
+for(let i=0;i<18;i++){let s=document.createElement('span');s.className='note';s.textContent=['♪','♫','♬','♩'][i%4];s.style.left=(2+i*5.4)+'%';s.style.bottom='20px';s.style.fontSize=(16+(i%5)*6)+'px';s.style.color=['#fe2c55','#25f4ee','#fff','#ffd60a'][i%4];s.style.animationDelay=(i*.24)+'s';topBox.appendChild(s)}
+for(let i=0;i<38;i++){let s=document.createElement('span');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';topBox.appendChild(s)}
+for(let i=0;i<22;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*100+'%';s.style.background=['#fe2c55','#25f4ee','#ffd60a','#fff'][i%4];s.style.animationDelay=(Math.random()*3.8)+'s';topBox.appendChild(s)}
+for(let i=0;i<27;i++){let b=document.createElement('i');b.style.animationDelay=(i*.06)+'s';document.getElementById('wave').appendChild(b)}
+const srcs=['https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4','https://www.w3schools.com/howto/rain.mp4','https://media.w3.org/2010/05/sintel/trailer.mp4','https://media.w3.org/2010/05/bunny/trailer.mp4','https://media.w3.org/2010/05/video/movie_300.mp4'];
+const emojis=['🎤','💃','🕺','🎧','🔥','🎸','🥁','🎹','🌟','🎵'];
 const artists=['Meta ai','Sheila K','DJ Pato','KampalaBoy','Nana A','Ricky Rock','Amina','Brian Beats','Grace Music','Azawi Fan'];
 const songs=['Yes Bana','Kampala Nights','Amapiano Vibes','Dance Challenge','Gospel Vibes','Afrobeat Monster','Nakupenda','Malaika','Party Tonight','Kampala to the World'];
-let videos=[];for(let i=0;i<50;i++){let a=artists[i%10];videos.push({user:a,tick:i%4===0,av:a[0],song:songs[i%10],likes:(365.5-i*5).toFixed(1)+'K',src:srcs[i%5]})}
+let videos=[];for(let i=0;i<50;i++){let a=artists[i%10];videos.push({user:a,tick:i%4===0,av:a[0],song:songs[i%10],likes:(365.5-i*5).toFixed(1)+'K',src:srcs[i%5],emoji:emojis[i%10]})}
 let feed=document.getElementById('feed'),soundOn=false;
 videos.forEach((v,i)=>{let d=document.createElement('div');d.className='vwrap';
-d.innerHTML=`<video src="${v.src}" loop muted playsinline autoplay preload="${i<2?'auto':'metadata'}" onclick="tapVideo(this)"></video><div class="shade"></div><div class="num">${i+1} / 50</div>
-<button class="soundBtn" onclick="sound(this)">🔊 TAP FOR SOUND</button>
-<div class="meta">${v.user} ${v.tick?'<span class="tick">✓</span>':''}<small>${v.song} #rickyrock #yesbana<br>♪ ${v.song} - ${v.user}</small></div>
+d.innerHTML=`<div class="bgAnim"><span>${v.emoji}</span></div><video src="${v.src}" loop muted playsinline webkit-playsinline autoplay preload="auto" onclick="tapVideo(this)"></video>
+<div class="shade"></div><div class="num">${i+1} / 50</div><button class="soundBtn" onclick="sound(this)">🔊 TAP FOR SOUND</button>
+<div class="meta">${v.user} ${v.tick?'<span class="tick">✓</span>':''}<small>${v.song} #rickyrock<br>♪ ${v.song}</small></div>
 <div class="side"><button onclick="alert('Following @${v.user}')"><span class="avatar">${v.av}</span></button>
 <button onclick="like(this)"><span class="ic">🤍</span><small>${v.likes}</small></button>
 <button onclick="go('commentPage')"><span class="ic">💬</span><small>2,175</small></button>
 <button onclick="alert('Saved!')"><span class="ic">🔖</span><small>16.6K</small></button>
 <button onclick="share()"><span class="ic">↪</span><small>11.8K</small></button>
-<button onclick="alert('Use sound: ${v.song}');go('createPage')"><span class="disc">P</span></button></div>`;
+<button onclick="go('createPage')"><span class="disc">P</span></button></div>`;
 feed.appendChild(d)});
 function playVisible(){document.querySelectorAll('.vwrap').forEach(w=>{let r=w.getBoundingClientRect(),fr=feed.getBoundingClientRect(),v=w.querySelector('video');
-if(r.top<fr.bottom-100&&r.bottom>fr.top+100){v.muted=!soundOn;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause()})}
+if(r.top<fr.bottom-80&&r.bottom>fr.top+80){v.muted=!soundOn;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause()})}
 feed.addEventListener('scroll',()=>{clearTimeout(window._t);window._t=setTimeout(playVisible,120)});
-setTimeout(playVisible,300);setTimeout(playVisible,1200);
-function tapVideo(v){soundOn=true;v.muted=false;v.play();document.querySelectorAll('.soundBtn').forEach(b=>b.textContent='🔊 SOUND ON')}
-function sound(b){soundOn=true;let v=b.parentElement.querySelector('video');v.muted=false;v.currentTime=0;v.play();document.querySelectorAll('.soundBtn').forEach(x=>x.textContent='🔊 SOUND ON')}
-function like(b){let s=b.querySelector('.ic');s.textContent=s.textContent==='❤️'?'🤍':'❤️'}
-function share(){if(navigator.share)navigator.share({title:'Ricky Rock',url:location.href});else{navigator.clipboard.writeText(location.href);alert('Link copied!')}}
-function go(id,tab,nav){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));if(tab)tab.classList.add('on');
-if(id==='homePage'){document.getElementById('tabFor').classList.add('on');setTimeout(playVisible,200)}
-if(id==='dashPage')document.getElementById('tabDash').classList.add('on');
-if(id!=='homePage')document.querySelectorAll('video').forEach(v=>v.pause())}
-let comments=[['Sheila K','Fire 🔥'],['DJ Pato','On repeat!']];
-function renderC(){document.getElementById('comments').innerHTML=comments.map(c=>`<div class="card"><b>@${c[0]}</b><br>${c[1]}</div>`).join('')}
-function addComment(){let v=document.getElementById('cIn').value.trim();if(!v)return;comments.push(['You',v]);document.getElementById('cIn').value='';renderC()}renderC();
-function search(q){document.getElementById('results').innerHTML=videos.filter(v=>(v.song+v.user).toLowerCase().includes((q||'').toLowerCase())).slice(0,20).map(v=>`<div class="card" onclick="go('homePage')">🎵 ${v.song} - ${v.user}</div>`).join('')}search('');
-let genre='Afrobeat',g=document.getElementById('genres');
-['Afrobeat','Amapiano','Hip-Hop','Dancehall'].forEach(x=>{let b=document.createElement('button');b.textContent=x;if(x===genre)b.classList.add('on');b.onclick=()=>{genre=x;g.querySelectorAll('button').forEach(y=>y.classList.remove('on'));b.classList.add('on')};g.appendChild(b)});
-document.getElementById('sbpm').oninput=e=>document.getElementById('vbpm').textContent=e.target.value+' BPM';
-let ctx,master,on=false,timer,step=0;
-function toggleBeat(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}
-if(on){on=false;clearInterval(timer);document.getElementById('beatBtn').textContent='▶ Play Beat';return}
-on=true;step=0;let bpm=+document.getElementById('sbpm').value;document.getElementById('beatStatus').textContent='Playing '+genre+' '+bpm+' BPM';document.getElementById('beatBtn').textContent='⏸ Stop';
-timer=setInterval(()=>{if(step%4===0){let o=ctx.createOscillator(),gn=ctx.createGain();o.frequency.value=55;gn.gain.setValueAtTime(.9,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22);o.connect(gn);gn.connect(master);o.start();o.stop(ctx.currentTime+.22)}step++},60/bpm/4*1000)}
-function askAI(){let i=document.getElementById('aiIn'),q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.innerHTML+=`<div class="msg me">${q}</div>`;i.value='';let l=q.toLowerCase(),a='';
-if(l.includes('trend'))a='🔥 Trending: 1. Yes Bana 2. Kampala Nights 3. Amapiano Vibes';
-else if(l.includes('lyric')||l.includes('write'))a='🎤 Yes bana, we go up, Kampala to the world!';
-else if(l.includes('spotify'))a='🎵 Tap Become a Spotify artist, $5, keep 90%.';
-else if(l.includes('money'))a='💰 Spotify 90% yours, plus gifts and shows.';
-else a='Ask trending, lyrics, Spotify or money and I go deep.';
-setTimeout(()=>c.innerHTML+=`<div class="msg ai">${a}</div>`,400)}
-</script></body></html>
+setTimeout(playVisible,300);setTimeout(playVisible,1500);
+let actx,beatTimer,beatStep=0;
+function startMusic(){if(beatTimer)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();actx.resume();
+let notes=[110,110,130.8,98,110,110,164.8,146.8];
+beatTimer=setInterval(()=>{let t=actx.currentTime;let o=actx.createOscillator(),g=actx.createGain();o.frequency.value=notes[beatStep%8];g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.34);
+if(beatStep%2===0){let o2=actx.createOscillator(),g2=actx.createGain();o2.frequency.value=55;g2.gain.setValueAtTime(.9,t);g2.gain.exponentialRampToValueAtTime(.001,t+.2);o2.connect(g2);g2.connect(actx.destination);o2.start(t);o2.stop(t+.22)}beatStep++},300)}
+function tapVideo(v){haptic(20);soundOn=true;v.muted=false;v.play();startMusic();document.querySelectorAll('.soundBtn').forEach(b=>b.textContent='🔊 SOUND ON')}
+function sound(b){soundOn=true;let v=b.parentElement.querySelector('video');v.muted=false;v.play();startMusic();document.querySelectorAll('.soundBtn').forEach(x=>x.textContent='🔊 SOUND ON')}
+function like(b){haptic([30,50,30]);let s=b.querySelector('.ic');s.textContent=s.textContent==='❤️'?'🤍':'❤️'}
+function share(){if(navigator.share)navigator.share({title:'Ricky Rock',url:location.href});else alert('Link copied')}
+function go(id,tab){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList
