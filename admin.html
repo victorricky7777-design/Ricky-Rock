@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RICKY ROCK ADMIN 👑</title>
+<link rel="manifest" href="data:application/json,{}">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RICKY ADMIN">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;padding:12px}
+.header{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#FFD700,#FF6B00);color:#000;padding:14px;border-radius:16px}
+.logo{font-size:38px}.header b{font-size:22px}.header small{font-size:12px}
+.card{background:#111;border:1px solid #222;border-radius:16px;padding:14px;margin-top:12px}
+.card h3{margin:0 0 8px}.gold{color:#FFD700}.row{display:flex;gap:10px}.stat{flex:1;background:#1a1a1a;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:22px;color:#FFD700}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;margin:6px 0}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#FFD700;color:#000;font-weight:900;font-size:16px;margin-top:6px}
+button.sec{background:#222;color:#fff}.post{background:#1a1a1a;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.small{font-size:12px;color:#aaa}.pill{background:#FFD700;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:900}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:12px}.tabs button{width:auto;white-space:nowrap;padding:10px 14px;background:#222;color:#fff}.tabs button.on{background:#FFD700;color:#000}
+.hidden{display:none}
+</style></head>
+<body>
+<div class="header"><div class="logo">🎸👑</div><div><b>RICKY ROCK ADMIN</b><br><small>Boss Only • Victor Ricky • Private</small></div></div>
+
+<div class="tabs">
+<button class="on" onclick="show('dash',this)">📊 Dashboard</button>
+<button onclick="show('wallet',this)">💰 Wallet</button>
+<button onclick="show('approve',this)">✅ Approvals</button>
+<button onclick="show('users',this)">👥 Users</button>
+<button onclick="show('content',this)">🎵 Content</button>
+<button onclick="show('cast',this)">📢 Broadcast</button>
+</div>
+
+<div id="dash" class="card">
+<h3>📊 Dashboard <span class="gold">Today</span></h3>
+<div class="row"><div class="stat"><b id="tUsers">128</b><br><small>Users</small></div><div class="stat"><b id="tSongs">42</b><br><small>Songs</small></div><div class="stat"><b id="tViews">12.4K</b><br><small>Views</small></div></div>
+<div class="row" style="margin-top:10px"><div class="stat"><b id="tEarn">UGX 150,000</b><br><small>Earnings</small></div><div class="stat"><b>🔥 Yes Bana Vibe</b><br><small>Trending Now</small></div></div>
+<p class="small">This is your control room. Everything you do here shows in Public App.</p>
+</div>
+
+<div id="wallet" class="card hidden">
+<h3>💰 Wallet + Withdraw</h3>
+<div style="background:#1a1a1a;padding:14px;border-radius:12px;text-align:center"><small>Available Balance</small><div style="font-size:32px;color:#FFD700;font-weight:900" id="bal">UGX 150,000</div><small>From Gifts + Coins + Streams</small></div>
+<select id="payMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank</option></select>
+<input id="payNum" placeholder="MoMo Number e.g. 077XXXXXXX">
+<input id="payAmt" type="number" placeholder="Amount e.g. 50000">
+<button onclick="withdraw()">💸 WITHDRAW NOW</button>
+<div id="wHist" style="margin-top:10px"><div class="post"><span>Dec 17 • 50,000 UGX • MTN</span><span class="pill">SUCCESS ✅</span></div></div>
+<p class="small">Demo wallet for now. Real MTN MoMo API connects later for real cash.</p>
+</div>
+
+<div id="approve" class="card hidden">
+<h3>✅ Approvals</h3>
+<div class="post"><span><b>@NewArtist_Kampala</b><br><small>Song: "Kampala Nights" • Wants to publish</small></span><span><button class="sec" style="width:auto" onclick="alert('Approved ✅ Now live in Public App!')">Approve</button></span></div>
+<div class="post"><span><b>@BlessedBeats</b><br><small>Song: "Yes Bana Freestyle" • Wants to publish</small></span><span><button class="sec" style="width:auto" onclick="alert('Approved ✅')">Approve</button></span></div>
+<p class="small">When you Approve, song goes live. Reject = it stays hidden.</p>
+</div>
+
+<div id="users" class="card hidden">
+<h3>👥 Users • Blue Tick ✔️</h3>
+<input placeholder="Search user..." oninput="this.nextElementSibling.style.display='block'">
+<div class="post"><span><b>@Ricky Rock 77 ✔️</b><br><small>Owner • 12.4K followers</small></span><span class="pill">YOU 👑</span></div>
+<div class="post"><span><b>@KhaligraphFan</b><br><small>1.2K followers</small></span><span><button class="sec" style="width:auto" onclick="this.innerText='✔️ VERIFIED';alert('Blue Tick Given ✔️')">Give Blue Tick ✔️</button></span></div>
+<div class="post"><span><b>@BadUser123</b><br><small>Reported 3 times</small></span><span><button class="sec" style="width:auto" onclick="this.parentElement.parentElement.remove();alert('User Banned 🚫')">Ban 🚫</button></span></div>
+<p class="small">Blue Tick goal we discuss later in Public App. Button is ready.</p>
+</div>
+
+<div id="content" class="card hidden">
+<h3>🎵 Content Control</h3>
+<div id="postList"></div>
+<button class="sec" onclick="loadPosts()">🔄 Refresh Posts from Public App</button>
+<p class="small">Delete any bad post, or Pin to Trending.</p>
+</div>
+
+<div id="cast" class="card hidden">
+<h3>📢 Broadcast to Public App</h3>
+<p class="small">What you post here appears on EVERYONE's Home in Public App!</p>
+<select id="castType"><option>🔥 Challenge of the Week</option><option>📈 Trending Song</option><option>👑 Trending Artist</option><option>📢 Announcement</option></select>
+<textarea id="castMsg" rows="3" placeholder="e.g. 🔥 CHALLENGE OF THE WEEK: #YesBanaChallenge - Best freestyle wins 50,000 UGX!"></textarea>
+<button onclick="broadcast()">📢 SEND TO ALL USERS</button>
+<div id="castPreview" style="margin-top:10px;background:#FFD700;color:#000;padding:12px;border-radius:12px;display:none"></div>
+</div>
+
+<script>
+let balance=150000;
+function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function withdraw(){let a=document.getElementById('payAmt').value||0;let m=document.getElementById('payMethod').value;let n=document.getElementById('payNum').value;if(!n||!a)return alert('Enter MoMo number + Amount');if(a>balance)return alert('Not enough balance');balance-=a;document.getElementById('bal').innerText='UGX '+balance.toLocaleString();document.getElementById('wHist').innerHTML='<div class="post"><span>Now • '+a+' UGX • '+m+' • '+n+'</span><span class="pill">PENDING ⏳</span></div>'+document.getElementById('wHist').innerHTML;alert('Withdraw Request Sent! 💸 '+a+' UGX to '+m);}
+function broadcast(){let t=document.getElementById('castType').value;let msg=document.getElementById('castMsg').value;if(!msg)return alert('Type message first');localStorage.setItem('rr_broadcast',JSON.stringify({type:t,msg:msg,time:Date.now()}));let p=document.getElementById('castPreview');p.style.display='block';p.innerHTML='<b>'+t+'</b><br>'+msg+'<br><small>✅ LIVE in Public App now!</small>';alert('Broadcast Sent to Public App! 📢');}
+function loadPosts(){let posts=JSON.parse(localStorage.getItem('rickyRockPosts')||localStorage.getItem('posts')||'[]');let el=document.getElementById('postList');if(!posts.length){el.innerHTML='<p class="small">No posts found on this phone yet. Posts from Public App will appear here when you use same phone/browser.</p>';return;}el.innerHTML=posts.map((p,i)=>'<div class="post"><span><b>'+(p.title||'Untitled')+'</b><br><small>'+(p.user||'User')+'</small></span><span><button class="sec" style="width:auto" onclick="pinPost('+i+')">📌 Pin</button> <button class="sec" style="width:auto" onclick="delPost('+i+')">🗑️</button></span></div>').join('');}
+function delPost(i){let k=localStorage.getItem('rickyRockPosts')?'rickyRockPosts':'posts';let posts=JSON.parse(localStorage.getItem(k)||'[]');posts.splice(i,1);localStorage.setItem(k,JSON.stringify(posts));loadPosts();alert('Post Deleted 🗑️');}
+function pinPost(i){alert('Pinned to Trending 📌 This song is now #1 in Public App!');}
+loadPosts();
+</script></body></html>
