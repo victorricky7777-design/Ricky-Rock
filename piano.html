@@ -1,80 +1,61 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Ricky Rock Piano</title>
-<style>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><style>
 *{box-sizing:border-box;margin:0;font-family:Arial}body{background:#050510;color:#fff;overflow:hidden;height:100vh}
-#top{height:17vh;display:flex;align-items:center;gap:1vw;padding:8px 12px;background:radial-gradient(circle at 50% 0,#1b1740,#070714)}
-.logo{font-size:22px;font-weight:900;line-height:.9}.logo small{display:block;font-size:9px;letter-spacing:5px;color:#aaa}
-.pill{background:#15152a;border:1px solid #2b2b4d;border-radius:9px;padding:7px 10px;font-size:12px}
+#top{height:17vh;display:flex;align-items:center;gap:10px;padding:10px;background:radial-gradient(circle at 50% 0,#1e1b4b,#070714)}
+.logo{font-size:24px;font-weight:900}.logo small{display:block;font-size:9px;letter-spacing:5px;color:#aaa}
+.pill,.btn{background:#15152a;border:1px solid #2b2b4d;border-radius:9px;padding:8px;color:#fff;font-size:12px}
 #play{width:64px;height:64px;border-radius:50%;border:3px solid #8b5cf6;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:26px}
 .round{width:38px;height:38px;border-radius:50%;background:#15152a;color:#fff;border:1px solid #333}
-.big{font-size:26px;font-weight:900}.lab{font-size:9px;color:#aaa;text-align:center}
 #rec{width:58px;height:58px;border-radius:50%;background:#20060a;border:3px solid #ef4444;color:#ef4444;font-size:24px}
-#rec.on{background:#ef4444;color:#fff}.btn{background:#15152a;color:#fff;border:1px solid #2b2b4d;border-radius:9px;padding:8px;font-size:11px}
-#rollWrap{height:43vh;display:flex;background:#0a0a18;border-top:1px solid #222}
-#labels{width:44px;font-size:9px;color:#999;display:flex;flex-direction:column-reverse}
-#labels div{flex:1;border-bottom:1px solid #1c1c33;padding-left:5px}#labels .c4{background:#0891b2;color:#fff}
-#roll{flex:1;width:100%;height:100%}
-#track{height:6vh;display:flex;align-items:center;gap:12px;padding:0 12px;background:#0d0d1d;font-size:13px}
+#rec.on{background:#ef4444;color:#fff}.lab{font-size:9px;color:#aaa;text-align:center}.big{font-size:26px;font-weight:900}
+#rollWrap{height:43vh;display:flex;background:#0a0a18}#labels{width:44px;font-size:9px;color:#999;display:flex;flex-direction:column-reverse}
+#labels div{flex:1;border-bottom:1px solid #1c1c33;padding-left:5px}#roll{flex:1}
+#track{height:6vh;display:flex;align-items:center;gap:12px;padding:0 12px;background:#0d0d1d}
 #keys{position:relative;height:27vh;background:#000}
-.w{position:absolute;top:0;height:100%;background:linear-gradient(#fff,#d9d9d9);border-right:1px solid #999;border-radius:0 0 5px 5px;color:#555;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:10px;touch-action:none}
-.b{position:absolute;top:0;height:62%;background:linear-gradient(#555,#000);border-radius:0 0 4px 4px;z-index:2;touch-action:none}
-.play{background:#67e8f9!important;box-shadow:0 0 25px #22d3ee}.mid{color:#0284c7;font-weight:900}
-#bottom{height:7vh;display:flex;align-items:center;gap:14px;padding:0 12px;background:#080816;font-size:11px}
-.on{background:#7c3aed!important}
+.w{position:absolute;top:0;height:100%;background:linear-gradient(#fff,#ddd);border-right:1px solid #999;border-radius:0 0 5px 5px;color:#555;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:10px;touch-action:none}
+.b{position:absolute;top:0;height:62%;background:linear-gradient(#555,#000);z-index:2;border-radius:0 0 4px 4px;touch-action:none}
+.play{background:#67e8f9!important;box-shadow:0 0 25px #22d3ee}
+#bottom{height:7vh;display:flex;align-items:center;gap:12px;padding:0 12px;background:#080816;font-size:11px}.on{background:#7c3aed!important}
 </style></head><body>
 <div id="top"><div><div class="logo">🎹 Ricky Rock<small>STUDIO</small></div><div class="pill">● Untitled Song 01⌄</div></div>
-<div style="text-align:center"><div>● 1&nbsp; 2&nbsp; 3&nbsp; 4</div><b id="time">00:00:00</b> / 00:08:00<div style="height:4px;background:#333"><div id="prog" style="height:100%;width:0;background:#a855f7"></div></div></div>
-<button class="round" onclick="seek(-1)">⏮</button><button id="play">▶</button><button class="round" onclick="seek(1)">⏭</button>
-<div><div class="lab">BPM</div><span class="big" id="bpm">120</span> <button class="btn" onclick="bpmChange(1)">+</button><button class="btn" onclick="bpmChange(-1)">-</button><div class="lab">TAP</div></div>
-<div><div class="lab">SWING</div><b>0%</b><input type="range" style="width:60px"></div>
-<div style="text-align:center"><button id="rec">●</button><div class="lab" style="color:#f87171">● REC</div></div>
-<div style="text-align:center"><button class="round" id="loop">↻</button><div class="lab">LOOP</div></div>
+<div style="text-align:center"><b id="time">00:00:00</b> / 00:08:00<div style="height:4px;background:#333;width:110px"><div id="prog" style="height:100%;width:0;background:#a855f7"></div></div></div>
+<button class="round">⏮</button><button id="play">▶</button><button class="round">⏭</button>
+<div><div class="lab">BPM</div><span class="big" id="bpm">120</span><button class="btn" onclick="bpm++;bpmEl()">+</button></div>
+<div><div class="lab">SWING</div><b>0%</b><input type="range" style="width:55px"></div>
+<div style="text-align:center"><button id="rec">●</button><div class="lab" style="color:#f87171">REC</div></div>
+<div style="text-align:center"><button class="round on" id="loop">↻</button><div class="lab">LOOP</div></div>
 <div><div class="lab">QUANTIZE</div><button class="btn">1/16⌄</button></div>
-<button class="btn" id="metro">🔺<br>METRO</button><button class="btn">🎧<br>MONITOR</button><button class="btn">🎚<br>EFFECTS</button>
-<button class="btn" id="full">⛶</button></div>
-
+<button class="btn">METRO</button><button class="btn">MONITOR</button><button class="btn">EFFECTS</button><button class="btn" id="full">⛶</button></div>
 <div id="rollWrap"><div id="labels"></div><canvas id="roll"></canvas></div>
-<div id="track"><span>🎹 <b>Track 1 • Grand Piano</b></span><span id="note" style="color:#67e8f9">Middle C (C4)</span><span style="margin-left:auto">Piano Roll 🔊</span><button class="btn" onclick="addNote()">+ Add Note</button></div>
+<div id="track">🎹 <b>Track 1 • Grand Piano</b><span id="note" style="color:#67e8f9">Middle C (C4)</span><span style="margin-left:auto">Piano Roll 🔊</span></div>
 <div id="keys"></div>
-<div id="bottom"><button class="btn">🎹 88 KEYS⌄</button><span>VELOCITY</span><input type="range" id="vel" value="100"><span id="velV">100</span>
-<span>OCTAVE <button class="btn" onclick="oct(-1)">-</button> C4 <button class="btn" onclick="oct(1)">+</button></span>
-<button class="btn on" id="sus">SUSTAIN</button><span>TRANSPOSE <button class="btn">-</button> 0 <button class="btn">+</button></span>
-<span style="margin:auto">LOW A0 ───── 52 WHITE • 36 BLACK ───── HIGH C8</span>
-<button class="btn" id="hold">HOLD</button><button class="btn on">GLISS</button></div>
-
+<div id="bottom"><button class="btn">🎹 88 KEYS⌄</button><span>VELOCITY</span><input type="range" id="vel" value="100"><span>OCTAVE C4</span><button class="btn on" id="sus">SUSTAIN</button><span>LOW A0 ─ 52 WHITE • 36 BLACK ─ HIGH C8</span><button class="btn">HOLD</button><button class="btn on">GLISS</button></div>
 <script>
-let ctx,master,sustain=true,rec=false,playing=false,startT=0,elapsed=0,bpm=120,active={},lastMidi=60;
-let song=[{m:72,s:.5,l:1},{m:76,s:1,l:.7},{m:79,s:1.2,l:1.2},{m:77,s:2,l:1.4},{m:74,s:3,l:1},{m:72,s:4.5,l:1}];
-for(let i=0;i<16;i++)song.push({m:67,s:i*.5,l:.4},{m:60,s:i,l:.8});
+let ctx,master,sustain=true,rec=false,playing=false,elapsed=0,bpm=120,active={};
+let song=[];for(let i=0;i<16;i++)song.push({m:60,s:i,l:.8},{m:67,s:i*.5,l:.4});song.push({m:72,s:.5,l:1},{m:76,s:1,l:.7},{m:79,s:1.2,l:1.2},{m:77,s:2,l:1.4},{m:74,s:3,l:1});
 const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-let lab=document.getElementById('labels');for(let m=36;m<=84;m+=2){let d=document.createElement('div');d.textContent=names[m%12]+(Math.floor(m/12)-1);if(m==60)d.className='c4';lab.appendChild(d)}
+for(let m=36;m<=84;m+=2){let d=document.createElement('div');d.textContent=names[m%12]+(Math.floor(m/12)-1);labels.appendChild(d)}
+function bpmEl(){document.getElementById('bpm').textContent=bpm}
 function audio(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();master=ctx.createGain();master.gain.value=.95;let c=ctx.createDynamicsCompressor();master.connect(c);c.connect(ctx.destination)}ctx.resume()}
 function tone(m,v=.9){audio();let f=440*Math.pow(2,(m-69)/12),t=ctx.currentTime,g=ctx.createGain();g.connect(master);
-[[1,1],[2,.5],[3,.25],[4,.12],[6,.05]].forEach(h=>{let o=ctx.createOscillator();o.frequency.value=f*h[0];let og=ctx.createGain();og.gain.value=h[1];o.connect(og);og.connect(g);o.start(t);o.stop(t+4)});
+[[1,1],[2,.5],[3,.25],[4,.12]].forEach(h=>{let o=ctx.createOscillator();o.frequency.value=f*h[0];let og=ctx.createGain();og.gain.value=h[1];o.connect(og);og.connect(g);o.start(t);o.stop(t+4)});
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+(m<50?3.5:m<72?2.5:1.6));active[m]=g}
-function stopTone(m){if(!sustain&&active[m])active[m].gain.setTargetAtTime(.0001,ctx.currentTime,.07)}
-let wi=0,keys=document.getElementById('keys');
-for(let m=21;m<=108;m++){let n=names[m%12],black=n.includes('#'),el=document.createElement('div');el.id='k'+m;
-if(!black){el.className='w'+(m==60?' mid':'');el.style.left=(wi*100/52)+'%';el.style.width=(100/52)+'%';if(n=='C'||m==21||m==108)el.textContent=m==60?'Middle C':n+(Math.floor(m/12)-1);wi++}
-else{el.className='b';el.style.left='calc('+(wi*100/52)+'% - 0.6%)';el.style.width='1.2%'}
-let down=e=>{e.preventDefault();el.classList.add('play');lastMidi=m;note.textContent=n+(Math.floor(m/12)-1)+(m==60?' Middle C':'');tone(m,vel.value/100);if(rec)song.push({m,s:elapsed,l:.5});draw()};
-let up=()=>{el.classList.remove('play');stopTone(m)};
-el.onpointerdown=down;el.onpointerup=up;el.onpointercancel=up;el.onpointerenter=e=>{if(e.buttons)down(e)};el.onpointerleave=up;keys.appendChild(el)}
+let wi=0;for(let m=21;m<=108;m++){let n=names[m%12],black=n.includes('#'),el=document.createElement('div');el.id='k'+m;
+if(!black){el.className='w';el.style.left=(wi*100/52)+'%';el.style.width=(100/52)+'%';if(n=='C'||m==21||m==108)el.textContent=m==60?'Middle C':n+(Math.floor(m/12)-1);wi++}
+else{el.className='b';el.style.left='calc('+(wi*100/52)+'% - .6%)';el.style.width='1.2%'}
+let down=e=>{e.preventDefault();el.classList.add('play');note.textContent=n+(Math.floor(m/12)-1);tone(m,vel.value/100);if(rec)song.push({m,s:elapsed,l:.5});draw()};
+let up=()=>{el.classList.remove('play');if(!sustain&&active[m])active[m].gain.setTargetAtTime(.0001,ctx.currentTime,.07)};
+el.onpointerdown=down;el.onpointerup=up;el.onpointerenter=e=>{if(e.buttons)down(e)};el.onpointerleave=up;keys.appendChild(el)}
 let cv=document.getElementById('roll'),x=cv.getContext('2d');
 function draw(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;x.fillStyle='#0a0a18';x.fillRect(0,0,cv.width,cv.height);
 for(let i=0;i<=8;i++){x.strokeStyle='#2a2a4d';x.beginPath();x.moveTo(i*cv.width/8,0);x.lineTo(i*cv.width/8,cv.height);x.stroke();x.fillStyle='#888';x.fillText(i+1,i*cv.width/8+5,12)}
 for(let i=0;i<25;i++){x.strokeStyle='#1b1b33';x.beginPath();x.moveTo(0,i*cv.height/25);x.lineTo(cv.width,i*cv.height/25);x.stroke()}
-song.forEach(n=>{let y=cv.height-((n.m-36)/48)*cv.height;x.fillStyle='#7c3aed';x.beginPath();x.roundRect(n.s/8*cv.width,y-6,n.l/8*cv.width,12,6);x.fill()});
-let px=elapsed/8*cv.width;x.strokeStyle='#67e8f9';x.beginPath();x.moveTo(px,0);x.lineTo(px,cv.height);x.stroke()}
+song.forEach(n=>{x.fillStyle='#7c3aed';x.beginPath();x.roundRect(n.s/8*cv.width,cv.height-((n.m-36)/48)*cv.height-6,n.l/8*cv.width,12,6);x.fill()});
+x.strokeStyle='#67e8f9';x.beginPath();x.moveTo(elapsed/8*cv.width,0);x.lineTo(elapsed/8*cv.width,cv.height);x.stroke()}
 draw();addEventListener('resize',draw);
-let timer,step=0,played=new Set();
-play.onclick=()=>{audio();playing=!playing;play.textContent=playing?'⏸':'▶';if(playing){startT=Date.now()-elapsed*1000;timer=setInterval(()=>{elapsed=(Date.now()-startT)/1000;if(elapsed>=8){elapsed=0;startT=Date.now();played.clear();if(!loop.classList.contains('on'))play.onclick()}
-time.textContent='00:0'+Math.floor(elapsed)+':'+String(Math.floor(elapsed%1*100)).padStart(2,'0');prog.style.width=(elapsed/8*100)+'%';
-song.forEach((n,i)=>{if(elapsed>=n.s&&!played.has(i)){played.add(i);tone(n.m,.75);let k=document.getElementById('k'+n.m);if(k){k.classList.add('play');setTimeout(()=>k.classList.remove('play'),300)}}});draw()},50)}else clearInterval(timer)};
-function seek(d){elapsed=Math.max(0,Math.min(8,elapsed+d));draw()}function bpmChange(d){bpm+=d;document.getElementById('bpm').textContent=bpm}
-function oct(d){tone(lastMidi+d*12)}function addNote(){song.push({m:lastMidi,s:elapsed,l:.5});draw()}
-rec.onclick=()=>{rec=!rec;rec.classList.toggle('on',rec)};loop.onclick=()=>loop.classList.toggle('on');
-sus.onclick=()=>{sustain=!sustain;sus.classList.toggle('on',sustain)};hold.onclick=()=>hold.classList.toggle('on');
-vel.oninput=()=>velV.textContent=vel.value;
-full.onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){alert('Turn phone sideways bro')}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)ctx.suspend()});addEventListener('pagehide',()=>{if(ctx)ctx.close()});
+let timer,startT,played=new Set();
+play.onclick=()=>{playing=!playing;play.textContent=playing?'⏸':'▶';if(playing){startT=Date.now()-elapsed*1000;timer=setInterval(()=>{elapsed=(Date.now()-startT)/1000;if(elapsed>=8){elapsed=0;startT=Date.now();played.clear()}
+prog.style.width=(elapsed/8*100)+'%';song.forEach((n,i)=>{if(elapsed>=n.s&&!played.has(i)){played.add(i);tone(n.m,.7);let k=document.getElementById('k'+n.m);k.classList.add('play');setTimeout(()=>k.classList.remove('play'),250)}});draw()},50)}else clearInterval(timer)};
+rec.onclick=()=>{rec=!rec;rec.classList.toggle('on',rec)};sus.onclick=()=>{sustain=!sustain;sus.classList.toggle('on',sustain)};
+full.onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){alert('Turn phone sideways')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)ctx.suspend()});
 </script></body></html>
