@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Ricky Rock Piano</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Arial}body{background:#070714;color:#fff;overflow:hidden}
+#top{height:54px;display:flex;gap:8px;align-items:center;padding:8px;background:#10101f}
+button{background:#1d1d33;color:#fff;border:1px solid #33335a;border-radius:10px;padding:9px 12px;font-weight:bold}
+.on{background:#7c3aed}.rec{background:#dc2626}#logo{font-weight:900;color:#c4b5fd}
+#roll{height:38vh;width:100%;display:block;background:#0b0b18}
+#keysWrap{height:calc(62vh - 54px);overflow-x:auto;overflow-y:hidden;background:#000}
+#keys{position:relative;height:100%;width:2912px}
+.w{position:absolute;top:0;height:100%;width:56px;background:linear-gradient(#fff,#ddd);border-right:1px solid #999;border-radius:0 0 6px 6px;color:#333;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:11px;touch-action:none}
+.b{position:absolute;top:0;height:62%;width:36px;background:linear-gradient(#444,#000);border-radius:0 0 5px 5px;z-index:2;color:#aaa;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:9px;touch-action:none}
+.play{background:#a78bfa!important}.mid{box-shadow:inset 0 -8px #7c3aed}
+</style></head><body>
+<div id="top"><span id="logo">🎹 Ricky Rock</span><button id="play">▶ Play Beat</button><button>BPM <span id="bpm">120</span></button><button id="bpmUp">+</button><button id="recBtn">● REC</button><button id="sus">Sustain</button><button id="full">⛶ Landscape</button><span id="note">Middle C</span></div>
+<canvas id="roll"></canvas><div id="keysWrap"><div id="keys"></div></div>
+<script>
+let ctx,master,sustain=false,rec=false,notes=[],active={};
+function audio(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;let comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination)}if(ctx.state=='suspended')ctx.resume()}
+function playNote(midi,vel=0.9){audio();let f=440*Math.pow(2,(midi-69)/12),t=ctx.currentTime,g=ctx.createGain();g.connect(master);
+[[1,1],[2,.45],[3,.22],[4,.1],[5,.05]].forEach(h=>{let o=ctx.createOscillator();o.type='sine';o.frequency.value=f*h[0];let og=ctx.createGain();og.gain.value=h[1];o.connect(og);og.connect(g);o.start(t);o.stop(t+4)});
+let dec=midi<50?3.5:midi<72?2.5:1.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*.55,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+active[midi]={g,t};draw(midi);if(rec)notes.push({midi,time:Date.now()})}
+function stopNote(midi){if(sustain||!active[midi])return;let g=active[midi].g,t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(.0001,t,.08);delete active[midi]}
+const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];let wi=0,keys=document.getElementById('keys');
+for(let m=21;m<=108;m++){let n=names[m%12],black=n.includes('#'),el=document.createElement('div');
+if(!black){el.className='w'+(m==60?' mid':'');el.style.left=(wi*56)+'px';el.textContent=n+(Math.floor(m/12)-1);wi++}
+else{el.className='b';el.style.left=(wi*56-18)+'px';el.textContent=n}
+el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('play');let r=el.getBoundingClientRect(),vel=.45+.55*((e.clientY-r.top)/r.height);document.getElementById('note').textContent=n+(Math.floor(m/12)-1);playNote(m,vel)};
+let off=()=>{el.classList.remove('play');stopNote(m)};el.onpointerup=off;el.onpointercancel=off;
+el.onpointerenter=e=>{if(e.buttons){el.classList.add('play');playNote(m,.85)}};el.onpointerleave=off;keys.appendChild(el)}
+document.getElementById('keysWrap').scrollLeft=23*56-innerWidth/2;
+let c=document.getElementById('roll'),x=c.getContext('2d');function draw(m){c.width=innerWidth;c.height=c.offsetHeight;x.strokeStyle='#26264a';for(let i=0;i<c.width;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}x.fillStyle='#a78bfa';x.fillRect(c.width/2, c.height-((m-21)/87)*c.height,90,14)}
+draw(60);
+let playing=false,timer,step=0,bpm=120;
+function drum(){audio();let t=ctx.currentTime;if(step%4==0){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.2)}
+if(step%2==1){let b=ctx.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);let s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7000;s.buffer=b;g.gain.value=.18;s.connect(f);f.connect(g);g.connect(master);s.start()}step++}
+play.onclick=()=>{playing=!playing;play.textContent=playing?'⏸ Stop Beat':'▶ Play Beat';play.classList.toggle('on',playing);if(playing){drum();timer=setInterval(drum,60000/bpm/2)}else clearInterval(timer)};
+bpmUp.onclick=()=>{bpm+=5;document.getElementById('bpm').textContent=bpm};
+recBtn.onclick=()=>{rec=!rec;recBtn.classList.toggle('rec',rec)};
+sus.onclick=()=>{sustain=!sustain;sus.classList.toggle('on',sustain)};
+full.onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){alert('Turn phone sideways bro')}};
+addEventListener('pagehide',()=>{if(ctx)ctx.close()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)ctx.suspend()});
+</script></body></html>
