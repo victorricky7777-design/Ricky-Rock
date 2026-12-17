@@ -1,43 +1,80 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Ricky Rock Piano</title>
 <style>
-*{box-sizing:border-box;margin:0;font-family:Arial}body{background:#070714;color:#fff;overflow:hidden}
-#top{height:54px;display:flex;gap:8px;align-items:center;padding:8px;background:#10101f}
-button{background:#1d1d33;color:#fff;border:1px solid #33335a;border-radius:10px;padding:9px 12px;font-weight:bold}
-.on{background:#7c3aed}.rec{background:#dc2626}#logo{font-weight:900;color:#c4b5fd}
-#roll{height:38vh;width:100%;display:block;background:#0b0b18}
-#keysWrap{height:calc(62vh - 54px);overflow-x:auto;overflow-y:hidden;background:#000}
-#keys{position:relative;height:100%;width:2912px}
-.w{position:absolute;top:0;height:100%;width:56px;background:linear-gradient(#fff,#ddd);border-right:1px solid #999;border-radius:0 0 6px 6px;color:#333;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:11px;touch-action:none}
-.b{position:absolute;top:0;height:62%;width:36px;background:linear-gradient(#444,#000);border-radius:0 0 5px 5px;z-index:2;color:#aaa;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:9px;touch-action:none}
-.play{background:#a78bfa!important}.mid{box-shadow:inset 0 -8px #7c3aed}
+*{box-sizing:border-box;margin:0;font-family:Arial}body{background:#050510;color:#fff;overflow:hidden;height:100vh}
+#top{height:17vh;display:flex;align-items:center;gap:1vw;padding:8px 12px;background:radial-gradient(circle at 50% 0,#1b1740,#070714)}
+.logo{font-size:22px;font-weight:900;line-height:.9}.logo small{display:block;font-size:9px;letter-spacing:5px;color:#aaa}
+.pill{background:#15152a;border:1px solid #2b2b4d;border-radius:9px;padding:7px 10px;font-size:12px}
+#play{width:64px;height:64px;border-radius:50%;border:3px solid #8b5cf6;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:26px}
+.round{width:38px;height:38px;border-radius:50%;background:#15152a;color:#fff;border:1px solid #333}
+.big{font-size:26px;font-weight:900}.lab{font-size:9px;color:#aaa;text-align:center}
+#rec{width:58px;height:58px;border-radius:50%;background:#20060a;border:3px solid #ef4444;color:#ef4444;font-size:24px}
+#rec.on{background:#ef4444;color:#fff}.btn{background:#15152a;color:#fff;border:1px solid #2b2b4d;border-radius:9px;padding:8px;font-size:11px}
+#rollWrap{height:43vh;display:flex;background:#0a0a18;border-top:1px solid #222}
+#labels{width:44px;font-size:9px;color:#999;display:flex;flex-direction:column-reverse}
+#labels div{flex:1;border-bottom:1px solid #1c1c33;padding-left:5px}#labels .c4{background:#0891b2;color:#fff}
+#roll{flex:1;width:100%;height:100%}
+#track{height:6vh;display:flex;align-items:center;gap:12px;padding:0 12px;background:#0d0d1d;font-size:13px}
+#keys{position:relative;height:27vh;background:#000}
+.w{position:absolute;top:0;height:100%;background:linear-gradient(#fff,#d9d9d9);border-right:1px solid #999;border-radius:0 0 5px 5px;color:#555;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:10px;touch-action:none}
+.b{position:absolute;top:0;height:62%;background:linear-gradient(#555,#000);border-radius:0 0 4px 4px;z-index:2;touch-action:none}
+.play{background:#67e8f9!important;box-shadow:0 0 25px #22d3ee}.mid{color:#0284c7;font-weight:900}
+#bottom{height:7vh;display:flex;align-items:center;gap:14px;padding:0 12px;background:#080816;font-size:11px}
+.on{background:#7c3aed!important}
 </style></head><body>
-<div id="top"><span id="logo">🎹 Ricky Rock</span><button id="play">▶ Play Beat</button><button>BPM <span id="bpm">120</span></button><button id="bpmUp">+</button><button id="recBtn">● REC</button><button id="sus">Sustain</button><button id="full">⛶ Landscape</button><span id="note">Middle C</span></div>
-<canvas id="roll"></canvas><div id="keysWrap"><div id="keys"></div></div>
+<div id="top"><div><div class="logo">🎹 Ricky Rock<small>STUDIO</small></div><div class="pill">● Untitled Song 01⌄</div></div>
+<div style="text-align:center"><div>● 1&nbsp; 2&nbsp; 3&nbsp; 4</div><b id="time">00:00:00</b> / 00:08:00<div style="height:4px;background:#333"><div id="prog" style="height:100%;width:0;background:#a855f7"></div></div></div>
+<button class="round" onclick="seek(-1)">⏮</button><button id="play">▶</button><button class="round" onclick="seek(1)">⏭</button>
+<div><div class="lab">BPM</div><span class="big" id="bpm">120</span> <button class="btn" onclick="bpmChange(1)">+</button><button class="btn" onclick="bpmChange(-1)">-</button><div class="lab">TAP</div></div>
+<div><div class="lab">SWING</div><b>0%</b><input type="range" style="width:60px"></div>
+<div style="text-align:center"><button id="rec">●</button><div class="lab" style="color:#f87171">● REC</div></div>
+<div style="text-align:center"><button class="round" id="loop">↻</button><div class="lab">LOOP</div></div>
+<div><div class="lab">QUANTIZE</div><button class="btn">1/16⌄</button></div>
+<button class="btn" id="metro">🔺<br>METRO</button><button class="btn">🎧<br>MONITOR</button><button class="btn">🎚<br>EFFECTS</button>
+<button class="btn" id="full">⛶</button></div>
+
+<div id="rollWrap"><div id="labels"></div><canvas id="roll"></canvas></div>
+<div id="track"><span>🎹 <b>Track 1 • Grand Piano</b></span><span id="note" style="color:#67e8f9">Middle C (C4)</span><span style="margin-left:auto">Piano Roll 🔊</span><button class="btn" onclick="addNote()">+ Add Note</button></div>
+<div id="keys"></div>
+<div id="bottom"><button class="btn">🎹 88 KEYS⌄</button><span>VELOCITY</span><input type="range" id="vel" value="100"><span id="velV">100</span>
+<span>OCTAVE <button class="btn" onclick="oct(-1)">-</button> C4 <button class="btn" onclick="oct(1)">+</button></span>
+<button class="btn on" id="sus">SUSTAIN</button><span>TRANSPOSE <button class="btn">-</button> 0 <button class="btn">+</button></span>
+<span style="margin:auto">LOW A0 ───── 52 WHITE • 36 BLACK ───── HIGH C8</span>
+<button class="btn" id="hold">HOLD</button><button class="btn on">GLISS</button></div>
+
 <script>
-let ctx,master,sustain=false,rec=false,notes=[],active={};
-function audio(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;let comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination)}if(ctx.state=='suspended')ctx.resume()}
-function playNote(midi,vel=0.9){audio();let f=440*Math.pow(2,(midi-69)/12),t=ctx.currentTime,g=ctx.createGain();g.connect(master);
-[[1,1],[2,.45],[3,.22],[4,.1],[5,.05]].forEach(h=>{let o=ctx.createOscillator();o.type='sine';o.frequency.value=f*h[0];let og=ctx.createGain();og.gain.value=h[1];o.connect(og);og.connect(g);o.start(t);o.stop(t+4)});
-let dec=midi<50?3.5:midi<72?2.5:1.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*.55,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
-active[midi]={g,t};draw(midi);if(rec)notes.push({midi,time:Date.now()})}
-function stopNote(midi){if(sustain||!active[midi])return;let g=active[midi].g,t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(.0001,t,.08);delete active[midi]}
-const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];let wi=0,keys=document.getElementById('keys');
-for(let m=21;m<=108;m++){let n=names[m%12],black=n.includes('#'),el=document.createElement('div');
-if(!black){el.className='w'+(m==60?' mid':'');el.style.left=(wi*56)+'px';el.textContent=n+(Math.floor(m/12)-1);wi++}
-else{el.className='b';el.style.left=(wi*56-18)+'px';el.textContent=n}
-el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('play');let r=el.getBoundingClientRect(),vel=.45+.55*((e.clientY-r.top)/r.height);document.getElementById('note').textContent=n+(Math.floor(m/12)-1);playNote(m,vel)};
-let off=()=>{el.classList.remove('play');stopNote(m)};el.onpointerup=off;el.onpointercancel=off;
-el.onpointerenter=e=>{if(e.buttons){el.classList.add('play');playNote(m,.85)}};el.onpointerleave=off;keys.appendChild(el)}
-document.getElementById('keysWrap').scrollLeft=23*56-innerWidth/2;
-let c=document.getElementById('roll'),x=c.getContext('2d');function draw(m){c.width=innerWidth;c.height=c.offsetHeight;x.strokeStyle='#26264a';for(let i=0;i<c.width;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}x.fillStyle='#a78bfa';x.fillRect(c.width/2, c.height-((m-21)/87)*c.height,90,14)}
-draw(60);
-let playing=false,timer,step=0,bpm=120;
-function drum(){audio();let t=ctx.currentTime;if(step%4==0){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.2)}
-if(step%2==1){let b=ctx.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);let s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7000;s.buffer=b;g.gain.value=.18;s.connect(f);f.connect(g);g.connect(master);s.start()}step++}
-play.onclick=()=>{playing=!playing;play.textContent=playing?'⏸ Stop Beat':'▶ Play Beat';play.classList.toggle('on',playing);if(playing){drum();timer=setInterval(drum,60000/bpm/2)}else clearInterval(timer)};
-bpmUp.onclick=()=>{bpm+=5;document.getElementById('bpm').textContent=bpm};
-recBtn.onclick=()=>{rec=!rec;recBtn.classList.toggle('rec',rec)};
-sus.onclick=()=>{sustain=!sustain;sus.classList.toggle('on',sustain)};
+let ctx,master,sustain=true,rec=false,playing=false,startT=0,elapsed=0,bpm=120,active={},lastMidi=60;
+let song=[{m:72,s:.5,l:1},{m:76,s:1,l:.7},{m:79,s:1.2,l:1.2},{m:77,s:2,l:1.4},{m:74,s:3,l:1},{m:72,s:4.5,l:1}];
+for(let i=0;i<16;i++)song.push({m:67,s:i*.5,l:.4},{m:60,s:i,l:.8});
+const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+let lab=document.getElementById('labels');for(let m=36;m<=84;m+=2){let d=document.createElement('div');d.textContent=names[m%12]+(Math.floor(m/12)-1);if(m==60)d.className='c4';lab.appendChild(d)}
+function audio(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();master=ctx.createGain();master.gain.value=.95;let c=ctx.createDynamicsCompressor();master.connect(c);c.connect(ctx.destination)}ctx.resume()}
+function tone(m,v=.9){audio();let f=440*Math.pow(2,(m-69)/12),t=ctx.currentTime,g=ctx.createGain();g.connect(master);
+[[1,1],[2,.5],[3,.25],[4,.12],[6,.05]].forEach(h=>{let o=ctx.createOscillator();o.frequency.value=f*h[0];let og=ctx.createGain();og.gain.value=h[1];o.connect(og);og.connect(g);o.start(t);o.stop(t+4)});
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+(m<50?3.5:m<72?2.5:1.6));active[m]=g}
+function stopTone(m){if(!sustain&&active[m])active[m].gain.setTargetAtTime(.0001,ctx.currentTime,.07)}
+let wi=0,keys=document.getElementById('keys');
+for(let m=21;m<=108;m++){let n=names[m%12],black=n.includes('#'),el=document.createElement('div');el.id='k'+m;
+if(!black){el.className='w'+(m==60?' mid':'');el.style.left=(wi*100/52)+'%';el.style.width=(100/52)+'%';if(n=='C'||m==21||m==108)el.textContent=m==60?'Middle C':n+(Math.floor(m/12)-1);wi++}
+else{el.className='b';el.style.left='calc('+(wi*100/52)+'% - 0.6%)';el.style.width='1.2%'}
+let down=e=>{e.preventDefault();el.classList.add('play');lastMidi=m;note.textContent=n+(Math.floor(m/12)-1)+(m==60?' Middle C':'');tone(m,vel.value/100);if(rec)song.push({m,s:elapsed,l:.5});draw()};
+let up=()=>{el.classList.remove('play');stopTone(m)};
+el.onpointerdown=down;el.onpointerup=up;el.onpointercancel=up;el.onpointerenter=e=>{if(e.buttons)down(e)};el.onpointerleave=up;keys.appendChild(el)}
+let cv=document.getElementById('roll'),x=cv.getContext('2d');
+function draw(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;x.fillStyle='#0a0a18';x.fillRect(0,0,cv.width,cv.height);
+for(let i=0;i<=8;i++){x.strokeStyle='#2a2a4d';x.beginPath();x.moveTo(i*cv.width/8,0);x.lineTo(i*cv.width/8,cv.height);x.stroke();x.fillStyle='#888';x.fillText(i+1,i*cv.width/8+5,12)}
+for(let i=0;i<25;i++){x.strokeStyle='#1b1b33';x.beginPath();x.moveTo(0,i*cv.height/25);x.lineTo(cv.width,i*cv.height/25);x.stroke()}
+song.forEach(n=>{let y=cv.height-((n.m-36)/48)*cv.height;x.fillStyle='#7c3aed';x.beginPath();x.roundRect(n.s/8*cv.width,y-6,n.l/8*cv.width,12,6);x.fill()});
+let px=elapsed/8*cv.width;x.strokeStyle='#67e8f9';x.beginPath();x.moveTo(px,0);x.lineTo(px,cv.height);x.stroke()}
+draw();addEventListener('resize',draw);
+let timer,step=0,played=new Set();
+play.onclick=()=>{audio();playing=!playing;play.textContent=playing?'⏸':'▶';if(playing){startT=Date.now()-elapsed*1000;timer=setInterval(()=>{elapsed=(Date.now()-startT)/1000;if(elapsed>=8){elapsed=0;startT=Date.now();played.clear();if(!loop.classList.contains('on'))play.onclick()}
+time.textContent='00:0'+Math.floor(elapsed)+':'+String(Math.floor(elapsed%1*100)).padStart(2,'0');prog.style.width=(elapsed/8*100)+'%';
+song.forEach((n,i)=>{if(elapsed>=n.s&&!played.has(i)){played.add(i);tone(n.m,.75);let k=document.getElementById('k'+n.m);if(k){k.classList.add('play');setTimeout(()=>k.classList.remove('play'),300)}}});draw()},50)}else clearInterval(timer)};
+function seek(d){elapsed=Math.max(0,Math.min(8,elapsed+d));draw()}function bpmChange(d){bpm+=d;document.getElementById('bpm').textContent=bpm}
+function oct(d){tone(lastMidi+d*12)}function addNote(){song.push({m:lastMidi,s:elapsed,l:.5});draw()}
+rec.onclick=()=>{rec=!rec;rec.classList.toggle('on',rec)};loop.onclick=()=>loop.classList.toggle('on');
+sus.onclick=()=>{sustain=!sustain;sus.classList.toggle('on',sustain)};hold.onclick=()=>hold.classList.toggle('on');
+vel.oninput=()=>velV.textContent=vel.value;
 full.onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){alert('Turn phone sideways bro')}};
-addEventListener('pagehide',()=>{if(ctx)ctx.close()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)ctx.suspend()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)ctx.suspend()});addEventListener('pagehide',()=>{if(ctx)ctx.close()});
 </script></body></html>
