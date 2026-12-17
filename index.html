@@ -114,7 +114,7 @@ function show(id,tab){var p=document.querySelectorAll('.main .page');
 for(var i=0;i<p.length;i++){p[i].style.display='none';p[i].className='page'}
 var t=document.getElementById(id);t.style.display='block';t.className='page on';
 document.getElementById('studio').style.display='none';
-try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}if(id!=='homePage')stopFeed();else playFeed();
+try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}stopFeed();
 if(id==='dashPage')renderProjects()}
 function openStudio(){document.getElementById('studio').style.display='block';stopFeed()}
 function closeStudio(){document.getElementById('studio').style.display='none';try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}}
@@ -299,7 +299,9 @@ p.forEach(function(x){box.innerHTML+='<div class="card"><b>🎵 '+x.title+
 function sendApp(app){if(app==='Spotify'){closeStudio();show('spotifyPage');
 document.getElementById('spotTitle').value=document.getElementById('title').value;return}
 if(navigator.share)navigator.share({title:document.getElementById('title').value,
-text:'My song for '+app});else alert('Open '+app+' upload song')}
+text:'My song for '+app});else alert('Open '+app+' upload song')}function stopAllSound(){try{stopFeed()}catch(e){}try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}if(ctx)ctx.suspend()}
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopAllSound()});
+window.addEventListener('pagehide',stopAllSound);
 renderProjects();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
