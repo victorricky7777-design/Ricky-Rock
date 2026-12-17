@@ -8,7 +8,7 @@
 .app{height:100dvh;display:flex;flex-direction:column}
 .top{height:104px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .rlogo{width:74px;height:74px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;z-index:2;background:#000;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06);box-shadow:0 0 28px rgba(254,44,85,.6)}}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 28px rgba(254,44,85,.6)}}
 .note{position:absolute;opacity:.75;animation:float 3.5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
 .wave{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:4px;align-items:flex-end;height:20px}
@@ -22,39 +22,40 @@
 .page{position:absolute;inset:0;overflow-y:auto;padding:16px;display:none;background:#000}
 .page.on{display:block}
 #homePage{padding:0;overflow:hidden}
-.video{height:100%;position:relative;background:linear-gradient(160deg,#1a0533,#fe2c55 55%,#0071e3)}
-.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:64px;cursor:pointer;text-shadow:0 4px 16px #000}
-.metaai{position:absolute;left:14px;bottom:20px;font-weight:900;font-size:17px;text-shadow:0 2px 8px #000}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.vwrap{height:100%;scroll-snap-align:start;position:relative;background:#111}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75));pointer-events:none}
+.metaai{position:absolute;left:14px;bottom:22px;font-weight:900;font-size:17px;text-shadow:0 2px 8px #000;z-index:2;max-width:72%}
 .metaai small{display:block;font-weight:400;font-size:13px;margin-top:3px}
 .tick{color:#20d5ec}
-.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
-.progress i{display:block;height:100%;width:0;background:#fe2c55;transition:width .3s}
-.side{position:absolute;right:10px;bottom:54px;display:flex;flex-direction:column;align-items:center;gap:15px}
-.side button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.num{position:absolute;top:12px;left:12px;z-index:3;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.side{position:absolute;right:10px;bottom:58px;display:flex;flex-direction:column;align-items:center;gap:15px;z-index:2}
+.side button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1;text-shadow:0 2px 8px #000}
 .side small{display:block;font-size:11px;margin-top:2px}
 .avatar{width:48px;height:48px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;position:relative}
 .avatar:after{content:"+";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:#fe2c55;color:#fff;border-radius:50%;font-size:14px;display:flex;align-items:center;justify-content:center}
-.avatar.following:after{content:"✓";background:#20d5ec}
-.pbtn{width:42px;height:42px;border-radius:50%;background:#111;border:2px solid #fff;font-weight:900;font-size:17px}
+.pbtn{width:42px;height:42px;border-radius:50%;background:#111;border:2px solid #fff;font-weight:900;font-size:17px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.soundBtn{position:absolute;top:12px;right:12px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer}
 .bottom{flex-shrink:0;background:#000;border-top:1px solid #222}
 .row1{display:flex;justify-content:space-between;align-items:center;padding:8px 22px;border-bottom:1px solid #1c1c1c}
 .row2{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 11px}
 .navbtn{background:none;border:0;color:#fff;cursor:pointer;text-align:center;font-size:12px;font-weight:700}
-.navbtn.on{color:#fe2c55}
-.navbtn .ic{display:block;font-size:21px;line-height:1.15}
+.navbtn.on{color:#fe2c55}.navbtn .ic{display:block;font-size:21px;line-height:1.15}
 .plus{font-size:28px;font-weight:900}
 .aiBtn{width:46px;height:46px;border:3px solid #fe2c55;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-size:20px}
 .spotify{max-width:112px}.spotify .ic{color:#1DB954;font-size:24px}
 h2{margin:4px 0 12px}.card{background:#111;border:1px solid #222;border-radius:16px;padding:15px;margin:10px 0}
 .btn{border:0;border-radius:999px;padding:13px 16px;font-weight:800;cursor:pointer;background:#222;color:#fff;width:100%;margin:6px 0}
 .btn.red{background:#fe2c55}.btn.green{background:#1DB954}.btn.white{background:#fff;color:#000}
-input,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:12px;margin:6px 0;font-size:15px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:0;background:#222;color:#fff;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;min-width:72px}
+input{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:12px;margin:6px 0;font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:0;background:#222;color:#fff;padding:10px;border-radius:10px;font-weight:700;min-width:72px}
 .seg button.on{background:#fff;color:#000}
 label{display:flex;justify-content:space-between;margin:12px 0 3px;font-size:14px}
 input[type=range]{padding:0;accent-color:#fe2c55}
-.chat{display:flex;flex-direction:column;gap:9px;padding-bottom:8px}
-.msg{max-width:86%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:9px}.msg{max-width:86%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:14px}
 .msg.ai{background:#1a1a1a;align-self:flex-start}.msg.me{background:#fe2c55;align-self:flex-end}
 .chatbar{display:flex;gap:8px}.chatbar input{flex:1}.chatbar button{width:auto}
 .small{color:#999;font-size:13px;line-height:1.55}
@@ -65,148 +66,91 @@ input[type=range]{padding:0;accent-color:#fe2c55}
 <span class="note" style="left:12%;top:22px">♪</span><span class="note" style="left:22%;top:56px">♫</span>
 <span class="note" style="right:14%;top:20px">♪</span><span class="note" style="right:24%;top:58px">♬</span>
 <div class="rlogo">R</div>
-<div class="wave"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.3s"></i></div>
+<div class="wave"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i></div>
 </div>
-
 <div class="tabs">
 <button class="tab on" id="tabFor" onclick="go('homePage',this)">For you</button>
 <button class="tab" id="tabDash" onclick="go('dashPage',this)">Dashboard</button>
 <button class="search" onclick="go('searchPage')">⌕</button>
 </div>
-
 <div class="main">
-<!-- HOME / FOR YOU -->
-<section class="page on" id="homePage"><div class="video">
-<div class="play" id="playBtn" onclick="togglePlay()">▶</div>
-<div class="metaai">Meta ai <span class="tick">✓</span><small id="songLine">Welcome to Ricky Rock ♪ Yes Bana</small></div>
-<div class="side">
-<button onclick="follow(this)"><span class="avatar" id="av">M</span></button>
-<button onclick="like(this)"><span id="heart">🤍</span><small id="likeCount">12.4K</small></button>
-<button onclick="go('commentPage')">💬<small id="cCount">842</small></button>
-<button onclick="share()">↗<small>Share</small></button>
-<button onclick="downloadSong()">⬇<small>Save</small></button>
-<button class="pbtn" onclick="useSound()">P</button>
+<section class="page on" id="homePage"><div class="feed" id="feed"></div></section>
+<section class="page" id="dashPage"><h2>Dashboard</h2><div class="card"><div class="stat"><span>Videos</span><b>50</b></div><div class="stat"><span>Followers</span><b>12.4K</b></div><div class="stat"><span>Streams</span><b>1.2M</b></div></div><button class="btn red" onclick="go('spotifyPage')">Become a Spotify artist</button></section>
+<section class="page" id="searchPage"><h2>Search</h2><input placeholder="Search song or username..." oninput="search(this.value)"><div id="results"></div></section>
+<section class="page" id="commentPage"><h2>Comments</h2><div id="comments"></div><div class="chatbar"><input id="cIn" placeholder="Add a comment..."><button class="btn red" onclick="addComment()">Send</button></div><button class="btn" onclick="go('homePage')">← Back</button></section>
+<section class="page" id="inboxPage"><h2>Inbox</h2><div class="card">❤️ <b>Sheila K</b> liked your video</div><div class="card">💬 <b>DJ Pato</b>: Fire!</div></section>
+<section class="page" id="createPage"><h2>Create +</h2><button class="btn red" onclick="alert('Camera opening...')">🎥 Record video</button><button class="btn" onclick="alert('Choose video')">📁 Upload video</button><button class="btn white" onclick="go('makePage')">🎹 Make music</button></section>
+<section class="page" id="makePage"><h2>Make music</h2><div class="card"><div class="seg" id="genres"></div><label><span>Tempo</span><b id="vbpm">120 BPM</b></label><input type="range" id="sbpm" min="80" max="160" value="120"><p class="small" id="beatStatus">Tap Play</p><button class="btn red" id="beatBtn" onclick="toggleBeat()">▶ Play Beat</button><button class="btn green" onclick="go('spotifyPage')">Send to Spotify →</button></div></section>
+<section class="page" id="aiPage"><h2>Meta AI ✓</h2><div class="chat" id="chat"><div class="msg ai">Yo! Ask me anything 🔥</div></div><div class="chatbar"><input id="aiIn" placeholder="Ask Meta AI..." onkeydown="if(event.key==='Enter')askAI()"><button class="btn red" onclick="askAI()">Send</button></div></section>
+<section class="page" id="spotifyPage"><h2>Become a Spotify artist</h2><div class="card"><p style="text-align:center;font-size:22px;font-weight:900;color:#1DB954">Only $5 / Song</p><input id="songName" placeholder="Song title"><input id="artistName" placeholder="Artist name"><button class="btn green" onclick="document.getElementById('distMsg').textContent='✅ Sent to Spotify!'">🚀 DISTRIBUTE - $5</button><p id="distMsg" style="color:#25D366"></p></div></section>
 </div>
-<div class="progress"><i id="prog"></i></div>
-</div></section>
-
-<section class="page" id="dashPage"><h2>Dashboard</h2>
-<div class="card"><div class="stat"><span>Followers</span><b>12.4K</b></div><div class="stat"><span>Streams</span><b>1.2M</b></div><div class="stat"><span>Earnings</span><b>$248</b></div><div class="stat"><span>Songs on Spotify</span><b>3</b></div></div>
-<button class="btn red" onclick="go('spotifyPage')">Become a Spotify artist</button>
-<button class="btn" onclick="go('makePage')">Make new music</button></section>
-
-<section class="page" id="searchPage"><h2>Search</h2>
-<input id="q" placeholder="Search song or username..." oninput="search(this.value)">
-<div id="results"></div></section>
-
-<section class="page" id="commentPage"><h2>Comments</h2><div id="comments"></div>
-<div class="chatbar"><input id="cIn" placeholder="Add a comment..."><button class="btn red" onclick="addComment()">Send</button></div>
-<button class="btn" onclick="go('homePage')">← Back to video</button></section>
-
-<section class="page" id="inboxPage"><h2>Inbox</h2>
-<div class="card">❤️ <b>Sheila K</b> liked your video<br><small class="small">2 min ago</small></div>
-<div class="card">💬 <b>DJ Pato</b> commented: Fire! 🔥<br><small class="small">18 min ago</small></div>
-<div class="card">👤 <b>KampalaBoy</b> followed you<br><small class="small">1 hr ago</small></div>
-<div class="card">🎵 Your song is trending #1<br><small class="small">Yes Bana</small></div></section>
-
-<section class="page" id="createPage"><h2>Create +</h2>
-<button class="btn red" onclick="alert('Camera opening... Record your video!')">🎥 Record video</button>
-<button class="btn" onclick="alert('Choose a video from your phone')">📁 Upload video</button>
-<button class="btn white" onclick="go('makePage')">🎹 Make music first</button></section>
-
-<section class="page" id="makePage"><h2>Make music</h2><div class="card">
-<div class="seg" id="genres"></div>
-<label><span>808</span><b id="v808">70%</b></label><input type="range" id="s808" min="0" max="100" value="70">
-<label><span>Kick</span><b id="vkick">80%</b></label><input type="range" id="skick" min="0" max="100" value="80">
-<label><span>Tempo</span><b id="vbpm">120 BPM</b></label><input type="range" id="sbpm" min="80" max="160" value="120">
-<p class="small" id="beatStatus">Tap Play to hear your beat</p>
-<button class="btn red" id="beatBtn" onclick="toggleBeat()">▶ Play Beat</button>
-<button class="btn white" onclick="recordSong()">🎤 Record Song</button>
-<button class="btn" onclick="downloadSong()">⬇ Download Beat</button>
-<button class="btn green" onclick="go('spotifyPage')">Send to Spotify →</button>
-</div></section>
-
-<section class="page" id="aiPage"><h2>Meta AI ✓</h2>
-<p class="small">Ask me anything: lyrics, beats, Spotify, maths, business...</p>
-<div class="chat" id="chat"><div class="msg ai">Yo! I'm Meta AI on Ricky Rock 🔥 Ask me anything, or say "write lyrics".</div></div>
-<div class="chatbar"><input id="aiIn" placeholder="Ask Meta AI..." onkeydown="if(event.key==='Enter')askAI()"><button class="btn red" onclick="askAI()">Send</button></div></section>
-
-<section class="page" id="spotifyPage"><h2>Become a Spotify artist</h2>
-<div class="card"><p style="text-align:center;font-size:22px;font-weight:900;color:#1DB954">Only $5 / Song</p>
-<p class="small">Others charge $20+. We are cheaper and easier. You keep 90% royalties.</p>
-<b>STEP 1: Your song</b><input id="songName" placeholder="Song title e.g. Yes Bana">
-<button class="btn" onclick="alert('Song file selected!')">📁 Choose song file</button>
-<b>STEP 2: Claim artist profile</b><input id="artistName" placeholder="Artist name e.g. Ricky Rock">
-<b>STEP 3: Distribute</b>
-<button class="btn green" onclick="distribute()">🚀 DISTRIBUTE TO SPOTIFY - $5</button>
-<p id="distMsg" style="color:#25D366"></p></div></section>
-</div>
-
 <div class="bottom">
-<div class="row1">
-<button class="navbtn on" onclick="go('homePage',null,this)">Home</button>
-<button class="navbtn plus" onclick="go('createPage',null,this)">+</button>
-<button class="navbtn" onclick="go('inboxPage',null,this)">Inbox<span class="ic">💬</span></button>
-</div>
-<div class="row2">
-<button class="navbtn" onclick="go('makePage',null,this)"><span class="ic">📊</span>Make music</button>
-<button class="navbtn" onclick="go('aiPage',null,this)"><span class="aiBtn">◎</span>AI</button>
-<button class="navbtn spotify" onclick="go('spotifyPage',null,this)"><span class="ic">◎</span>Become a Spotify artist</button>
-</div>
-</div>
-</div>
-
+<div class="row1"><button class="navbtn on" onclick="go('homePage',null,this)">Home</button><button class="navbtn plus" onclick="go('createPage',null,this)">+</button><button class="navbtn" onclick="go('inboxPage',null,this)">Inbox<span class="ic">💬</span></button></div>
+<div class="row2"><button class="navbtn" onclick="go('makePage',null,this)"><span class="ic">📊</span>Make music</button><button class="navbtn" onclick="go('aiPage',null,this)"><span class="aiBtn">◎</span>AI</button><button class="navbtn spotify" onclick="go('spotifyPage',null,this)"><span class="ic">◎</span>Become a Spotify artist</button></div>
+</div></div>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-function go(id,tab,nav){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-document.getElementById(id).classList.add('on');
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-if(tab)tab.classList.add('on');
+const srcs=[
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4'];
+const artists=['Meta ai','Sheila K','DJ Pato','KampalaBoy','Nana A','Ricky Rock','Amina','Brian Beats','Grace Music','King Saha Fan','Lydia Jazmine Fan','Fik Fameica Fan','Spice Diana Fan','Vinka Fan','Rema Fan','Jose Chameleone Fan','Bebe Cool Fan','Bobi Wine Fan','Eddy Kenzo Fan','Azawi Fan'];
+const songs=['Yes Bana','Kampala Nights','Amapiano Vibes','Dance Challenge','Gospel Vibes','Afrobeat Monster','Nakupenda','Malaika','Bweyogerere','Kampala to the World','Ndi Mu Love','Tukwatagane','Sitya Loss','Mummy','Party After Party','Love Yo','Fire Tonight','Beat Battle','Studio Session','Live Performance'];
+let videos=[];
+for(let i=0;i<50;i++){
+let artist=artists[i%artists.length];
+let song=songs[i%songs.length]+(i>=20?' '+(Math.floor(i/20)+1):'');
+videos.push({user:artist,tick:i%5===0,av:artist[0],song:song+' ♪',likes:(12.4-i*0.18).toFixed(1)+'K',comments:842-i*9,src:srcs[i%srcs.length]});
+}
+let feed=document.getElementById('feed');
+videos.forEach((v,i)=>{
+let d=document.createElement('div');d.className='vwrap';
+d.innerHTML=`<video src="${v.src}" loop muted playsinline preload="none" onclick="this.paused?this.play():this.pause()"></video>
+<div class="shade"></div><div class="num">${i+1} / 50</div>
+<button class="soundBtn" onclick="sound(this)">🔇 Sound</button>
+<div class="metaai">${v.user} ${v.tick?'<span class="tick">✓</span>':''}<small>${v.song}</small></div>
+<div class="side">
+<button onclick="alert('Following @${v.user}')"><span class="avatar">${v.av}</span></button>
+<button onclick="like(this)"><span>🤍</span><small>${v.likes}</small></button>
+<button onclick="go('commentPage')">💬<small>${v.comments}</small></button>
+<button onclick="share()">↗<small>Share</small></button>
+<button onclick="alert('Downloading...')">⬇<small>Save</small></button>
+<button class="pbtn" onclick="alert('Use sound: ${v.song}');go('createPage')">P</button>
+</div>`;
+feed.appendChild(d);
+});
+let obs=new IntersectionObserver(es=>{es.forEach(e=>{let vid=e.target.querySelector('video');if(e.isIntersecting){vid.preload='auto';vid.play().catch(()=>{})}else vid.pause()})},{root:feed,threshold:.65});
+document.querySelectorAll('.vwrap').forEach(x=>obs.observe(x));
+function sound(b){let v=b.parentElement.querySelector('video');v.muted=!v.muted;b.textContent=v.muted?'🔇 Sound':'🔊 Sound';v.play()}
+function like(b){let s=b.querySelector('span');s.textContent=s.textContent==='❤️'?'🤍':'❤️'}
+function share(){if(navigator.share)navigator.share({title:'Ricky Rock',url:location.href});else{navigator.clipboard.writeText(location.href);alert('Link copied!')}}
+function go(id,tab,nav){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));if(tab)tab.classList.add('on');
 if(id==='homePage')document.getElementById('tabFor').classList.add('on');
 if(id==='dashPage')document.getElementById('tabDash').classList.add('on');
-document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('on'));
-if(nav)nav.classList.add('on');
-}
-let playing=false,prog=0,ptimer;
-function togglePlay(){playing=!playing;document.getElementById('playBtn').textContent=playing?'⏸':'▶';
-clearInterval(ptimer);if(playing)ptimer=setInterval(()=>{prog=(prog+2)%100;document.getElementById('prog').style.width=prog+'%'},300)}
-let liked=false;
-function like(){liked=!liked;document.getElementById('heart').textContent=liked?'❤️':'🤍';document.getElementById('likeCount').textContent=liked?'12.5K':'12.4K'}
-function follow(){let a=document.getElementById('av');a.classList.toggle('following');alert(a.classList.contains('following')?'Following Meta AI ✓':'Unfollowed')}
-function share(){let t='Watch Meta AI on Ricky Rock! '+location.href;if(navigator.share)navigator.share({title:'Ricky Rock',text:t,url:location.href});else{navigator.clipboard.writeText(t);alert('Link copied! Share on TikTok / WhatsApp')}}
-function downloadSong(){alert('Downloading to your phone storage... Yes Bana saved!')}
-function useSound(){document.getElementById('songLine').textContent='Using sound: Yes Bana ♪';go('createPage');alert('Use this sound in your video!')}
-let comments=[['Sheila K','This is fire 🔥'],['DJ Pato','On repeat!'],['KampalaBoy','Ricky Rock to the world!']];
-function renderComments(){document.getElementById('comments').innerHTML=comments.map(c=>`<div class="card"><b>@${c[0]}</b><br>${c[1]}</div>`).join('');document.getElementById('cCount').textContent=842+comments.length-3}
-function addComment(){let v=document.getElementById('cIn').value.trim();if(!v)return;comments.push(['You',v]);document.getElementById('cIn').value='';renderComments()}
-renderComments();
-let items=['Yes Bana - Ricky Rock','Kampala Nights - Sheila K','Amapiano Vibes - DJ Pato','@meta_ai','@rickyrock','@sheilak'];
-function search(q){let r=items.filter(x=>x.toLowerCase().includes(q.toLowerCase()));document.getElementById('results').innerHTML=(q?r:items).map(x=>`<div class="card" onclick="go('homePage')">🎵 ${x}</div>`).join('')||'<p class="small">No results</p>'}
-search('');
-let genre='Afrobeat';let g=document.getElementById('genres');
+document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('on'));if(nav)nav.classList.add('on');
+if(id!=='homePage')document.querySelectorAll('video').forEach(v=>v.pause())}
+let comments=[['Sheila K','Fire 🔥'],['DJ Pato','On repeat!']];
+function renderC(){document.getElementById('comments').innerHTML=comments.map(c=>`<div class="card"><b>@${c[0]}</b><br>${c[1]}</div>`).join('')}
+function addComment(){let v=document.getElementById('cIn').value.trim();if(!v)return;comments.push(['You',v]);document.getElementById('cIn').value='';renderC()}renderC();
+function search(q){document.getElementById('results').innerHTML=videos.filter(v=>(v.song+v.user).toLowerCase().includes((q||'').toLowerCase())).slice(0,20).map(v=>`<div class="card" onclick="go('homePage')">🎵 ${v.song} - ${v.user}</div>`).join('')}search('');
+let genre='Afrobeat',g=document.getElementById('genres');
 ['Afrobeat','Amapiano','Hip-Hop','Dancehall'].forEach(x=>{let b=document.createElement('button');b.textContent=x;if(x===genre)b.classList.add('on');b.onclick=()=>{genre=x;g.querySelectorAll('button').forEach(y=>y.classList.remove('on'));b.classList.add('on')};g.appendChild(b)});
-[['s808','v808'],['skick','vkick']].forEach(([s,v])=>document.getElementById(s).oninput=e=>document.getElementById(v).textContent=e.target.value+'%');
 document.getElementById('sbpm').oninput=e=>document.getElementById('vbpm').textContent=e.target.value+' BPM';
-let ctx,master,beatOn=false,btimer,step=0;
-function toggleBeat(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination)}
-if(ctx.state==='suspended')ctx.resume();
-if(beatOn){beatOn=false;clearInterval(btimer);document.getElementById('beatBtn').textContent='▶ Play Beat';return}
-beatOn=true;step=0;let bpm=+document.getElementById('sbpm').value;
-document.getElementById('beatStatus').textContent='Playing '+genre+' at '+bpm+' BPM';
-document.getElementById('beatBtn').textContent='⏸ Stop';
-btimer=setInterval(()=>{if(step%4===0){let o=ctx.createOscillator(),gn=ctx.createGain();o.frequency.value=55;gn.gain.setValueAtTime(.9,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22);o.connect(gn);gn.connect(master);o.start();o.stop(ctx.currentTime+.22)}step++},60/bpm/4*1000)}
-function recordSong(){alert('Allow microphone, then sing on the beat!')}
-function distribute(){let s=document.getElementById('songName').value||'Your Song';let a=document.getElementById('artistName').value||'Your Artist Name';
-document.getElementById('distMsg').innerHTML='✅ <b>'+s+'</b> by <b>'+a+'</b> sent to Spotify!<br>We message you on WhatsApp in 24hrs with your Spotify link. You earn 90%!'}
-function askAI(){let inp=document.getElementById('aiIn'),q=inp.value.trim();if(!q)return;
-let chat=document.getElementById('chat');chat.innerHTML+=`<div class="msg me">${q}</div>`;inp.value='';
-let a='Good question! Here is my answer: '+q+' — I can help deeper if you tell me more. Try "write lyrics", "Spotify", or a maths question like 12*8.';
-let low=q.toLowerCase();
-if(low.includes('lyric'))a='🎤 Chorus:\nYes bana, we go up, Kampala to the world,\nRicky Rock on the beat, let the story be told!';
-else if(low.includes('spotify'))a='🎵 Tap "Become a Spotify artist" below. Step 1 song, Step 2 artist name, Step 3 distribute. Only $5, you keep 90%.';
-else if(low.includes('beat')||low.includes('music'))a='🎹 Tap Make music, choose Afrobeat or Amapiano, set tempo, Play Beat, then Record Song.';
-else if(low.includes('money'))a='💰 You make money from Spotify streams (90% yours), gifts, and shows. Distribute first!';
-else{let m=q.replace(/\s/g,'').match(/^(\d+(?:\.\d+)?)([\+\-\*\/x])(\d+(?:\.\d+)?)$/);if(m){let x=+m[1],y=+m[3],op=m[2]==='x'?'*':m[2];a='🧮 '+q+' = '+eval(x+op+y)}}
-setTimeout(()=>{chat.innerHTML+=`<div class="msg ai">${a.replace(/\n/g,'<br>')}</div>`;chat.scrollIntoView(false)},400)}
+let ctx,master,on=false,timer,step=0;
+function toggleBeat(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}
+if(on){on=false;clearInterval(timer);document.getElementById('beatBtn').textContent='▶ Play Beat';return}
+on=true;step=0;let bpm=+document.getElementById('sbpm').value;document.getElementById('beatStatus').textContent='Playing '+genre+' '+bpm+' BPM';document.getElementById('beatBtn').textContent='⏸ Stop';
+timer=setInterval(()=>{if(step%4===0){let o=ctx.createOscillator(),gn=ctx.createGain();o.frequency.value=55;gn.gain.setValueAtTime(.9,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22);o.connect(gn);gn.connect(master);o.start();o.stop(ctx.currentTime+.22)}step++},60/bpm/4*1000)}
+function askAI(){let i=document.getElementById('aiIn'),q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.innerHTML+=`<div class="msg me">${q}</div>`;i.value='';
+let a='Good question! Try "write lyrics" or "Spotify".';if(q.toLowerCase().includes('lyric'))a='🎤 Yes bana, we go up!';
+if(q.toLowerCase().includes('spotify'))a='🎵 Tap Become a Spotify artist. Only $5.';
+setTimeout(()=>c.innerHTML+=`<div class="msg ai">${a}</div>`,350)}
 </script></body></html>
