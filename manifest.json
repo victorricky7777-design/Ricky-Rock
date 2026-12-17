@@ -1,15 +1,15 @@
 {
-  "name": "RICKY ROCK ADMIN",
-  "short_name": "RICKY ADMIN",
-  "start_url": "/Ricky-Rock/admin.html",
+  "name": "Ricky Rock",
+  "short_name": "Ricky Rock",
+  "start_url": "/Ricky-Rock/",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#FFD700",
+  "theme_color": "#000000",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "src": "IMG-20261217-WA8706.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }
