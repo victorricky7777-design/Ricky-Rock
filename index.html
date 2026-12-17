@@ -300,7 +300,9 @@ function sendApp(app){if(app==='Spotify'){closeStudio();show('spotifyPage');
 document.getElementById('spotTitle').value=document.getElementById('title').value;return}
 if(navigator.share)navigator.share({title:document.getElementById('title').value,
 text:'My song for '+app});else alert('Open '+app+' upload song')}function stopAllSound(){try{stopFeed()}catch(e){}try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}if(ctx)ctx.suspend()}
-document.addEventListener('visibilitychange',function(){if(document.hidden)stopAllSound()});
+function stopAllSound(){try{stopFeed()}catch(e){}try{stopPreview()}catch(e){}try{stopPlay()}catch(e){}document.querySelectorAll('audio,video').forEach(function(m){m.pause()});if(ctx){ctx.close();ctx=null}}
+window.addEventListener('blur',stopAllSound);
+document.addEventListener('freeze',stopAllSound);document.addEventListener('visibilitychange',function(){if(document.hidden)stopAllSound()});
 window.addEventListener('pagehide',stopAllSound);
 renderProjects();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
