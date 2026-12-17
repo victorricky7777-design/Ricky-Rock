@@ -69,9 +69,9 @@ input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #333;
 <section class="page" id="aiPage"><h2>Meta AI ✓</h2><div id="chat"><div class="msg">Tell studio: Hip hop like Not Like Us 🔥</div></div>
 <input id="aiIn" placeholder="Ask Meta AI"><button class="btn red" onclick="askAI()">Send</button></section>
 <section class="page" id="spotifyPage"><h2>Spotify Artist</h2><div class="card">
-<p style="color:#30d158;font-size:24px;font-weight:900;text-align:center">Only $5 • Keep 90%</p>
+<p style="color:#30d158;font-size:24px;font-weight:900;text-align:center">Put your song on Spotify 🌍</p>
 <input id="spotTitle" placeholder="Song title"><input placeholder="Artist name">
-<button class="btn green" onclick="this.textContent='✅ Sent to Spotify'">🚀 Distribute</button></div></section>
+<button class="btn green" onclick="if(confirm('Distribute to Spotify for only $5? You keep 90% of earnings.'))this.textContent='✅ Sent to Spotify'">🚀 Distribute to Spotify</button></div></section>
 <section class="page" id="commentPage"><h2>Comments</h2><div id="comments"><div class="card"><b>@Sheila</b><br>Fire 🔥</div></div>
 <input id="cIn" placeholder="Comment"><button class="btn red" onclick="addComment()">Send</button></section>
 </div>
