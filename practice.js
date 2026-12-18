@@ -7,6 +7,6 @@ const key=m=>document.querySelector(`[data-midi="${m}"]`);
 const clear=()=>document.querySelectorAll('[data-midi]').forEach(k=>k.style.background='');
 function show(){clear();if(idx<seq.length){let k=key(seq[idx]);if(k)k.style.background='#22c55e';msg.textContent=(idx+1)+'/'+seq.length}else msg.textContent='🎉 Done!'}
 slow.onclick=()=>{speed=speed==1?2:1;slow.textContent=speed==2?'🐢 Slow: ON':'🐢 Slow: OFF'};
-demo.onclick=()=>{seq=songs[song.value];seq.forEach((m,i)=>setTimeout(()=>{let k=key(m);if(k)k.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))},i*450*speed))};
+demo.onclick=()=>{seq=songs[song.value];seq.forEach((m,i)=>setTimeout(()=>{play(m);let k=key(m);if(k){k.style.background='#f59e0b';setTimeout(()=>k.style.background='',350)}},i*500*speed))};
 startP.onclick=()=>{seq=songs[song.value];idx=0;show()};
 document.addEventListener('pointerdown',e=>{let k=e.target.closest('[data-midi]');if(!k||!seq.length||idx>=seq.length)return;if(+k.dataset.midi==seq[idx]){idx++;show()}else msg.textContent='❌ Try green key'});
