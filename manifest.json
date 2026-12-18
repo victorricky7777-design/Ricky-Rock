@@ -1,10 +1,10 @@
 {
-  "name": "Ricky Rock Piano",
+  "name": "Ricky Rock",
   "short_name": "Ricky Rock",
-  "start_url": "./piano.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "landscape",
+  "orientation": "portrait",
   "background_color": "#111111",
   "theme_color": "#111111",
   "icons": [
