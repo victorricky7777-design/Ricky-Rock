@@ -35,4 +35,4 @@ document.getElementById('hold').onclick=e=>{hold=!hold;e.target.classList.toggle
 setTimeout(()=>{let c=document.querySelector('[data-midi="60"]');wrap.scrollLeft=c.offsetLeft-innerWidth/3},100);let recBtn=document.getElementById('rec');recBtn.onclick=()=>{rec=!rec;if(rec){song=[];recStart=Date.now()}recBtn.textContent=rec?'■ Stop':'● Rec';recBtn.classList.toggle('on',rec)};
 document.getElementById('playBtn').onclick=()=>song.forEach(n=>setTimeout(()=>play(n.m,document.querySelector(`[data-midi="${n.m}"]`)),n.t));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script><script src="practice.js?v=8"></script></body></html>
+</script><script src="practice.js?v=11"></script></body></html>
