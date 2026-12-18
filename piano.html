@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ricky Rock Piano</title>
+<title>Ricky Rock Piano</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#111;color:#fff;font-family:Arial}
@@ -72,4 +73,4 @@ timer=setInterval(()=>{if(i>=s.length)return clearInterval(timer);
 let m=s[i++],el=document.querySelector('[data-m="'+m+'"]');if(el)press(m,el);
 document.getElementById('seek').value=i/s.length*100},450)};
 document.getElementById('stop').onclick=()=>clearInterval(timer);
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
