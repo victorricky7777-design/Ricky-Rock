@@ -16,15 +16,15 @@ button.on{background:#e33}
 .black{position:absolute;top:0;height:62%;width:calc(var(--ww) * .62);background:linear-gradient(#444,#000);border-radius:0 0 5px 5px;z-index:2;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10px}
 .white:active,.white.hit{background:#ffd54f}.black:active,.black.hit{background:#e33}
 </style></head><body>
-<header><button id="prev">◀ Prev</button><b>🎹 Ricky Piano</b><button id="hold">Hold</button><button id="next">Next ▶</button></header>
+<header><button id="prev">◀ Prev</button><b>🎹 Ricky Piano</b><button id="hold">Hold</button><button id="rec">● Rec</button><button id="playBtn">▶ Play</button><button id="next">Next ▶</button></header>
 <div id="wrap"><div id="keys"></div></div>
 <script>
-let ctx,hold=false;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+let ctx,hold=false,rec=false,song=[],recStart=0;const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const keys=document.getElementById('keys'),wrap=document.getElementById('wrap');let wi=0;
 function play(m,el){ctx=ctx||new (AudioContext||webkitAudioContext)();let f=440*Math.pow(2,(m-69)/12),t=ctx.currentTime;
 [1,.4,.15].forEach((v,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type=i?'sine':'triangle';o.frequency.value=f*(i+1);
 g.gain.setValueAtTime(v*.35,t);g.gain.exponentialRampToValueAtTime(.001,t+(hold?4:2));o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+4)});
-el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),200)}
+el.classList.add('hit');if(rec)song.push({m,t:Date.now()-recStart});setTimeout(()=>el.classList.remove('hit'),200)}
 for(let m=21;m<=108;m++){let n=names[m%12],black=n.includes('#'),d=document.createElement('div');
 d.className=black?'black':'white';d.textContent=n+(Math.floor(m/12)-1);d.dataset.midi=m;
 if(black){d.style.left=`calc(var(--ww) * ${wi} - var(--ww) * .31)`}else{d.style.left=`calc(var(--ww) * ${wi})`;wi++}
@@ -32,6 +32,7 @@ d.onpointerdown=e=>{e.preventDefault();play(m,d)};keys.appendChild(d)}
 prev.onclick=()=>wrap.scrollBy({left:-innerWidth,behavior:'smooth'});
 next.onclick=()=>wrap.scrollBy({left:innerWidth,behavior:'smooth'});
 document.getElementById('hold').onclick=e=>{hold=!hold;e.target.classList.toggle('on',hold)};
-setTimeout(()=>{let c=document.querySelector('[data-midi="60"]');wrap.scrollLeft=c.offsetLeft-innerWidth/3},100);
+setTimeout(()=>{let c=document.querySelector('[data-midi="60"]');wrap.scrollLeft=c.offsetLeft-innerWidth/3},100);let recBtn=document.getElementById('rec');recBtn.onclick=()=>{rec=!rec;if(rec){song=[];recStart=Date.now()}recBtn.textContent=rec?'■ Stop':'● Rec';recBtn.classList.toggle('on',rec)};
+document.getElementById('playBtn').onclick=()=>song.forEach(n=>setTimeout(()=>play(n.m,document.querySelector(`[data-midi="${n.m}"]`)),n.t));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><script src="practice.js?v=2"></script></body></html>
